@@ -752,6 +752,7 @@ def render_dashboard(store, portfolio, transactions, block, entry_batch, transit
         st.subheader("A／B 與背離研究")
         st.caption("這裡只比較研究候選，不會改你的組合，也不會下單。")
         if portfolio["strategy"] in ("A", "B"):
+            st.caption("主策略新增部位檢查近三份財報。TTM 營益率連降兩次且累計達 5 個百分點，或 TTM 營收年增率連降兩次且累計達 10 個百分點，即暫停新增。")
             for variant in ("A", "B"):
                 if data_too_old(market_asof):
                     result = {"status": "市場研究資料已過期，暫停新增買入", "candidates": []}

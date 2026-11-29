@@ -1,6 +1,7 @@
 import {readFile, writeFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {gzipSync} from 'node:zlib';
+import {threeReportEntry} from './three-report-entry.mjs';
 import {estimatePortfolios} from './tracking.ts';
 import {validateResearch} from '../shared/research-validator.mjs';
 
@@ -27,7 +28,10 @@ const strings = a => Array.isArray(a)?a.filter(x=>typeof x==='string').slice(0,3
 const reasons = x => ({...pick(x,publicFields.evaluation),reasons:strings(x?.reasons),fundamentalReasons:strings(x?.fundamentalReasons)});
 function stockView(i) {
   const r=i.researchRank;
+  const gate=i.three_report_entry;
+  const periodMetrics=Array.isArray(gate?.periods)?gate.periods.slice(-3).map(p=>pick(p,['period','revenueGrowth','operatingMargin'])):null;
   return {...pick(i,publicFields.stock),
+    ...(periodMetrics?{three_report_entry:threeReportEntry(periodMetrics,i.financial?.latest_period)}:{}),
     financial:{...pick(i.financial,publicFields.finance),...(i.financial?.filingEvidence?{filingEvidence:pick(i.financial.filingEvidence,publicFields.evidence)}:{})},
     features:pick(i.features,publicFields.features),
     history:(i.history||[]).slice(-90).map(x=>pick(x,['date','close'])),

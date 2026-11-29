@@ -12,6 +12,8 @@ from collections import defaultdict
 from datetime import date
 from decimal import Decimal, InvalidOperation
 
+from shared.three_report_entry import three_report_entry
+
 ZERO = Decimal("0")
 ONE = Decimal("1")
 # Frozen official thresholds. Not styling knobs.
@@ -282,7 +284,8 @@ def entry_eligible(stock):
     return bool(stock.get("integrity") and not stock.get("sourceError")
                 and not stock.get("marketEvent") and stock.get("researchRank")
                 and e.get("fundamental") and e.get("tradable") and e.get("fresh")
-                and stock.get("financial", {}).get("financial_status") == "ok")
+                and stock.get("financial", {}).get("financial_status") == "ok"
+                and three_report_entry(stock)["status"] == "pass")
 
 
 def _rank_score(stock):

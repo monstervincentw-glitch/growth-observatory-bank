@@ -31,13 +31,14 @@ def tx(action, **extra):
 
 
 def stock(symbol, score, rank, *, primary=True, buy_hold=False, reasons=None, growth="0.40",
-          margin="0.20", age=30, close="100"):
+          margin="0.20", age=30, close="100", gate="pass"):
     return {
         "symbol": symbol, "name": symbol, "integrity": True, "sourceError": None, "marketEvent": None,
         "close": close, "priceDate": "2026-11-13",
         "financial": {"financial_status": "ok", "revenue_growth": growth, "operating_margin": margin,
                       "financial_age_days": age, "latest_period": "2026-09-30"},
         "financialObservedAt": "2026-11-01",
+        "three_report_entry": {"status": gate, "periods": [{"period": "2026-09-30"}]},
         "evaluation": {"fundamental": True, "tradable": True, "fresh": True, "filingVerified": True,
                        "funding": True, "primary": primary, "buy_hold": buy_hold,
                        "fundamentalReasons": reasons or []},
@@ -117,6 +118,7 @@ def test_a_stops_at_ten_and_b_needs_a_strictly_higher_score():
     account = {"lots": held, "cash": Decimal("5000")}
     universe = [stock(f"C{i}", 50, i + 1) for i in range(10)]
     universe.append(stock("NEW", 50, 11))
+    universe.append(stock("BLOCKED", 53, 1, gate="blocked"))
     universe.append(stock("BETTER", 51, 0))
     # rank 0 sorts first; give BETTER a real better rank too
     universe[-1]["researchRank"]["rank"] = 1
@@ -135,7 +137,8 @@ def test_a_stops_at_ten_and_b_needs_a_strictly_higher_score():
 def test_core_can_use_cash_between_two_and_ten_percent():
     account = {"lots": {}, "cash": Decimal("500")}
     valued = valued_from("500", "9500")  # nav 10000, cash is 5%
-    plan = buy_plan(account, valued, market([stock("AAA", 80, 1), stock("BBB", 70, 2)]), "A")
+    plan = buy_plan(account, valued, market([stock("BLOCKED", 100, 1, gate="blocked"), stock("GAP", 90, 2, gate="insufficient"),
+                                               stock("AAA", 80, 3), stock("BBB", 70, 4)]), "A")
     assert [c["symbol"] for c in plan["candidates"]] == ["AAA"]
     assert plan["candidates"][0]["target"] == Decimal("500")
     poor = dict(valued)
