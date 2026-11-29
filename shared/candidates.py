@@ -1,5 +1,7 @@
 """Live market observation filters. This does not replay historical orders."""
 
+from shared.three_report_entry import three_report_entry
+
 MAIN = "主策略"
 DIVERGENCE = "背離策略"
 ALL = "全部股票"
@@ -16,12 +18,14 @@ def candidate_status(stock, macro, signal_available, market_reason=None):
     e = stock["evaluation"]
     financial = stock["financial"]
     rank = stock.get("researchRank")
+    three_reports = three_report_entry(stock)
     reasons = list(e.get("fundamentalReasons") or [])
     macro_decision = macro.get("decision", "unknown")
     fresh = bool(signal_available and e["fresh"])
     quote_ok = bool(stock.get("integrity") and not stock.get("sourceError")
                     and not stock.get("marketEvent"))
-    entry_core = bool(fresh and quote_ok and e["fundamental"] and e["tradable"] and rank)
+    entry_core = bool(fresh and quote_ok and e["fundamental"] and e["tradable"] and rank
+                      and three_reports["status"] == "pass")
     buy_ready = entry_core and macro_decision == "non_red"
 
     if not signal_available:
@@ -34,6 +38,10 @@ def candidate_status(stock, macro, signal_available, market_reason=None):
         entry_label = "基本面未達門檻"
     elif not e["tradable"]:
         entry_label = "交易條件不符"
+    elif three_reports["status"] == "blocked":
+        entry_label = "三份財報趨勢轉弱・不新增"
+    elif three_reports["status"] == "insufficient":
+        entry_label = "三份財報資料不足・不新增"
     elif macro_decision == "red":
         entry_label = "資金紅燈・不新增"
     elif macro_decision != "non_red":
@@ -63,11 +71,16 @@ def candidate_status(stock, macro, signal_available, market_reason=None):
     if not fresh:
         reasons.append(market_reason or "研究資料待更新或驗證")
 
+    reasons.extend(three_reports.get("reasons") or [])
+    if three_reports["status"] == "insufficient" and rank:
+        reasons.append("近三份財報趨勢資料不足，暫停新增部位")
+
     divergence_research = bool(rank and e["divergence"])
     return {
         "buy_ready": buy_ready,
         "entry_core": entry_core,
         "entry_label": entry_label,
+        "three_report_status": three_reports["status"],
         "exit_label": exit_label,
         "exit_watch": bool(e.get("fundamentalReasons") and fresh and quote_ok),
         "divergence_research": divergence_research,
@@ -79,7 +92,8 @@ def candidate_status(stock, macro, signal_available, market_reason=None):
 def in_scope(stock, state, scope, signal_available):
     if scope == MAIN:
         # Include possible entry names plus existing-stock fundamentals to review.
-        return stock.get("researchRank") is not None or state["exit_watch"]
+        return (stock.get("researchRank") is not None and state["three_report_status"] == "pass"
+                or state["exit_watch"])
     if scope == DIVERGENCE:
         return state["divergence_research"]
     if scope == ALL:

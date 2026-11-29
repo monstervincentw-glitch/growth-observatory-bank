@@ -821,6 +821,7 @@ def update_status(state, quote=None, block=None, signal_available=False):
                 macro.get("decision"), "待確認")
             st.caption(f"主策略符合個股與資金進場條件 {ready_count} 檔 · "
                        f"基本面轉弱需檢查 {exit_count} 檔 · 全球資金 {funding}")
+            st.caption("主策略新增部位檢查近三份財報的 TTM 營益率與營收年增率。兩項任一連降兩次且達門檻時，可在「全部股票」查看原因。")
             st.caption("市場觀測使用最新正式發布的行情與已取得財報，供接下來的買賣判斷。"
                        "候選不代表帳戶已下單；持股出場仍須核對實際持倉、進場時財報與交易規則。")
 

@@ -4,12 +4,14 @@ from shared.candidates import ALL, DIVERGENCE, MAIN, SCOPES, candidate_status, i
 
 
 class LiveMarketObservationTests(unittest.TestCase):
-    def stock(self, fundamental=True, rank=True, divergence=False):
+    def stock(self, fundamental=True, rank=True, divergence=False, gate="pass"):
         reasons = [] if fundamental else ["TTM營收成長低於10%"]
         return {
             "key": "TW:2330", "symbol": "2330",
             "integrity": True, "sourceError": None, "marketEvent": None,
-            "financial": {"financial_status": "ok"},
+            "financial": {"financial_status": "ok", "latest_period": "2026-09-30"},
+            "three_report_entry": {"status": gate, "periods": [{"period": "2026-09-30"}],
+                                   "reasons": ["TTM 營益率連降"] if gate == "blocked" else []},
             "researchRank": {"rank": 1, "divergence": divergence} if rank else None,
             "evaluation": {
                 "fundamental": fundamental, "fundamentalReasons": reasons,
@@ -54,6 +56,23 @@ class LiveMarketObservationTests(unittest.TestCase):
         state = candidate_status(stock, {"decision": "unknown"}, True)
         self.assertTrue(in_scope(stock, state, DIVERGENCE, True))
         self.assertFalse(state["buy_ready"])
+
+    def test_three_reports_filter_only_main_strategy_entries(self):
+        stock = self.stock(divergence=True, gate="blocked")
+        state = candidate_status(stock, {"decision": "non_red"}, True)
+        self.assertFalse(state["buy_ready"])
+        self.assertFalse(in_scope(stock, state, MAIN, True))
+        self.assertTrue(in_scope(stock, state, ALL, True))
+        self.assertTrue(in_scope(stock, state, DIVERGENCE, True))
+        self.assertEqual(state["exit_label"], "共通出場條件未觸發")
+        self.assertIn("TTM 營益率連降", state["reasons"])
+
+    def test_three_reports_must_match_the_latest_financial_period(self):
+        stock = self.stock()
+        stock["financial"]["latest_period"] = "2026-12-31"
+        state = candidate_status(stock, {"decision": "non_red"}, True)
+        self.assertFalse(state["buy_ready"])
+        self.assertEqual(state["entry_label"], "三份財報資料不足・不新增")
 
     def test_unusable_batch_cannot_create_entry(self):
         stock = self.stock()

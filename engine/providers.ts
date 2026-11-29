@@ -1,3 +1,4 @@
+import {threeReportMetrics} from './three-report-entry.mjs';
 import {monitoredFetch,reportedRateLimit} from './update-diagnostics.mjs';
 import {captureFinMindIncome} from './tw-financial-reconciliation.mjs';
 type Diagnostic = (code:number|string,provider?:string)=>void;
@@ -104,17 +105,17 @@ export async function taiwanBenchmark(cutoff:string,diagnostic?:Diagnostic):Prom
 }
 const tags:Record<string,string[]>={revenue:['RevenueFromContractWithCustomerExcludingAssessedTax','Revenues','SalesRevenueNet','SalesRevenueGoodsNet','RevenueFromContractWithCustomerIncludingAssessedTax'],op:['OperatingIncomeLoss'],cfo:['NetCashProvidedByUsedInOperatingActivities'],shares:['CommonStockSharesOutstanding','EntityCommonStockSharesOutstanding']};
 interface Fact {start?:string;end:string;filed:string;val:number;priority:number;days?:number;derived?:boolean;}
-function knownFacts(payload:any,metric:string,asof:string):Fact[]{
+function knownFacts(payload:any,metric:string,asof:string,historyDays=1100):Fact[]{
  const cutoff=iso(ms(asof)-2*dayms);let rows:Fact[]=[];
  for(const [priority,tag] of tags[metric].entries())for(const taxonomy of ['us-gaap','dei','ifrs-full']){
   const a=payload.facts?.[taxonomy]?.[tag]?.units?.[metric==='shares'?'shares':'USD']||[];
-  rows.push(...a.filter((r:any)=>['10-K','10-K/A','10-Q','10-Q/A','20-F','20-F/A','40-F','6-K'].includes(r.form)&&r.filed&&r.end&&finite(r.val)&&r.filed<=cutoff&&r.end<=asof&&ms(r.end)>=ms(asof)-1100*dayms).map((r:any)=>({...r,priority})));
+  rows.push(...a.filter((r:any)=>['10-K','10-K/A','10-Q','10-Q/A','20-F','20-F/A','40-F','6-K'].includes(r.form)&&r.filed&&r.end&&finite(r.val)&&r.filed<=cutoff&&r.end<=asof&&ms(r.end)>=ms(asof)-historyDays*dayms).map((r:any)=>({...r,priority})));
  }
  rows.sort((a,b)=>b.filed.localeCompare(a.filed)||a.priority-b.priority);
  const used=new Set<string>();return rows.filter(r=>{const key=(r.start||'')+'|'+r.end;if(used.has(key))return false;used.add(key);return true;});
 }
-function quarters(payload:any,metric:string,asof:string):Fact[]{
- const known=knownFacts(payload,metric,asof).filter(r=>r.start).map(r=>({...r,days:Math.round((ms(r.end)-ms(r.start!))/dayms)+1}));const q:Fact[]=[];
+function quarters(payload:any,metric:string,asof:string,historyDays=1100):Fact[]{
+ const known=knownFacts(payload,metric,asof,historyDays).filter(r=>r.start).map(r=>({...r,days:Math.round((ms(r.end)-ms(r.start!))/dayms)+1}));const q:Fact[]=[];
  for(const r of known){
   if(r.days!>=60&&r.days!<=120)q.push({...r,derived:false});
   else if(r.days!>=140&&r.days!<=400){
@@ -123,6 +124,12 @@ function quarters(payload:any,metric:string,asof:string):Fact[]{
   }
  }
  q.sort((a,b)=>a.end.localeCompare(b.end)||b.filed.localeCompare(a.filed)||Number(a.derived)-Number(b.derived));const used=new Set<string>();return q.filter(r=>{if(used.has(r.end))return false;used.add(r.end);return true;});
+}
+export function secThreeReportEntry(payload:any,asof:string,latestPeriod:string|null|undefined){
+ const operating=new Map(quarters(payload,'op',asof,1460).map(row=>[row.end,row.val]));
+ return threeReportMetrics(quarters(payload,'revenue',asof,1460).map(row=>({
+  date:row.end,revenue:row.val,operatingIncome:operating.get(row.end)??null
+ })),latestPeriod);
 }
 export function secFinancial(payload:any,asof:string):Financial{
  const revenue=quarters(payload,'revenue',asof).slice(-8);
@@ -233,12 +240,26 @@ export async function refreshInstrument(old:Instrument,context:RefreshContext,re
  const validated=validateBars(bars);bars=requireClose(validated.bars,context.cutoff);
  for(const bar of bars.filter(b=>b.verifiedBounds))validated.warnings.push(`${bar.date} 日線高低價已由同來源完整盤中行情核對`);
  let financial:Financial={...old.financial};
+ let entryGate=old.three_report_entry;
  let financialError:string|undefined;
  let financialAudit:ReturnType<typeof captureFinMindIncome>|undefined;
  if(!reuseFinancial){
   try{
-  if(old.market==='US')financial=secFinancial(await readJSON(`https://data.sec.gov/api/xbrl/companyfacts/CIK${String(old.cik).padStart(10,'0')}.json`,{'User-Agent':'GrowthObservatory/1.0 personal financial research'},diagnostic?.('financial')),bars.at(-1)!.date);
-  else{const start=iso(ms(context.cutoff)-1400*dayms);const [income,cash]=await finishRequests([finmind('TaiwanStockFinancialStatements',old.symbol,start,context.cutoff,diagnostic?.('financial')),finmind('TaiwanStockCashFlowsStatement',old.symbol,start,context.cutoff,diagnostic?.('financial'))] as const);financialAudit=captureFinMindIncome(income,old.symbol,new Date().toISOString());financial=twFinancial(income,cash,bars.at(-1)!.date);}
+  if(old.market==='US'){
+   const payload=await readJSON(`https://data.sec.gov/api/xbrl/companyfacts/CIK${String(old.cik).padStart(10,'0')}.json`,{'User-Agent':'GrowthObservatory/1.0 personal financial research'},diagnostic?.('financial'));
+   const asof=bars.at(-1)!.date;
+   const nextFinancial=secFinancial(payload,asof);
+   entryGate=secThreeReportEntry(payload,asof,nextFinancial.latest_period);
+   financial=nextFinancial;
+  }
+  else{
+   const start=iso(ms(context.cutoff)-1460*dayms);
+   const [income,cash]=await finishRequests([finmind('TaiwanStockFinancialStatements',old.symbol,start,context.cutoff,diagnostic?.('financial')),finmind('TaiwanStockCashFlowsStatement',old.symbol,start,context.cutoff,diagnostic?.('financial'))] as const);
+   financialAudit=captureFinMindIncome(income,old.symbol,new Date().toISOString());
+   const nextFinancial=twFinancial(income,cash,bars.at(-1)!.date);
+   entryGate=threeReportMetrics(financialAudit.quarters,nextFinancial.latest_period);
+   financial=nextFinancial;
+  }
   }catch(error){
    const message='財報來源：'+(error instanceof Error?error.message:String(error));
    if(!retainQuoteOnFinancialError)throw Object.assign(new Error(message),{dataType:'financial'});
@@ -253,7 +274,7 @@ export async function refreshInstrument(old:Instrument,context:RefreshContext,re
  const features:{[key:string]:any}=priceFeatures(bars,context.benchmarks[old.benchmark]||context.benchmarks[old.market==='US'?'QQQ':'0052']);
  if(old.market==='US'){features.market_cap_estimate=finite(financial.shares)?financial.shares*bars.at(-1)!.close:null;features.price_sales=finite(features.market_cap_estimate)&&financial.revenue_ttm?features.market_cap_estimate/financial.revenue_ttm:null;}
  const stamp=new Date().toISOString();
- const result={...old,priceDate:bars.at(-1)!.date,close:bars.at(-1)!.close,history:bars.slice(-90).map(b=>({date:b.date,close:b.adjClose})),features:features as any,financial,observedAt:stamp,financialObservedAt:reuseFinancial||financialError?old.financialObservedAt:stamp,sourceError:null,integrity:true,priceSource,sourceWarning:[...(primaryError?[`主來源未完整，已由備援核對：${primaryError}`]:[]),...validated.warnings].join('；')||null,lastAttemptAt:stamp,priceValidation:{cutoff:context.cutoff,validatedAt:stamp,mode:priceSource==='Yahoo'?'source_verified':'fallback_verified'},_bars:bars.slice(-320),_financialError:financialError,_financialAudit:financialAudit};
+ const result={...old,priceDate:bars.at(-1)!.date,close:bars.at(-1)!.close,history:bars.slice(-90).map(b=>({date:b.date,close:b.adjClose})),features:features as any,financial,three_report_entry:entryGate,observedAt:stamp,financialObservedAt:reuseFinancial||financialError?old.financialObservedAt:stamp,sourceError:null,integrity:true,priceSource,sourceWarning:[...(primaryError?[`主來源未完整，已由備援核對：${primaryError}`]:[]),...validated.warnings].join('；')||null,lastAttemptAt:stamp,priceValidation:{cutoff:context.cutoff,validatedAt:stamp,mode:priceSource==='Yahoo'?'source_verified':'fallback_verified'},_bars:bars.slice(-320),_financialError:financialError,_financialAudit:financialAudit};
  if(result.priceDate!==context.cutoff)throw new Error(`個股收盤資料尚未到齊：${result.priceDate} / ${context.cutoff}`);
  return result;
 }
