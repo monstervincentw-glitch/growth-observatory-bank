@@ -66,3 +66,17 @@ class GoogleShowcaseTests(unittest.TestCase):
         self.assertIn('Max-Age=0',r.headers['set-cookie'])
 
 if __name__=='__main__':unittest.main()
+
+
+def test_manual_refresh_requires_owner_and_original_origin():
+    case = GoogleShowcaseTests()
+    case.setUp()
+    try:
+        case.identity()
+        with patch('showcase_api.cached_projection', return_value={'schema':1,'accounts':[]}) as read:
+            response = case.client.post('/showcase/performance',json={'refresh':True},headers={'origin':'https://private.test'})
+            assert response.status_code == 200
+            read.assert_called_once_with(force=True)
+        assert case.client.post('/showcase/performance',json={'refresh':True},headers={'origin':'https://evil.test'}).status_code == 403
+    finally:
+        case.tearDown()

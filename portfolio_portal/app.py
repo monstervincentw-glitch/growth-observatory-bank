@@ -891,9 +891,31 @@ def is_sheets_quota_error(exc):
     return code == 429 or "429" in str(exc) or "quota" in str(exc).lower()
 
 
+def manual_read():
+    from manual_refresh import claim
+    remaining = claim("private")
+    if remaining:
+        st.session_state["_manual_read_wait"] = remaining
+        return
+    research_snapshot.clear()
+    live_quote_snapshot.clear()
+    cached_portfolio_records.clear()
+    # Keep the last successful view for quota/source failures.
+    st.session_state["_manual_read_requested"] = True
+
+
+st.button("讀取最新資料", key="read_latest", on_click=manual_read)
+manual_requested = st.session_state.pop("_manual_read_requested", False)
+manual_wait = st.session_state.pop("_manual_read_wait", 0)
+if manual_wait:
+    st.info(f"請再等 {manual_wait} 秒後讀取，避免超過請求額度。")
+
+
 try:
     store = private_store()
 except Exception as exc:
+    if manual_requested:
+        st.error("最新資料讀取失敗，請稍後再試。")
     with st.expander("資料更新狀態與錯誤明細", expanded=False):
         if is_sheets_quota_error(exc):
             st.error("Google Sheets 讀取次數暫時超過每分鐘額度，私人組合目前無法載入。")
@@ -933,6 +955,15 @@ except Exception as exc:
             else:
                 st.caption(public_error(exc))
         st.stop()
+
+
+if manual_requested:
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    if st.session_state.get("_private_stale") or research_source == "暫無研究資料":
+        st.warning("最新資料未能完整讀取，請留意資料日期及更新狀態。")
+    else:
+        st.success("已讀取最新資料 · " + datetime.now(ZoneInfo("Asia/Taipei")).strftime("%H:%M:%S"))
 
 portfolios = private_data["portfolios"]
 archived = private_data["archived"]
@@ -986,11 +1017,6 @@ with st.sidebar:
     with st.expander("帳戶", expanded=False):
         st.caption("已授權私人登入")
         st.caption(owner_email)
-        if st.button("重新讀取研究與組合資料", use_container_width=True):
-            research_snapshot.clear()
-            live_quote_snapshot.clear()
-            cached_portfolio_records.clear()
-            st.rerun()
         if st.button("登出", use_container_width=True):
             st.logout()
 

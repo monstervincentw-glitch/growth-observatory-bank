@@ -69,11 +69,21 @@ async def performance(request):
         return JSONResponse({"error": "method_not_allowed"}, status_code=405, headers=HEADERS)
     if request.headers.get("origin") != origin():
         return JSONResponse({"error": "origin_required"}, status_code=403, headers=HEADERS)
-    if request.query_params or len(await request.body()) > 16:
+    if request.query_params or len(await request.body()) > 32:
         return JSONResponse({"error": "invalid_request"}, status_code=400, headers=HEADERS)
-    from showcase_api import cached_projection
     try:
-        return JSONResponse(await run_in_threadpool(cached_projection), headers=HEADERS)
+        body = json.loads(await request.body() or b"{}")
+        if not isinstance(body, dict) or (body and (set(body) != {"refresh"} or body["refresh"] is not True)):
+            raise ValueError("Invalid refresh request")
+    except (ValueError, TypeError):
+        return JSONResponse({"error": "invalid_request"}, status_code=400, headers=HEADERS)
+    from showcase_api import cached_projection, RefreshCooldown
+    try:
+        result = await run_in_threadpool(cached_projection, force=body.get("refresh") is True)
+        return JSONResponse(result, headers=HEADERS)
+    except RefreshCooldown as error:
+        return JSONResponse({"error": "refresh_cooldown", "retryAfter": error.seconds},
+                            status_code=429, headers={**HEADERS, "Retry-After": str(error.seconds)})
     except Exception:
         return JSONResponse({"error": "source_unavailable"}, status_code=503, headers=HEADERS)
 

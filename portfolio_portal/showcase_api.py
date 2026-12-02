@@ -66,10 +66,20 @@ def read_projection():
     return project(raw, entry["snapshot"])
 
 
-def cached_projection():
+class RefreshCooldown(Exception):
+    def __init__(self, seconds):
+        self.seconds = seconds
+
+
+def cached_projection(force=False):
     global _cache, _cache_at
     with _cache_lock:
-        if _cache is not None and time.monotonic()-_cache_at < 120:
+        if force:
+            from manual_refresh import claim
+            wait = claim("showcase")
+            if wait:
+                raise RefreshCooldown(wait)
+        if not force and _cache is not None and time.monotonic()-_cache_at < 120:
             return _cache
         result = read_projection()
         _cache, _cache_at = result, time.monotonic()
