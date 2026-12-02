@@ -3,12 +3,15 @@ import gzip
 import json
 from functools import lru_cache
 from pathlib import Path
+from urllib.request import Request, urlopen
+
+import streamlit as st
 
 import pandas as pd
 
 
 @lru_cache(maxsize=1)
-def load():
+def load_archive():
     path = Path(__file__).resolve().parents[1] / "data/three-report-main-ab.json.gz"
     data = json.loads(gzip.decompress(path.read_bytes()))
     assert data["schema"] == 1 and data["strategy"] == "three-report-main-ab"
@@ -23,6 +26,35 @@ def load():
             summary = next(r for r in data["summary"] if r["year"] == year and r["variant"] == plan)
             assert abs(points[-1][i] - 1 - float(summary["total_return"])) < 1e-8
     return data
+
+
+@st.cache_data(ttl=90, show_spinner=False)
+def load():
+    archived = load_archive()
+    url = ("https://raw.githubusercontent.com/monstervincentw-glitch/"
+           "growth-observatory-bank/performance-data/three-report/US/release.json.gz")
+    try:
+        with urlopen(Request(url, headers={"Cache-Control": "no-cache"}), timeout=15) as response:
+            payload = response.read(8_000_001)
+        if len(payload) > 8_000_000:
+            raise ValueError("回測更新超過大小限制")
+        current = json.loads(gzip.decompress(payload))
+        if (current.get("strategy") != archived["strategy"] or
+                current.get("through", "") < archived["through"] or
+                set(current["cohorts"]) != set(archived["cohorts"]) or
+                len(current["summary"]) != 42):
+            raise ValueError("回測更新批次不完整")
+        for year, cohort in archived["cohorts"].items():
+            points = current["cohorts"][year]["nav"]
+            if points[:len(cohort["nav"])] != cohort["nav"]:
+                raise ValueError("每日續算與原始回測有衝突")
+            if (points[-1][0] != current["through"] or
+                    [p[0] for p in points] != sorted({p[0] for p in points}) or
+                    not all(len(p) == 3 and all(isinstance(v, (float, int)) and v > 0 for v in p[1:]) for p in points)):
+                raise ValueError("每日續算日期或數值異常")
+        return current
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        return {**archived, "updateIssue": type(error).__name__}
 
 
 def window(data, year, end_year):
@@ -48,7 +80,9 @@ def render(st, chart, table, legacy):
     controls = st.columns(2)
     year = controls[0].selectbox("歷史淨值起始年", list(range(2026, 2005, -1)), key="three-start-US")
     end_year = controls[1].selectbox("歷史淨值結束年", list(range(2026, year - 1, -1)), key=f"three-end-US-{year}")
-    st.caption("三份財報門檻 · 財報公布後首個正常開盤成交 · 回測截至 2026/11/04")
+    st.caption(f"三份財報門檻 · 財報公布後首個正常開盤成交 · 回測截至 {data['through']}")
+    if data.get("updateIssue"):
+        st.warning("每日續算資料暫時無法讀取，顯示最後可核對的封存結果。")
     section = st.segmented_control(
         "回測內容區塊", ["淨值總覽", "歷年績效", "歷史研究"],
         default="淨值總覽", key="three-section-US", label_visibility="collapsed",
@@ -80,7 +114,7 @@ def render(st, chart, table, legacy):
         table([{"方案": p, **{k: pct(v) for k, v in values[p].items()}} for p in "AB"], label="A／B 區間績效")
         st.caption(f"實際淨值截至 {frame['日期'].iloc[-1].date()} · 每日淨值 · 初始本金 1")
         with st.expander("交易與期末持股"):
-            st.caption("期末持股以完整回測截止日 2026/11/04 為準。")
+            st.caption(f"期末持股截至 {data['through']}。")
             for plan in "AB":
                 cohort = data["cohorts"][str(year)]
                 st.write(f"{plan} 版期末持股")

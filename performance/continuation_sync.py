@@ -143,6 +143,7 @@ def main():
         snap=Path(temp)/'snapshot.json';save(snap,entry['snapshot'])
         command=[a.node,str(ROOT/'engine/continuation-quotes.mjs'),str(snap),str(a.inputs)]
         if a.runtime:command.append(a.runtime)
+        elif (a.inputs/'continuation-runtime.json.gz').exists():command.append(str((a.inputs/'continuation-runtime.json.gz').resolve()))
         subprocess.run(command,cwd=ROOT,check=True,timeout=1200)
     print(build(a.inputs,a.output,rows,entry,json.loads((a.inputs/'continuation-quotes.json').read_text())))
 if __name__=='__main__':main()

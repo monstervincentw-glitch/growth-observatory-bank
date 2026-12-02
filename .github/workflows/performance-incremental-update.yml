@@ -19,6 +19,9 @@ on:
       - performance/continuation_sync.py
       - engine/continuation-quotes.mjs
       - tests/test_continuation_sync.py
+      - performance/three_report_continue.py
+      - performance/three_report_kernel.py
+      - data/three-report-main-seed.json.gz
       - performance/primary_live.py
       - performance/tw_daily_inputs.py
       - performance/production.py
@@ -59,6 +62,10 @@ jobs:
         env:
           PYTHONPATH: performance:.
         run: python -m unittest discover -s tests -p 'test_tw_daily_inputs.py' -v
+      - name: Verify three-report continuation rules
+        env:
+          PYTHONPATH: performance:.
+        run: python -m unittest discover -s tests -p test_three_report_continue.py -v
       - name: Verify Sheets continuation and valuation regression guards
         env:
           PYTHONPATH: performance:.
@@ -92,11 +99,17 @@ jobs:
         env:
           PYTHONPATH: .
         run: python performance/production.py /tmp/research-data /tmp/performance-data --run "${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+      - name: Continue three-report main A/B accounts
+        id: three_report
+        continue-on-error: true
+        env:
+          PYTHONPATH: performance:.
+        run: python performance/three_report_continue.py /tmp/research-data /tmp/performance-data
       - name: Publish verified performance and status atomically
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git -C /tmp/research-data add release.json attempts.json observed-primary-inputs etf-inputs weekly-vintages financial-versions
+          git -C /tmp/research-data add release.json attempts.json observed-primary-inputs etf-inputs weekly-vintages financial-versions continuation-runtime.json.gz
           if ! git -C /tmp/research-data diff --cached --quiet; then
             git -C /tmp/research-data commit -m "Archive Sheets continuation inputs $GITHUB_RUN_ID"
             git -C /tmp/research-data pull --rebase origin research-data
@@ -119,7 +132,7 @@ jobs:
           path: /tmp/performance-data/status.json
           retention-days: 30
       - name: Surface source synchronization failure after preserving completed results
-        if: steps.sync.outcome == 'failure'
+        if: steps.sync.outcome == 'failure' || steps.three_report.outcome == 'failure'
         run: exit 1
   subsystem-health:
     name: 績效驗收 / ${{ matrix.scope }}
