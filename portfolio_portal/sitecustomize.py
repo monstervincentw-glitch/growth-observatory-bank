@@ -42,6 +42,10 @@ def _install():
         if not request.query_params.get("code"):
             return response
         if _sets_user_cookie(response):
+            from showcase_web import returning, COOKIE
+            if returning(request):
+                response.headers["location"] = "/showcase"
+                response.delete_cookie(COOKIE, path="/")
             return response
         if request.cookies.get("_streamlit_session"):
             return fail("token_exchange")

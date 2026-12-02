@@ -99,6 +99,7 @@ def install():
         return
 
     def routes(runtime):
-        return [Route(PATH, endpoint, methods=["GET", "POST", "PUT", "PATCH", "DELETE"]), *original(runtime)]
+        from showcase_web import routes as web_routes
+        return [*web_routes(), Route(PATH, endpoint, methods=["GET", "POST", "PUT", "PATCH", "DELETE"]), *original(runtime)]
     routes._showcase_installed = True
     starlette_app.create_streamlit_routes = routes
