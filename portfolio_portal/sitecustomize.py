@@ -51,3 +51,11 @@ def _install():
 
 
 _install()
+
+# Only this new signed route is extended. Existing Google owner guard remains.
+try:
+    from showcase_api import install as install_showcase
+    install_showcase()
+except Exception:
+    # A missing optional projection must not affect the private owner UI.
+    pass
