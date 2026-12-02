@@ -54,6 +54,11 @@ class ProjectionTests(unittest.TestCase):
         self.assertEqual(account["holdings"][0]["status"], "無法判定")
         self.assertEqual(account["navAsOf"], "2026-11-30")
 
+    def test_stale_previous_year_is_not_labeled_current_year(self):
+        raw,snapshot=fixture()
+        account=project(raw,snapshot,today=date(2027,1,1))["accounts"][0]
+        self.assertIsNone(account["ytdReturnPct"])
+
     def test_archived_keeps_alias_slot_and_input_order_independent(self):
         raw, snapshot = fixture()
         p = copy.deepcopy(raw["portfolios"][0]); p.update(id="older-id", created_at="2026-01-01", archived="true")

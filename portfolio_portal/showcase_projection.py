@@ -90,7 +90,7 @@ def project_account(p, label, raw, snapshot, pools, today):
         peak = max(peak, point["index"])
         drawdown = min(drawdown, point["index"] / peak - 1)
     ytd = None
-    if end:
+    if end and end[:4] == str(today.year):
         if start[:4] == end[:4]:
             ytd = cumulative
         else:

@@ -9,7 +9,8 @@ import time
 PATH = "/showcase/v1/performance"
 # Public verification key is installed for this single owner-private Site.
 PUBLIC_KEY = "GkzuhWRRz//Af1g4kLaTUs3jvO/DBswtaenbHAx74dA="
-_lock = threading.Lock()
+_nonce_lock = threading.Lock()
+_cache_lock = threading.Lock()
 _seen = {}
 _cache = None
 _cache_at = 0
@@ -26,7 +27,7 @@ def verify(headers, now=None):
         key.verify(base64.b64decode(signature, validate=True), f"GET\n{PATH}\n{stamp}\n{nonce}".encode())
     except Exception:
         return False
-    with _lock:
+    with _nonce_lock:
         for old in [n for n, t in _seen.items() if now-t > 240]:
             del _seen[old]
         if nonce in _seen or len(_seen) >= 2000:
@@ -67,7 +68,7 @@ def read_projection():
 
 def cached_projection():
     global _cache, _cache_at
-    with _lock:
+    with _cache_lock:
         if _cache is not None and time.monotonic()-_cache_at < 120:
             return _cache
         result = read_projection()
