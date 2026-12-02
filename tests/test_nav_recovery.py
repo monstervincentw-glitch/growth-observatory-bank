@@ -46,3 +46,19 @@ class RecoveryTests(unittest.TestCase):
         self.assertEqual(pending,['2026-12-01'])
 
 if __name__=='__main__':unittest.main()
+
+
+def test_successful_noop_reuses_batch_without_extra_nav_read():
+    from unittest.mock import Mock, patch
+    from nav_recovery import run
+    store = Mock()
+    store.client = Mock()
+    raw = {'portfolios':[{'id':'p','market':'TW'}], 'transactions':[], 'nav':[]}
+    snapshot = {'markets':{'TW':{'macro':{'marketAsOf':'2026-12-02'},'stocks':[]}}}
+    with patch('nav_recovery.plan',return_value=([],[])):
+        result = run(store,snapshot,records=raw)
+    assert result['status'] == 'COMPLETE'
+    assert result['added'] == 0
+    store.nav_snapshots.assert_not_called()
+    store.read_snapshot.assert_not_called()
+    store.record_nav_snapshot.assert_not_called()

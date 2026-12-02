@@ -101,8 +101,8 @@ def run(store=None, snapshot=None, records=None):
                                for s in block["stocks"] if s.get("integrity") is True
                                and not s.get("sourceError") and not s.get("marketEvent")
                                and s.get("priceDate") == day and s.get("close")}}
-        records, pending = plan(portfolios, records["transactions"], records["nav"], cutoff, load)
-        added = sum(bool(store.record_nav_snapshot(**r)) for r in records)
+        proposed, pending = plan(portfolios, records["transactions"], records["nav"], cutoff, load)
+        added = sum(bool(store.record_nav_snapshot(**r)) for r in proposed)
         # If filling an older hole, recompute only subsequent derived returns.
         # Keep all saved NAV amounts, trades and original source evidence intact.
         if added:
@@ -112,7 +112,7 @@ def run(store=None, snapshot=None, records=None):
             history = store._decode_rows(raw[1:], NAV_HEADERS)
             transactions = store.transactions()
             earliest = {}
-            for record in records:
+            for record in proposed:
                 pid, day = record["portfolio_id"], record["session_date"]
                 earliest[pid] = min(earliest.get(pid, day), day)
             edits = []
@@ -127,6 +127,6 @@ def run(store=None, snapshot=None, records=None):
             if edits:
                 store.nav_tab.batch_update(edits, value_input_option="RAW")
         saved = {(r["portfolio_id"], r["date"]) for r in (store.nav_snapshots() if added else records["nav"])}
-        if not {(r["portfolio_id"],r["session_date"]) for r in records} <= saved:
+        if not {(r["portfolio_id"],r["session_date"]) for r in proposed} <= saved:
             raise RuntimeError("Recovery readback failed")
         return dict(status="COMPLETE" if not pending else "PENDING_PRICES", added=added, through=cutoff, pending=pending)
