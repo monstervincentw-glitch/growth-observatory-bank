@@ -83,6 +83,8 @@ def project_account(p, label, raw, snapshot, pools, today):
     points = [{"date": d, "index": ratio(n, principal) * 100} for d, n in sorted(dated.items())] if flows_ok and principal > 0 else []
     if points:
         points.insert(0, {"date": start, "index": 100, "inception": True})
+    from nav_recovery import sessions
+    missing_days = [d for d in sessions(start, info["date"], market) if d not in dated] if start and start <= info["date"] else []
     end = points[-1]["date"] if points else None
     cumulative = points[-1]["index"] / 100 - 1 if points else None
     peak, drawdown = 100., 0.
@@ -118,7 +120,7 @@ def project_account(p, label, raw, snapshot, pools, today):
             "maxDrawdownPct": drawdown if points else None,
             "cashWeightPct": ratio(account["cash"], valued["nav"]) if valued["nav"] and not later_trade else None,
             "curve": points, "holdings": holdings, "exits": closed_trades(txs),
-            "notice": "偵測到組合內追加或提領，暫停顯示報酬率" if not flows_ok else ("尚無可用淨值紀錄" if not points else None)}
+            "notice": "偵測到組合內追加或提領，暫停顯示報酬率" if not flows_ok else ("尚無可用淨值紀錄" if not points else (f"尚缺 {len(missing_days)} 個交易日淨值，等待行情補齊" if missing_days else None))}
 
 
 def project(raw, snapshot, pools=None, today=None):

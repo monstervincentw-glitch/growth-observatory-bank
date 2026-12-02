@@ -99,8 +99,16 @@ def monitor_loop():
     # within seconds, colliding with the owner opening the app.
     time.sleep(20)
     seen = set()
+    last_recovery = 0
     zone = ZoneInfo("Asia/Taipei")
     while True:
+        if time.monotonic() - last_recovery >= 300:
+            try:
+                from nav_recovery import run as recover_nav
+                print(json.dumps({"nav_recovery": recover_nav()}), flush=True)
+            except Exception as exc:
+                print(json.dumps({"nav_recovery": "retry_pending", "error": exc.__class__.__name__}), flush=True)
+            last_recovery = time.monotonic()
         slot = taipei_slot(datetime.now(zone))
         if slot and slot not in seen:
             _safe_monitor()

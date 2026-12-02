@@ -3,3 +3,4 @@ gspread>=6.1,<7
 requests>=2.32,<3
 cryptography>=43,<50
 pytest>=8,<10
+exchange-calendars==4.13.2

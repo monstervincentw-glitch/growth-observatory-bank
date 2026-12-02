@@ -580,7 +580,8 @@ def render_dashboard(store, portfolio, transactions, block, entry_batch, transit
                     color="#b28b53", strokeWidth=3,
                 ).encode(
                     x=alt.X("date:T", title=None,
-                            axis=alt.Axis(format="%m/%d", labelAngle=0, grid=False)),
+                            axis=alt.Axis(format="%m/%d", labelAngle=0, grid=False,
+                                          values=list(curve["date"]) if len(curve)<=12 else alt.Undefined)),
                     y=alt.Y("nav:Q", title="淨值 (USD)",
                             scale=alt.Scale(domain=[max(0, lower - padding), upper + padding], zero=False),
                             axis=alt.Axis(format=",.0f", tickCount=5, grid=True)),

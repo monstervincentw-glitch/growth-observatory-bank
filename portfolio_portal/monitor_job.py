@@ -39,35 +39,16 @@ def run():
     current = portfolio_reviews(portfolios, transactions, snapshot, entry["batch"])
     changed = store.append_monitor_results(current)
     transitions = store.append_exit_transitions(current)
-    nav_new_count=0
-    # Save verified account NAV separately from owner-created positions/trades.
-    # Use only a full, confirmed same-session quote for every held security.
-    for p in portfolios:
-        market=p["market"]
-        # Google Apps Script owns US NAV writes; keep one writer per market.
-        if market == "US":
-            continue
-        block=snapshot["markets"][market]
-        asof=block["macro"]["marketAsOf"]
-        if data_too_old(asof):
-            continue
-        account=compute_account(transactions,p["id"])
-        valued=portfolio_value(account,block)
-        if valued["nav"] is None:
-            continue
-        if store.record_nav_snapshot(
-            portfolio_id=p["id"], session_date=asof,
-            nav=valued["nav"],cash=valued["cash"],
-            equity_value=valued["market_value"]
-        ):
-            nav_new_count+=1
+    from nav_recovery import run as recover_nav
+    recovery = recover_nav(store, snapshot)
+    nav_new_count = recovery['added']
     # Output aggregate status only. Never expose user positions, costs or trades in CI logs.
     print(json.dumps({
         "result":"complete", "source":source, "batch":entry["batch"],
         "market_dates":{m:snapshot["markets"][m]["macro"]["marketAsOf"] for m in ("US","TW")},
         "portfolio_count":len(portfolios), "monitored_position_count":len(current),
         "new_event_count":len(changed), "exit_transitions":len(transitions),
-        "entry_baselines":baseline_result, "nav_snapshots_created":nav_new_count,
+        "entry_baselines":baseline_result, "nav_snapshots_created":nav_new_count, "nav_recovery":recovery,
         "observation_warnings":len(notes),
         "at":datetime.now(timezone.utc).isoformat()
     },ensure_ascii=False))
