@@ -39,7 +39,8 @@ def plan(portfolios, transactions, history, cutoff, load=archive):
     try:
         newest = get(cutoff)
     except Exception:
-        return [], [cutoff]
+        # A not-yet-published latest archive must not block older recoverable gaps.
+        newest = {"stocks": {}}
     for p in portfolios:
         if p.get("market") != "TW":
             continue
@@ -84,7 +85,15 @@ def run(store=None, snapshot=None):
         cutoff = snapshot["markets"]["TW"]["macro"]["marketAsOf"]
         if cutoff > date.today().isoformat():
             raise ValueError("Future close")
-        records, pending = plan(portfolios, store.transactions(), store.nav_snapshots(), cutoff)
+        def load(day):
+            if day != cutoff:
+                return archive(day)
+            block = snapshot["markets"]["TW"]
+            return {"stocks": {s["symbol"]: {"bars": [{"date": day, "close": s["close"]}]}
+                               for s in block["stocks"] if s.get("integrity") is True
+                               and not s.get("sourceError") and not s.get("marketEvent")
+                               and s.get("priceDate") == day and s.get("close")}}
+        records, pending = plan(portfolios, store.transactions(), store.nav_snapshots(), cutoff, load)
         added = sum(bool(store.record_nav_snapshot(**r)) for r in records)
         # If filling an older hole, recompute only subsequent derived returns.
         # Keep all saved NAV amounts, trades and original source evidence intact.

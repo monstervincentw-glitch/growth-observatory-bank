@@ -37,4 +37,12 @@ class RecoveryTests(unittest.TestCase):
         self.assertEqual([r['session_date'] for r in rows],['2026-11-30'])
         self.assertFalse(pending)
 
+    def test_latest_archive_lag_does_not_block_older_gaps(self):
+        def load(day):
+            if day=='2026-12-01':raise ValueError('Not published yet')
+            return self.a
+        rows,pending=plan(self.p,self.t,[],'2026-12-01',load)
+        self.assertIn('2026-11-30',[r['session_date'] for r in rows])
+        self.assertEqual(pending,['2026-12-01'])
+
 if __name__=='__main__':unittest.main()
