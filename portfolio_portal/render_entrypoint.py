@@ -125,6 +125,10 @@ def streamlit_env():
 
 
 def main():
+    # Background workers also need shared strategy modules from the repo root.
+    # The Streamlit subprocess already gets this via `python -m`; this parent
+    # starts as a script and otherwise only has portfolio_portal on sys.path.
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
     secure = create_auth_config()
     if secure:
         import threading
