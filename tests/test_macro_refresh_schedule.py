@@ -22,6 +22,7 @@ class MacroRefreshSchedule(unittest.TestCase):
                  'liveMacroPolicy': worker.LIVE_MACRO_POLICY}
         snapshot = {'markets': {'US': {'macro': macro, 'stocks': [
             {'financial': {'date_basis': 'LIVE_OBSERVED_SEC'}}]}}}
+        snapshot['markets']['TW'] = {'macro': macro, 'stocks': []}
         batch = {'day': '2026-11-20'}
         import json
         book = unittest.mock.Mock()
@@ -32,6 +33,7 @@ class MacroRefreshSchedule(unittest.TestCase):
         client.open_by_key.return_value = book
         with patch('research.decode_envelope', return_value={'snapshot': snapshot}), \
              patch('pool_check.audit', return_value=None), \
+             patch('taiwan_capture.recover_quotes', return_value=None), \
              patch.object(worker, 'get_json') as source, \
              patch.object(worker, 'latest_finance') as finance:
             worker.run_cycle(client, 'node', {})

@@ -4,14 +4,13 @@ import base64
 from datetime import datetime, timezone
 import gzip
 import hashlib
-import io
+import shutil
 import json
 import os
 from pathlib import Path
 import subprocess
 import tarfile
 import tempfile
-import threading
 import time
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
@@ -21,8 +20,6 @@ ROOT = Path(__file__).resolve().parent.parent
 STATUS = ["market", "session_date", "status", "stage", "completed", "expected", "attempts",
           "at", "error", "next_retry", "financial_reused", "financial_refreshed", "batch"]
 RUNTIME = ["scope", "part", "parts", "sha256", "payload"]
-START_LOCK = threading.Lock()
-STARTED = False
 LIVE_MACRO_POLICY = "post-release-20261121"
 
 
@@ -58,15 +55,32 @@ def ensure_node():
     origin = f"https://nodejs.org/dist/v{version}/"
     with urlopen(origin + "SHASUMS256.txt", timeout=30) as response:
         checks = dict(line.split()[::-1] for line in response.read().decode().splitlines() if line.strip())
-    with urlopen(origin + name, timeout=60) as response:
-        raw = response.read(80_000_001)
-    if len(raw) > 80_000_000 or hashlib.sha256(raw).hexdigest() != checks.get(name):
-        raise ValueError("Official Node checksum failed")
-    with tarfile.open(fileobj=io.BytesIO(raw), mode="r:xz") as archive:
-        executable = archive.extractfile(f"node-v{version}-linux-x64/bin/node").read()
     target.parent.mkdir(exist_ok=True)
-    target.write_bytes(executable)
-    target.chmod(0o755)
+    # Stream to disk: retaining the archive, decompressed tar and executable
+    # together can consume most of a 512MiB instance during cold start.
+    with tempfile.TemporaryDirectory(dir=target.parent) as directory:
+        download = Path(directory) / name
+        digest, total = hashlib.sha256(), 0
+        with urlopen(origin + name, timeout=60) as response, download.open("wb") as output:
+            while chunk := response.read(1024 * 1024):
+                total += len(chunk)
+                if total > 80_000_000:
+                    raise ValueError("Official Node download too large")
+                digest.update(chunk)
+                output.write(chunk)
+        if digest.hexdigest() != checks.get(name):
+            raise ValueError("Official Node checksum failed")
+        executable = Path(directory) / "node"
+        with tarfile.open(download, mode="r|xz") as archive:
+            for member in archive:
+                if member.name == f"node-v{version}-linux-x64/bin/node" and member.isfile():
+                    with archive.extractfile(member) as source, executable.open("wb") as output:
+                        shutil.copyfileobj(source, output, length=1024 * 1024)
+                    break
+            else:
+                raise ValueError("Official Node executable missing")
+        executable.chmod(0o755)
+        executable.replace(target)
     return str(target)
 
 
@@ -194,6 +208,7 @@ def latest_finance(runtime, market, day, seed):
 
 def run_cycle(client, node, seed):
     from research import decode_envelope
+    failed = False
     book = client.open_by_key(BOOK)
     # Check the saved cohort independently of quote refresh. A completed close
     # must not suppress the daily membership audit. No second scheduler/writer.
@@ -281,6 +296,7 @@ def run_cycle(client, node, seed):
                 source, target = Path(directory) / "input.json", Path(directory) / "output.json"
                 source.write_text(json.dumps(payload))
                 environment = dict(os.environ, NODE_USE_ENV_PROXY="1")
+                node = node or ensure_node()
                 result = subprocess.run([node, "--max-old-space-size=192", str(ROOT / "engine/pipeline-job.mjs"), str(source), str(target)],
                                         cwd=ROOT, env=environment, capture_output=True, text=True, timeout=600)
                 if result.returncode:
@@ -309,44 +325,28 @@ def run_cycle(client, node, seed):
             status("COMPLETE", "published", outcome=outcome)
             print(json.dumps({"pipeline": "published", "market": market, "day": day,
                               "count": len(batch["quotes"]), "batch": outcome["batch"]}), flush=True)
-            # Reuse the existing owner-only monitor. It never writes US NAV;
-            # that remains owned by the Google capture task.
-            try:
-                from monitor_job import run
-                run()
-            except Exception as error:
-                print(json.dumps({"pipeline_monitor": type(error).__name__}), flush=True)
         except Exception as error:
+            failed = True
             status("FAILED", "macro_refresh" if macro_only else "daily_update", str(error))
             print(json.dumps({"pipeline": "failed", "market": market, "day": day,
                               "error": str(error)[:500]}), flush=True)
 
+    return not failed
 
-def loop():
+
+def run_once():
+    """A bounded scheduled process; never stay resident in the web supervisor."""
     from storage import sheets_client
-    try:
-        node = ensure_node()
-        seed = json.loads((Path(__file__).parent / "pipeline_seed.json").read_text())
-        client = sheets_client(json.loads(os.environ["GOOGLE_SERVICE_ACCOUNT_JSON"]))
-    except Exception as error:
-        print(json.dumps({"pipeline_start": type(error).__name__, "error": str(error)[:300]}), flush=True)
-        return
-    while True:
-        try:
-            local = datetime.now(ZoneInfo("Asia/Taipei"))
-            # Google heartbeat wakes the existing free service only while work
-            # is pending. No background AI/API use and no new paid service.
-            if 6 <= local.hour <= 23:
-                run_cycle(client, node, seed)
-        except Exception as error:
-            print(json.dumps({"pipeline_cycle": type(error).__name__, "error": str(error)[:300]}), flush=True)
-        time.sleep(300)
+    node = None  # Install runtime only if a new calculation actually needs it.
+    seed = json.loads((Path(__file__).parent / "pipeline_seed.json").read_text())
+    client = sheets_client(json.loads(os.environ["GOOGLE_SERVICE_ACCOUNT_JSON"]))
+    succeeded = run_cycle(client, node, seed)
+    # Run once after publication/check; no separate simultaneous NAV worker.
+    from monitor_job import run
+    result = run()
+    if succeeded is False or result["status"] == "PENDING_PRICES":
+        raise SystemExit(2)
 
 
-def start_pipeline():
-    global STARTED
-    with START_LOCK:
-        if STARTED:
-            return
-        STARTED = True
-        threading.Thread(target=loop, daemon=True, name="daily-research").start()
+if __name__ == "__main__":
+    run_once()

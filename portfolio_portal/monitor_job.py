@@ -24,23 +24,26 @@ def run():
     store = PortfolioSheets(client, private_id)
     entry, source, notes = latest_research(client)
     snapshot = entry["snapshot"]
-    portfolios = store.portfolios()
-    transactions = store.transactions()
+    records = store.read_snapshot()
+    portfolios = [p for p in records["portfolios"] if str(p.get("archived") or "").lower() != "true"]
+    transactions = records["transactions"]
     baseline_result = "skipped"
     try:
         added = sync_entry_baselines(store, transactions, portfolios, snapshot)
         baseline_result = "recorded" if added else "unchanged"
+        if added:
+            records["baselines"] = [*records["baselines"], *added]
     except Exception as exc:
         baseline_result = exc.__class__.__name__
     try:
-        transactions = apply_official_baselines(transactions, store.entry_baselines())
+        transactions = apply_official_baselines(transactions, records["baselines"])
     except Exception as exc:
         baseline_result = exc.__class__.__name__
     current = portfolio_reviews(portfolios, transactions, snapshot, entry["batch"])
     changed = store.append_monitor_results(current)
     transitions = store.append_exit_transitions(current)
     from nav_recovery import run as recover_nav
-    recovery = recover_nav(store, snapshot)
+    recovery = recover_nav(store, snapshot, records=records)
     nav_new_count = recovery['added']
     # Output aggregate status only. Never expose user positions, costs or trades in CI logs.
     print(json.dumps({
@@ -52,6 +55,8 @@ def run():
         "observation_warnings":len(notes),
         "at":datetime.now(timezone.utc).isoformat()
     },ensure_ascii=False))
+
+    return recovery
 
 
 if __name__=="__main__":

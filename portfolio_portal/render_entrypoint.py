@@ -81,41 +81,6 @@ def taipei_slot(now):
     return None
 
 
-def _safe_monitor():
-    try:
-        sys.path.insert(0, str(Path(__file__).resolve().parent))
-        from monitor_job import run
-        run()
-    except Exception as exc:
-        # Class name only: exception text can contain sheet cells or key fragments.
-        print(json.dumps({"result": "monitor_error", "error": exc.__class__.__name__}), flush=True)
-
-
-def monitor_loop():
-    import time
-    from zoneinfo import ZoneInfo
-    # Do not run a full Sheets scan on every cold start: if the server boots
-    # inside a scheduled slot the previous code ran the same monitor twice
-    # within seconds, colliding with the owner opening the app.
-    time.sleep(20)
-    seen = set()
-    last_recovery = 0
-    zone = ZoneInfo("Asia/Taipei")
-    while True:
-        if time.monotonic() - last_recovery >= 300:
-            try:
-                from nav_recovery import run as recover_nav
-                print(json.dumps({"nav_recovery": recover_nav()}), flush=True)
-            except Exception as exc:
-                print(json.dumps({"nav_recovery": "retry_pending", "error": exc.__class__.__name__}), flush=True)
-            last_recovery = time.monotonic()
-        slot = taipei_slot(datetime.now(zone))
-        if slot and slot not in seen:
-            _safe_monitor()
-            seen.add(slot)
-        time.sleep(60)
-
-
 def streamlit_env():
     env = os.environ.copy()
     portal = str(Path(__file__).resolve().parent)
@@ -132,9 +97,8 @@ def main():
     secure = create_auth_config()
     if secure:
         import threading
-        from pipeline_worker import start_pipeline
-        start_pipeline()
-        threading.Thread(target=monitor_loop, daemon=True).start()
+        from background_jobs import loop
+        threading.Thread(target=loop, daemon=True, name="portfolio-jobs").start()
     mode = "app.py" if secure else "setup_landing.py"
     port=os.environ.get("PORT","10000")
     subprocess.run(

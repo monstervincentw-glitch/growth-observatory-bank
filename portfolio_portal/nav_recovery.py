@@ -32,9 +32,16 @@ def sessions(start, end, market="TW"):
 
 def plan(portfolios, transactions, history, cutoff, load=archive):
     proposed, pending, cache = [], [], {}
+    symbols = {t.get("symbol") for t in transactions if t.get("symbol")}
     def get(day):
         if day not in cache:
-            cache[day] = load(day)
+            data = load(day)
+            # Keep only price fields used by the ledger, not full research
+            # archives for every missing day. Fixed public URLs remain unchanged.
+            cache[day] = {"stocks": {symbol: {"bars": [
+                {"date": b.get("date"), "close": b.get("close")}
+                for b in data.get("stocks", {}).get(symbol, {}).get("bars", [])]}
+                for symbol in symbols}}
         return cache[day]
     try:
         newest = get(cutoff)
@@ -70,13 +77,14 @@ def plan(portfolios, transactions, history, cutoff, load=archive):
     return sorted(proposed, key=lambda r: (r["session_date"],r["portfolio_id"])), sorted(set(pending))
 
 
-def run(store=None, snapshot=None):
+def run(store=None, snapshot=None, records=None):
     with LOCK:
         if store is None:
             from storage import PortfolioSheets, sheets_client
             client = sheets_client(json.loads(os.environ["GOOGLE_SERVICE_ACCOUNT_JSON"]))
             store = PortfolioSheets(client, os.environ["PRIVATE_PORTFOLIO_SHEET_ID"])
-        portfolios = store.portfolios()
+        records = store.read_snapshot() if records is None else records
+        portfolios = [p for p in records["portfolios"] if str(p.get("archived") or "").lower() != "true"]
         if not any(p.get("market") == "TW" for p in portfolios):
             return dict(status="NO_TW_ACCOUNTS", added=0, pending=[])
         if snapshot is None:
@@ -93,7 +101,7 @@ def run(store=None, snapshot=None):
                                for s in block["stocks"] if s.get("integrity") is True
                                and not s.get("sourceError") and not s.get("marketEvent")
                                and s.get("priceDate") == day and s.get("close")}}
-        records, pending = plan(portfolios, store.transactions(), store.nav_snapshots(), cutoff, load)
+        records, pending = plan(portfolios, records["transactions"], records["nav"], cutoff, load)
         added = sum(bool(store.record_nav_snapshot(**r)) for r in records)
         # If filling an older hole, recompute only subsequent derived returns.
         # Keep all saved NAV amounts, trades and original source evidence intact.
@@ -118,7 +126,7 @@ def run(store=None, snapshot=None):
                     edits.append({"range": f"G{index}:I{index}", "values": [values]})
             if edits:
                 store.nav_tab.batch_update(edits, value_input_option="RAW")
-        saved = {(r["portfolio_id"], r["date"]) for r in store.nav_snapshots()}
+        saved = {(r["portfolio_id"], r["date"]) for r in (store.nav_snapshots() if added else records["nav"])}
         if not {(r["portfolio_id"],r["session_date"]) for r in records} <= saved:
             raise RuntimeError("Recovery readback failed")
         return dict(status="COMPLETE" if not pending else "PENDING_PRICES", added=added, through=cutoff, pending=pending)
