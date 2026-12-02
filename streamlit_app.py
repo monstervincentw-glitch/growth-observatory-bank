@@ -23,6 +23,7 @@ from taiwan_fund_research import render as render_taiwan_fund_research
 from performance_view import Reader as PerformanceReader, fetch as fetch_performance, overlay as overlay_performance
 from performance.publication import decode as decode_performance
 from performance.backtest_window import available_end_year, cohort_window
+from performance.three_report_view import render as render_three_report_backtest
 
 # Streamlit can reload this entry point while Python still holds old helpers.
 if "fallback" not in (SnapshotReader.read.__kwdefaults__ or {}):
@@ -425,8 +426,11 @@ def primary_performance(market):
 
 
 def backtest(research, nav):
+    market = market_picker(st)
+    if market == "US":
+        render_three_report_backtest(st, trend_chart, table, legacy_backtest)
+        return
     with st.container(horizontal=True, gap="small", vertical_alignment="bottom"):
-        market = market_picker(st)
         rows = research[market.lower()]
         live = primary_performance(market)
         latest_year = available_end_year(nav, market, live)
