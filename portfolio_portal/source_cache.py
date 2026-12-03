@@ -23,9 +23,22 @@ def save(url,data):
     write(path(key(url)),{'expires':time.time()+3600,'status':200,'body':body,'headers':{'content-type':'application/json'}})
 
 def write(target,item):
+    try:_write(target,item)
+    except OSError:pass
+
+def _write(target,item):
     temp=target.with_suffix('.'+str(os.getpid())+'.tmp');temp.write_text(json.dumps(item));temp.chmod(0o600);temp.replace(target)
 def cooldown(url):
     try:return float(json.loads(path('cooldown\n'+urlparse(url).hostname).read_text())['until'])
     except (OSError,ValueError,KeyError):return 0
 
 def block(url,until):write(path('cooldown\n'+urlparse(url).hostname),{'until':max(until,cooldown(url))})
+
+def cleanup():
+    root=Path(tempfile.gettempdir())/'growth-source-cache'
+    if not root.exists():return
+    for item in root.glob('*.json'):
+        try:
+            value=json.loads(item.read_text())
+            if max(value.get('expires',0),value.get('until',0))<time.time():item.unlink(missing_ok=True)
+        except (OSError,ValueError,TypeError):pass

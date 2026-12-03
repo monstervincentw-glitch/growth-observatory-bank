@@ -91,3 +91,24 @@ def test_full_collector_repeated_success_uses_persisted_results_without_source_r
     saved=private_publication.decode(store.book.rows)
     assert saved['showcase']['accounts'][0]['valuationAsOf']==DAY
     assert 'p' not in [a['key'] for a in saved['showcase']['accounts']]
+
+def test_yahoo_cooldown_does_not_block_independent_funding_refresh():
+    from held_updates import refresh_funding
+    import time
+    state={'providerRetryAt':time.time()+3600};snap=snapshot({'US':['MU']})
+    apply_prices(state,snap,{'US':DAY,'TW':DAY})
+    transform=Mock(return_value={'requests':1,'macro':{'decision':'non_red','categoryStates':{'rates':False,'conditions':False,'inflation':False}}})
+    refresh_funding(state,snap,{'US':DAY,'TW':DAY},None,RequestGuard(state),transform)
+    transform.assert_called_once()
+    assert snap['markets']['US']['macro']['decision']=='non_red'
+
+def test_one_official_otc_batch_fills_all_held_closes_and_then_avoids_yahoo():
+    from held_updates import official_tw_closes
+    state={};snap=snapshot({'TW':['1234','5678']})
+    for stock in snap['markets']['TW']['stocks']:stock['ticker']=stock['symbol']+'.TWO'
+    session=Mock();session.get.return_value.json.return_value=[{'SecuritiesCompanyCode':s,'Date':'115/12/02','Close':'100'}for s in ['1234','5678']]
+    guard=RequestGuard(state)
+    official_tw_closes(state,snap,{'TW':DAY},guard,session,'slot')
+    official_tw_closes(state,snap,{'TW':DAY},guard,session,'slot')
+    pending=fetch_quotes(state,snap,{('TW',s):{DAY}for s in ['1234','5678']},{},guard,session)
+    assert not pending and session.get.call_count==1

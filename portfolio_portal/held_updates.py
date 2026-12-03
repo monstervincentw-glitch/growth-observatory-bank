@@ -106,6 +106,19 @@ def parse_prices(data,market,ticker,end):
     split_days=[datetime.fromtimestamp(int(t),zone).date().isoformat() for t in x.get('events',{}).get('splits',{})]
     return rows,split_days
 
+def official_tw_closes(state,snapshot,targets,guard,session,slot):
+    from taiwan_capture import SOURCE,merge_quotes
+    day=targets['TW'];stocks=snapshot['markets']['TW']['stocks']
+    needed=[s for s in stocks if s.get('ticker','').endswith('.TWO') and day not in state.get('prices',{}).get('TW:'+s['symbol'],{})]
+    if not needed:return
+    def fetch():return guard.network(session,SOURCE)
+    try:
+        rows=guard.call('TW:official-close:'+day+':'+str(slot),fetch)
+        batch=merge_quotes(needed,[],None,rows,day,stamp())
+        for symbol,p in batch['quotes'].items():
+            state.setdefault('prices',{}).setdefault('TW:'+symbol,{})[day]={'close':p['close'],'source':p['source'],'currency':'TWD'}
+    except Exception:pass
+
 def fetch_quotes(state,snapshot,needed,batches,guard,session):
     cache=state.setdefault('prices',{});pending=[]
     for (market,symbol),days in sorted(needed.items()):
@@ -137,7 +150,7 @@ def fetch_quotes(state,snapshot,needed,batches,guard,session):
                 prices.update(guard.call('quote:'+key+':'+target+':'+hashlib.sha256('|'.join(missing).encode()).hexdigest()[:8],fetch))
             except Exception as error:pending.append({'market':market,'symbol':symbol,'reason':type(error).__name__})
         if target not in prices:pending.append({'market':market,'symbol':symbol,'reason':'MISSING_CLOSE'})
-    return pending
+    return list({(r['market'],r['symbol']):r for r in pending}.values())
 
 def apply_prices(state,snapshot,targets):
     for market,block in snapshot['markets'].items():
@@ -153,7 +166,7 @@ def apply_prices(state,snapshot,targets):
         missing=[s['symbol'] for s in block['stocks'] if not s['integrity']]
         block['macro']['marketComplete']=not missing
         block['macro']['quoteCoverage']={'status':'PARTIAL' if missing else 'COMPLETE','updated':len(block['stocks'])-len(missing),'retained':len(missing),'affected':missing}
-        block['heldStatus']={'valuationDate':target,'pricePending':missing,'financialPending':[s['symbol']for s in block['stocks']if s.get('financialPending')],
+        block['heldStatus']={**block.get('heldStatus',{}),'valuationDate':target,'pricePending':missing,'financialPending':[s['symbol']for s in block['stocks']if s.get('financialPending')],
                              'financialCheckedAt':max((s.get('financialCheckedAt','')for s in block['stocks']),default=None),
                              'fundingCheckedAt':state.get('funding',{}).get(market,{}).get('at')}
     return snapshot
@@ -191,7 +204,7 @@ def refresh_financial(state,snapshot,targets,guard,session,transform=node_job,sl
         for stock in block['stocks']:
             symbol=stock['symbol'];key=market+':'+symbol;prior=checked.get(key,{})
             try:
-                if prior.get('day')==targets[market] and (market=='US' or prior.get('slot')==slot) and prior.get('complete'):
+                if prior.get('day')==targets[market] and ((market=='US' and '-us-' not in slot) or prior.get('slot')==slot) and prior.get('complete'):
                     guard.metrics['cacheHits']+=1;stock['financialPending']=False;continue
                 if market=='US':
                     cik=stock.get('cik')
@@ -201,7 +214,7 @@ def refresh_financial(state,snapshot,targets,guard,session,transform=node_job,sl
                         if not cik:raise ValueError('CIK unavailable')
                         stock['cik']=cik
                     code=str(cik).zfill(10)
-                    meta=guard.call('US:filing:'+code+':'+targets[market],lambda:filing_key(guard.network(session,'https://data.sec.gov/submissions/CIK'+code+'.json')))
+                    meta=guard.call('US:filing:'+code+':'+targets[market]+(':'+slot if '-us-' in slot else ':daily'),lambda:filing_key(guard.network(session,'https://data.sec.gov/submissions/CIK'+code+'.json')))
                     token=meta[1]
                     f=stock['financial']
                     changed=prior.get('token')!=token if prior.get('token') else str(f.get('max_input_filed',''))<meta[0]
@@ -247,7 +260,6 @@ def refresh_funding(state,snapshot,targets,seed,guard,transform=node_job,slot="d
         cached=state.setdefault('funding',{}).get(market,{})
         try:
             def get():
-                if time.time()<state.get('providerRetryAt',0):raise Deferred('Provider cooldown')
                 from pipeline_worker import macro_refresh_required
                 if bank.get('marketAsOf','')>=day and not macro_refresh_required(bank) and bank.get('decision')in('red','non_red'):
                     return {'macro':deepcopy(bank),'requests':0}
@@ -259,9 +271,12 @@ def refresh_funding(state,snapshot,targets,seed,guard,transform=node_job,slot="d
                 from core import funding_decision
                 if funding_decision(result.get('macro',{}))=='unknown':raise ValueError('Funding inputs incomplete')
                 return result
-            out=guard.call('funding:'+market+':'+day,get)
+            from pipeline_worker import macro_refresh_required
+            reusable=bank.get('marketAsOf','')>=day and not macro_refresh_required(bank) and bank.get('decision')in('red','non_red')
+            out={'macro':deepcopy(bank),'requests':0} if reusable else guard.call('funding:'+market+':'+day,get)
             macro=out['macro'];state['funding'][market]={'day':day,'macro':macro,'at':stamp()}
             block['macro'].update(deepcopy(macro));block['heldStatus']['fundingCheckedAt']=stamp()
+            block['heldStatus'].pop('fundingError',None)
         except Exception as error:
             block['macro'].update(decision='unknown',categoryStates={'rates':None,'conditions':None,'inflation':None},scoreRange=[0,3])
             block['heldStatus']['fundingError']=type(error).__name__
@@ -342,11 +357,11 @@ def run(client=None,store=None,clock=None,slot=None):
         for market,block in snapshot['markets'].items():
             for stock in block['stocks']:
                 check=state.get('financialChecks',{}).get(market+':'+stock['symbol'],{})
-                stock['financialPending']=not(check.get('complete') and check.get('day')==targets[market] and (market=='US' or check.get('slot')==str(slot)))
+                stock['financialPending']=not(check.get('complete') and check.get('day')==targets[market] and ((market=='US' and '-us-' not in str(slot)) or check.get('slot')==str(slot)))
             block['heldStatus']['financialPending']=[s['symbol'] for s in block['stocks'] if s['financialPending']]
             saved=state.get('funding',{}).get(market,{})
             if saved.get('day')!=targets[market]:
-                block['macro'].update(decision='unknown',categoryStates={'rates':None,'conditions':None,'inflation':None})
+                block['macro'].update(decision='unknown',categoryStates={'rates':None,'conditions':None,'inflation':None},scoreRange=[0,3])
         guard=RequestGuard(state)
         before=dict(guard.metrics);statuses={}
         # Persist a stage lease before external work so cold starts cannot cause
@@ -364,12 +379,21 @@ def run(client=None,store=None,clock=None,slot=None):
             write(store.book,state)
             try:work();return True
             except Exception as e:statuses[name]={'status':'FAILED','error':type(e).__name__};return False
+        def official():
+            official_tw_closes(state,snapshot,targets,guard,requests.Session(),slot)
+            statuses['official_close']={'status':'COMPLETE'}
+        stage('official_close',official)
         def prices():
-            pending=fetch_quotes(state,snapshot,needed,batches,guard,requests.Session())
+            session=requests.Session()
+            pending=fetch_quotes(state,snapshot,needed,batches,guard,session)
             apply_prices(state,snapshot,targets)
             nav=recover_held_nav(store,records,state,targets)
             statuses['prices']={'status':'PARTIAL' if pending or nav['pending'] else 'COMPLETE','pending':len(pending),'nav':nav}
-        stage('prices',prices)
+        if all(all(d in state.get('prices',{}).get(m+':'+symbol,{})for d in days)for (m,symbol),days in needed.items()):
+            apply_prices(state,snapshot,targets)
+            nav=recover_held_nav(store,records,state,targets)
+            statuses['prices']={'status':'PARTIAL' if nav['pending'] else 'COMPLETE','pending':0,'nav':nav}
+        else:stage('prices',prices)
         if 'heldStatus' not in snapshot['markets']['US']:apply_prices(state,snapshot,targets)
         publish(store,state,snapshot,records,statuses)
         def financials():
@@ -382,7 +406,10 @@ def run(client=None,store=None,clock=None,slot=None):
             refresh_funding(state,snapshot,targets,seed,guard,slot=slot)
             pending=sum(b['macro'].get('decision') not in ('red','non_red')for b in snapshot['markets'].values()if b['stocks'])
             statuses['funding']={'status':'PARTIAL' if pending else 'COMPLETE','pending':pending}
-        stage('funding',funding)
+        from pipeline_worker import macro_refresh_required
+        funding_cached=all(not b['stocks'] or ((seed or {}).get('markets',{}).get(m,{}).get('macro',{}).get('marketAsOf','')>=targets[m] and not macro_refresh_required(seed['markets'][m]['macro']) and seed['markets'][m]['macro'].get('decision')in('red','non_red')) for m,b in snapshot['markets'].items())
+        if funding_cached:funding()
+        else:stage('funding',funding)
         apply_prices(state,snapshot,targets)
         try:records['transactions']=apply_official_baselines(records['transactions'],records['baselines'])
         except Exception:statuses['baselines']={'status':'PENDING'}

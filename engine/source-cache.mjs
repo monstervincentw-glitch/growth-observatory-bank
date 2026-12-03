@@ -10,6 +10,7 @@ export function installSourceCache(){
  const path=k=>join(root,createHash('sha256').update(k).digest('hex')+'.json');
  const read=async p=>{try{return JSON.parse(await readFile(p,'utf8'));}catch{return null;}};
  const save=async(p,v)=>{await mkdir(root,{recursive:true,mode:0o700});const t=p+'.'+process.pid+'.tmp';await writeFile(t,JSON.stringify(v),{mode:0o600});await rename(t,p);};
+ const softSave=async(p,v)=>{try{await save(p,v);}catch{}};
  globalThis.fetch=async(url,options={})=>{
   const address=String(url),eligible=scope&&(!options.method||options.method==='GET')&&!options.headers?.Authorization;
   const cached=eligible?await read(path(scope+'\n'+address)):null;
@@ -19,9 +20,9 @@ export function installSourceCache(){
   metrics.networkRequests++;const response=await original(url,options);
   if([429,403].includes(response.status)){
    const raw=response.headers.get('Retry-After'),seconds=Number(raw),delay=Math.max(response.status===403?21600:900,Number.isFinite(seconds)&&seconds>0?seconds:(Date.parse(raw)-Date.now())/1000||2700);
-   metrics.retryAfter=Math.max(metrics.retryAfter,delay);await save(cp,{until:Date.now()/1000+delay});
+   metrics.retryAfter=Math.max(metrics.retryAfter,delay);await softSave(cp,{until:Date.now()/1000+delay});
   }
-  if(eligible&&response.ok){const body=await response.clone().text();if(body.length<=20000000)await save(path(scope+'\n'+address),{expires:Date.now()/1000+3600,status:response.status,body,headers:{'content-type':response.headers.get('content-type')||'text/plain'}});}
+  if(eligible&&response.ok){const body=await response.clone().text();if(body.length<=20000000)await softSave(path(scope+'\n'+address),{expires:Date.now()/1000+3600,status:response.status,body,headers:{'content-type':response.headers.get('content-type')||'text/plain'}});}
   return response;
  };
  return metrics;

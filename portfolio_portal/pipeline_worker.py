@@ -38,11 +38,17 @@ def now():
 
 
 def get_json(url):
+    import source_cache
+    saved=source_cache.read(url)
+    if saved is not None:return saved
+    if time.time()<source_cache.cooldown(url):raise RuntimeError('Public source cooldown')
     with urlopen(Request(url, headers={"User-Agent": "GrowthObservatory/1.0 daily research"}), timeout=30) as response:
         data = response.read(20_000_001)
     if len(data) > 20_000_000:
         raise ValueError("Source response too large")
-    return json.loads(data)
+    value=json.loads(data)
+    source_cache.save(url,value)
+    return value
 
 
 def ensure_node():
@@ -368,6 +374,8 @@ def run_once():
     from vgt_sync import sync
     scope=market_slot(datetime.now(timezone.utc)) or datetime.now(ZoneInfo('Asia/Taipei')).date().isoformat()+'-startup'
     os.environ['PUBLIC_INPUT_CACHE_SCOPE']=scope
+    from source_cache import cleanup
+    cleanup()
     client=sheets_client(json.loads(os.environ['GOOGLE_SERVICE_ACCOUNT_JSON']))
     held={'complete':False,'nextRetry':time.time()+900,'market_dates':{m:latest_close(m)for m in ('US','TW')}}
     try:
