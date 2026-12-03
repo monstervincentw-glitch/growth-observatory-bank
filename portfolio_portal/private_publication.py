@@ -62,7 +62,10 @@ def cached_read(book,force=False,clock=None):
         if old and clock()-old[0]<60:return old[1]
         try:value=read(book)
         except Exception:
-            if old:return {**old[1],'readWarning':'來源讀取失敗，顯示上次已保存結果'}
+            if old:
+                fallback={**old[1],'readWarning':'來源讀取失敗，顯示上次已保存結果'}
+                _CACHE[key]=(clock(),fallback)
+                return fallback
             raise
         _CACHE[key]=(clock(),value)
         return value

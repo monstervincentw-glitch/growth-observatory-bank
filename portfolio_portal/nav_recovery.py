@@ -30,7 +30,7 @@ def sessions(start, end, market="TW"):
     return [str(d.date()) for d in calendars.get_calendar("XTAI" if market == "TW" else "XNYS").sessions_in_range(pd.Timestamp(start), pd.Timestamp(end))]
 
 
-def plan(portfolios, transactions, history, cutoff, load=archive):
+def plan(portfolios, transactions, history, cutoff, load=archive, markets=("TW",)):
     proposed, pending, cache = [], [], {}
     symbols = {t.get("symbol") for t in transactions if t.get("symbol")}
     def get(day):
@@ -49,7 +49,7 @@ def plan(portfolios, transactions, history, cutoff, load=archive):
         # A not-yet-published latest archive must not block older recoverable gaps.
         newest = {"stocks": {}}
     for p in portfolios:
-        if p.get("market") != "TW":
+        if p.get("market") not in markets:
             continue
         pid = p["id"]
         mine = [t for t in transactions if t.get("portfolio_id") == pid]
@@ -57,7 +57,7 @@ def plan(portfolios, transactions, history, cutoff, load=archive):
         if not starts or min(starts) > cutoff:
             continue
         existing = {str(r["date"]) for r in history if r.get("portfolio_id") == pid}
-        for day in sessions(min(starts), cutoff):
+        for day in sessions(min(starts), cutoff, p["market"]):
             if day in existing:
                 continue
             try:

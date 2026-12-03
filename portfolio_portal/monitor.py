@@ -36,6 +36,10 @@ def data_too_old(asof, today=None):
 
 def review_holding(holding, strategy, macro):
     """For long-hold and custom portfolios avoid inventing a sell rule."""
+    if holding["stock"].get("financialPending"):
+        from copy import deepcopy
+        holding=deepcopy(holding)
+        holding["stock"]["financial"]["financial_status"]="pending_latest_confirmation"
     if strategy in ("A", "B"):
         return exit_review(holding, macro)
     s=holding["stock"]
@@ -84,13 +88,13 @@ def portfolio_reviews(portfolios, transactions, snapshot, batch, today=None):
             else:
                 review=review_holding(h,p["strategy"],macro)
             events.append(_event_row(p,h["symbol"],review,asof,batch))
+        stocks={s["symbol"]:s for s in block["stocks"]}
         for symbol in valued["missing_prices"]:
             if symbol not in found:
-                events.append(_event_row(
-                    p,symbol,{"status":"無法判定","reasons":[],
-                    "unknown":["無法判定：這檔持股沒有同日可驗證行情或已停止交易"],
-                    "financial_period":None,"observed_at":None},
-                    asof,batch))
+                stock=stocks.get(symbol,{'symbol':symbol,'integrity':False,'financial':{},'evaluation':{}})
+                holding={'stock':stock,'symbol':symbol,'lots':account['lots'][symbol]}
+                review=review_holding(holding,p['strategy'],macro)
+                events.append(_event_row(p,symbol,review,asof,batch))
     return events
 
 

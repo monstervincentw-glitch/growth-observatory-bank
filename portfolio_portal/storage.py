@@ -314,11 +314,11 @@ class PortfolioSheets:
         with self._lock:
             return self._rows(self.exit_transition_tab, EXIT_TRANSITION_HEADERS)
 
-    def append_exit_transitions(self, current):
+    def append_exit_transitions(self, current, history=None):
         """Record first trigger and later resolution. Does not edit old rows."""
         from monitor import condition_transitions
         with self._lock:
-            history = self.exit_transitions()
+            history = self.exit_transitions() if history is None else history
             changes = condition_transitions(current, history)
             if not changes:
                 return []
@@ -475,3 +475,32 @@ class PortfolioSheets:
                 raise RuntimeError("Google Sheet 寫入確認失敗，請先查詢交易紀錄，勿重複提交")
             return record
 
+
+    def record_nav_batch(self, proposed, records):
+        """Append missing closes in one write/readback; caller owns collector lock.
+
+        US current-session NAV remains owned by the existing Google-only writer.
+        This batch writes Taiwan closes and older US gaps, never US current day.
+        """
+        from core import money,nav_extension
+        from datetime import date
+        with self._lock:
+            known={(r['portfolio_id'],r['date']) for r in records['nav']}
+            accounts={p['id'] for p in records['portfolios']}
+            history=list(records['nav']);fresh=[]
+            for p in sorted(proposed,key=lambda r:(r['session_date'],r['portfolio_id'])):
+                pid,day=p['portfolio_id'],p['session_date']
+                if (pid,day) in known:continue
+                if pid not in accounts or date.fromisoformat(day)>date.today():raise ValueError('Invalid NAV identity/date')
+                nav,cash,equity=map(money,(p['nav'],p['cash'],p['equity_value']))
+                extra=nav_extension(records['transactions'],pid,[r for r in history if r['portfolio_id']==pid],day,nav,cash,equity)
+                if extra is None:continue
+                row=dict.fromkeys(NAV_HEADERS,'');row.update(portfolio_id=pid,date=day,nav=str(nav),cash=str(cash),
+                    equity_value=str(equity),liabilities='0',source=p['source'],**extra)
+                fresh.append(row);history.append(row);known.add((pid,day))
+            if not fresh:return []
+            self.nav_tab.append_rows([[r[k] for k in NAV_HEADERS]for r in fresh],value_input_option='RAW')
+            saved=self.nav_snapshots();keys=[(r['portfolio_id'],r['date'])for r in saved]
+            if any(keys.count((r['portfolio_id'],r['date']))!=1 for r in fresh):raise RuntimeError('NAV batch readback failed')
+            records['nav']=saved
+            return fresh
