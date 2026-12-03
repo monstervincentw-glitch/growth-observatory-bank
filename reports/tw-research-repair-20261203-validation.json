@@ -1,5 +1,5 @@
 {
-  "stage": 2,
+  "stage": 4,
   "at": "2026-12-03T14:30:09.132818+00:00",
   "node": {
     "passed": 23,
@@ -13,5 +13,30 @@
   "liveCollection": false,
   "backtest": false,
   "strategyChanges": false,
-  "navLedgerChanges": false
+  "navLedgerChanges": false,
+  "deployment": {
+    "commit": "3614d4644c451bb8ba4c22096a51074cd62ae990",
+    "deployId": "dep-dc8nrcajnfac73eegesg",
+    "status": "live",
+    "healthStatus": 200
+  },
+  "bank": {
+    "merge": "0d3ee19509b535987c99b42f45e15b6f595a0f8a",
+    "nodePassed": 59,
+    "pythonObservationPassed": 9,
+    "mergeActionsRuns": 0
+  },
+  "postDeploy": {
+    "at": "2026-12-03T14:35:49Z",
+    "savedInputStatus": "COMPLETE",
+    "networkRequests": 0,
+    "navAdditions": 0
+  },
+  "twLiveResearch": {
+    "status": "PARTIAL",
+    "attempts": 4,
+    "lastCompleteDate": "2026-12-02",
+    "newBatchAcceptance": "PENDING_ORIGINAL_WINDOW",
+    "forcedRetry": false
+  }
 }

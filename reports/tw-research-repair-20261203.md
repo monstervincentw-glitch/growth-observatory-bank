@@ -1,4 +1,13 @@
-# TW research retry repair — 2026-12-03
+# 台股研究更新修復與階段驗收 — 2026-12-03
+
+## 完成狀態
+
+- 三個程式缺陷已修正：同日快照缺少歷史陣列、部分失敗覆蓋成功快取、HTTP 402 未進入來源冷卻。
+- 零成功批次只保存失敗進度，不覆蓋既有研究榜單；不產生策略賣出事件。
+- 私人站修正版已正式上線，健康檢查 HTTP 200 / ok。銀行 main 已合併；銀行畫面執行版本未經登入畫面驗證。
+- 今日台股研究資料仍為 PARTIAL；原四個更新時段已執行，未重設重試計數或強跑全池。最後完整研究日仍為 2026-12-02。
+- 程式上線與新資料完整發布分開驗收；尚未宣稱 80 檔更新恢復成功。
+
 
 ## Stage 1 — baseline and confirmed defects
 
@@ -34,5 +43,26 @@
 - Validation: Node 23/23; Python 126/126. Two third-party deprecation warnings; no test failures.
 - No strategy, threshold, universe, schedule, ledger, baseline or NAV changes. No live full-pool requests or backtests performed.
 
-- Stage 3: repository synchronization and deployment — pending.
-- Stage 4: read-only live verification / authorized TW incremental validation — pending; no all-market run_once.
+## Stage 3 — repository synchronization and deployment completed
+
+- Stage 1 durable checkpoint: c33ef4a1fdc3970491d980e3964a882cb5e51c85.
+- Tested private code checkpoint: b442307c5435002a75c3c0818ba6ae819f2ca954.
+- Private PR: https://github.com/monstervincentw-glitch/growth-observatory-bank/pull/23
+- Private merged/deployed commit: 3614d4644c451bb8ba4c22096a51074cd62ae990.
+- Render deploy: dep-dc8nrcajnfac73eegesg; status live at 2026-12-03T14:34:35.804299Z (22:34 Taipei).
+- Health endpoint returned HTTP 200 / ok.
+- Branch submission produced no deployment events; one explicit deployment was triggered after confirming no queued deployment. Service configuration was unchanged.
+- Bank PR: https://github.com/monstervincentw-glitch/growth-observatory-bank/pull/24
+- Bank main merge: 0d3ee19509b535987c99b42f45e15b6f595a0f8a.
+- Bank validation: Node 59/59 and Python market-observation 9/9.
+- Bank code-only merge used [skip ci]; the merge SHA had zero Actions runs. No push-triggered collection/replay was started; schedules unchanged.
+
+## Stage 4 — post-deploy saved-input verification completed; new TW batch pending
+
+- At 2026-12-03T14:35:49Z, the existing background worker reported COMPLETE for saved holdings inputs, with prices, financial-version checks, funding and NAV stages complete.
+- That post-deploy receipt reported zero network requests, zero fetch attempts, zero failures and zero NAV additions. No private holdings, account identifiers or monetary values are included in this report.
+- Shared Sheets TW pipeline_status remained the original 2026-12-03T13:28:24Z attempt: PARTIAL, updated 0, retained 80, attempt count 4, next_retry 0, batch v29-86cbf9834f44a0a7.
+- No TW source retry was forced after the original time windows/budget were exhausted. No direct all-market run_once, extra monitor_job or nav_recovery was launched.
+- Acceptance still pending: a new TW research batch produced by the next original eligible update window. Preserve PARTIAL/unknown if a source remains unavailable; do not claim 80/80 success from code deployment alone.
+- Frozen rule, schedule and ledger/NAV files were checked for zero diff.
+
