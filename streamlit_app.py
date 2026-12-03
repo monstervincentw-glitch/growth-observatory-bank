@@ -1005,5 +1005,10 @@ with st.container(key="bank-content"):
                        f"　·　台股更新至 {data['markets']['TW']['macro']['marketAsOf']}")
         else:
             st.caption("公開研究日期待核對，歷史回測仍可查看。")
+    if data:
+        for market,label in (("US","美股"),("TW","台股")):
+            coverage=data["markets"][market]["macro"].get("quoteCoverage",{})
+            if coverage.get("status")=="PARTIAL":
+                st.warning(f"{label}部分更新：{coverage['updated']} 檔成功，{coverage['retained']} 檔保留前次資料（{'、'.join(coverage['affected'])}）；異常個股暫停新買入訊號。")
     refresh.button("重新讀取資料", on_click=clear_research_caches)
     page.run()

@@ -45,6 +45,22 @@ def verify_public(value, path=()):
             verify_public(child, (*path, index))
 
 
+def valid_coverage(macro, stocks):
+    c=macro.get('quoteCoverage',{})
+    affected=[s['symbol'] for s in stocks if s.get('sourceError')]
+    return (macro.get('marketComplete') is False and c.get('status')=='PARTIAL'
+            and c.get('day')==macro.get('marketAsOf') and bool(affected)
+            and sorted(c.get('affected',[]))==sorted(affected)
+            and len(set(affected))==len(affected) and c.get('expected')==len(stocks)
+            and c.get('retained')==len(affected)
+            and c.get('inactive')==sum(bool(s.get('marketEvent')) and not s.get('sourceError') for s in stocks)
+            and c.get('updated')+c.get('inactive')+c.get('retained')==len(stocks)
+            and all(s.get('integrity') is False and s['priceDate']<=macro['marketAsOf']
+                    and s.get('researchRank') is None and s['evaluation'].get('fresh') is False
+                    and not s['evaluation'].get('primary') and not s['evaluation'].get('buy_hold')
+                    for s in stocks if s.get('sourceError')))
+
+
 def validate(snapshot, now=None, expected=None):
     now = now or datetime.now(UTC)
     expected = expected or {}
@@ -61,7 +77,7 @@ def validate(snapshot, now=None, expected=None):
         zone = ZoneInfo("America/New_York") if market == "US" else TAIPEI
         generated = as_time(snapshot["generatedAt"])
         require(set(block) == {"stocks", "macro", "marks", "signalAt"} and isinstance(block["marks"], dict)
-                and macro["marketComplete"] is True and macro["ruleVersion"] == CONTRACT["strategy"]
+                and (macro["marketComplete"] is True or valid_coverage(macro,stocks)) and macro["ruleVersion"] == CONTRACT["strategy"]
                 and as_date(cutoff) <= now.astimezone(zone).date() and as_date(cutoff).weekday() < 5
                 and cutoff >= expected.get(market, cutoff) and as_time(macro["lastMarketPublishedAt"]) <= generated
                 and (signal is None or as_time(signal) <= generated)
@@ -83,11 +99,15 @@ def validate(snapshot, now=None, expected=None):
             price, event = stock["priceDate"], stock["marketEvent"]
             symbol = stock["symbol"]
             key = f"{market}:{symbol}"
+            retained=(macro.get("marketComplete") is False and symbol in macro.get("quoteCoverage",{}).get("affected",[])
+                      and stock.get("integrity") is False and isinstance(stock.get("sourceError"),str)
+                      and bool(stock["sourceError"]) and price<=cutoff)
             inactive = event and price < event["effectiveDate"] <= cutoff and as_date(event["effectiveDate"])
             require(isinstance(symbol, str) and symbol and stock["market"] == market and stock["key"] == key
-                    and as_date(price) and number(stock["close"]) and stock["close"] > 0 and stock["integrity"] is True
+                    and as_date(price) and number(stock["close"]) and stock["close"] > 0
+                    and ((retained and r is None and e["fresh"] is False) or (stock["integrity"] is True
                     and not stock.get("sourceError") and ((r is None and e["fresh"] is False) if inactive else
-                    (not event and price == cutoff and stock["priceValidation"]["cutoff"] == cutoff and e["fresh"] is True)),
+                    (not event and price == cutoff and stock["priceValidation"]["cutoff"] == cutoff and e["fresh"] is True)))),
                     f"{key} 行情不完整或交易日不一致")
             period, filed = f.get("latest_period"), f.get("max_input_filed")
             require(as_date(period) <= as_date(price) and f["fundamental_release_key"].startswith(period + "|")
@@ -153,8 +173,11 @@ def health(entry, source, issue=None, now=None, expected=None, attempts=None):
         attempt_at = as_time(attempt["at"]).astimezone(TAIPEI) if attempt.get("at") else None
         missed = deadline and (attempt_at is None or attempt_at.date() < local.date())
         detail = failure.get("detail") if failed else None
+        partial=bool(block and valid_coverage(block["macro"],block["stocks"]))
         reason = issue or (("市場發布失敗，保留前批" + (f"｜{detail[:400]}" if isinstance(detail, str) and detail else ""))
                            if failed else "今日自動排程逾時，尚未留下執行紀錄" if missed else "行情已過期或落後應有交易日" if stale else None)
+        if partial and not reason:
+            reason="部分更新，待補行情："+"、".join(block["macro"]["quoteCoverage"]["affected"])
         result[market] = dict(date=cutoff, stale=stale, reason=reason,
                               lastSuccessAt=block["macro"].get("lastMarketPublishedAt") if block else None,
                               expected=attempt.get("expected", MARKETS[market]),
@@ -163,7 +186,7 @@ def health(entry, source, issue=None, now=None, expected=None, attempts=None):
                               affected=failure.get("affected", []) if failed else [],
                               marketWide=bool(failed and failure.get("marketWide")),
                               errors=failure.get("errors", []) if failed else [],
-                              usable=source in ("sheets", "github") and not reason and bool(block and block["signalAt"]),
+                              usable=source in ("sheets", "github") and (not reason or (partial and not issue and not failed and not stale)) and bool(block and block["signalAt"]),
                               financialIncomplete=sum(s["financial"]["financial_status"] != "ok" for s in block["stocks"]) if block else None,
                               filingPending=sum(not s["evaluation"]["filingVerified"] for s in block["stocks"]) if block else None,
                               macro=block["macro"]["status"] if block else None)

@@ -42,7 +42,7 @@ export function evaluate(i:Instrument,m:Macro,now=new Date()):Evaluation {
  const decision=macroDecision(m,now);
  const funding=decision==='non_red';
  const filingVerified=verifiedFiling(i);
- const complete=m.marketComplete!==false;
+ const complete=m.marketComplete!==false||(m as any).quoteCoverage?.status==='PARTIAL';
  const legacyFunding=verified&&finite(m.legacyStress)&&m.legacyStress<=1;
  const divergence=finite(i.features.drawdown_126)&&i.features.drawdown_126>=-.50&&i.features.drawdown_126<=-.10&&i.features.relative_63<0;
  const tradeChecks=[

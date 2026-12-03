@@ -1,3 +1,4 @@
+import {validCoverage, retainedQuote} from '../engine/partial-quotes.mjs';
 import contract from './research-contract.json' with { type: 'json' };
 
 export const MARKETS = Object.keys(contract.counts);
@@ -34,7 +35,7 @@ export function validateResearch(snapshot, clock = new Date(), expected = {}) {
     const cutoff = macro.marketAsOf;
     const marketDay = day(clock, market === 'US' ? 'America/New_York' : 'Asia/Taipei');
     ensure(exact(block,['stocks','macro','marks','signalAt']) && object(block.marks) &&
-      macro.marketComplete === true && macro.ruleVersion === contract.strategy && date(cutoff) &&
+      (macro.marketComplete === true || validCoverage(macro,stocks)) && macro.ruleVersion === contract.strategy && date(cutoff) &&
       cutoff <= marketDay && ![0,6].includes(new Date(cutoff).getUTCDay()) && (!expected[market] || cutoff >= expected[market]) &&
       stamp(macro.lastMarketPublishedAt) && Date.parse(macro.lastMarketPublishedAt) <= Date.parse(snapshot.generatedAt) &&
       (signalAt === null || (stamp(signalAt) && Date.parse(signalAt) <= Date.parse(snapshot.generatedAt))) &&
@@ -52,11 +53,12 @@ export function validateResearch(snapshot, clock = new Date(), expected = {}) {
     for (const stock of stocks) {
       const {symbol, priceDate, marketEvent, financial:f, evaluation:e, researchRank:r, features} = stock;
       const msg = market+':'+symbol;
+      const retained = retainedQuote(stock,macro);
       const inactive = marketEvent && date(marketEvent.effectiveDate) && priceDate < marketEvent.effectiveDate && marketEvent.effectiveDate <= cutoff;
       ensure(typeof symbol === 'string' && symbol.length > 0 && stock.market === market && stock.key === msg &&
-        date(priceDate) && finite(stock.close) && stock.close > 0 && stock.integrity === true && !stock.sourceError &&
+        date(priceDate) && finite(stock.close) && stock.close > 0 && ((retained && e?.fresh===false && !r) || (stock.integrity === true && !stock.sourceError &&
         (inactive ? !r && e?.fresh === false : !marketEvent && priceDate === cutoff &&
-          stock.priceValidation?.cutoff === cutoff && e?.fresh === true), msg+' 行情不完整或交易日不一致');
+          stock.priceValidation?.cutoff === cutoff && e?.fresh === true))), msg+' 行情不完整或交易日不一致');
       ensure(date(f?.latest_period) && f.latest_period <= priceDate && typeof f.fundamental_release_key === 'string' &&
         f.fundamental_release_key.startsWith(f.latest_period+'|') &&
         (market === 'US' ? date(f.max_input_filed) && age(f.date_basis === 'LIVE_OBSERVED_SEC' ? day(new Date(stock.financialObservedAt),'America/New_York') : priceDate,f.max_input_filed) >= (f.date_basis === 'LIVE_OBSERVED_SEC' ? 0 : 2) :

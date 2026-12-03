@@ -6,6 +6,7 @@ on:
     branches: [main]
   schedule:
     - cron: '17 22 * * 1-5'
+    - cron: '50 22 * * 1-5'
     - cron: '17 23 * * 1-5'
     - cron: '17 0 * * 2-6'
     - cron: '35 8,9,10 * * 1-5'
@@ -18,6 +19,8 @@ on:
       - performance/primary_valuation.py
       - performance/continuation_sync.py
       - engine/continuation-quotes.mjs
+      - engine/partial-quotes.mjs
+      - shared/validation.py
       - tests/test_continuation_sync.py
       - performance/three_report_continue.py
       - performance/three_report_kernel.py
