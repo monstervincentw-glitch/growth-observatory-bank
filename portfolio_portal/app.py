@@ -980,6 +980,10 @@ pending = [row for row in live_reviews if row["status"] in ("資料待確認", "
 
 st.caption("美股更新至 " + str(snapshot["markets"]["US"]["macro"].get("marketAsOf") or "未知")
            + "　·　台股更新至 " + str(snapshot["markets"]["TW"]["macro"].get("marketAsOf") or "未知"))
+for market,label in (("US","美股"),("TW","台股")):
+    coverage=snapshot["markets"][market]["macro"].get("quoteCoverage",{})
+    if coverage.get("status")=="PARTIAL":
+        st.warning(f"{label}部分更新：{coverage['updated']} 檔成功，{coverage['retained']} 檔保留前次資料（{'、'.join(coverage['affected'])}）；異常個股暫停新買入訊號。")
 update_details = st.expander("資料更新狀態與錯誤明細", expanded=False)
 with update_details:
     render_checks(st, snapshot)

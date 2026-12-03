@@ -55,21 +55,8 @@ def validate_snapshot(snapshot):
     generated=datetime.fromisoformat(snapshot["generatedAt"].replace("Z","+00:00"))
     if generated.tzinfo is None or generated>datetime.now(timezone.utc)+timedelta(minutes=5):
         raise ValueError("研究快照發布時間異常")
-    for market,count in EXPECTED.items():
-        block=snapshot["markets"][market]
-        stocks=block["stocks"]
-        if len(stocks)!=count or len({s["symbol"] for s in stocks})!=count:
-            raise ValueError(market+" 研究池數量不符")
-        if block["macro"]["marketComplete"] is not True:
-            raise ValueError(market+" 研究池並非完整批次")
-        cutoff=block["macro"]["marketAsOf"]
-        for s in stocks:
-            if s["market"]!=market or s["key"]!=f'{market}:{s["symbol"]}':
-                raise ValueError(market+" 股票標識不一致")
-            if s.get("integrity") is not True or s.get("sourceError"):
-                raise ValueError(market+" 研究行情驗證失敗")
-            if s.get("marketEvent") is None and s.get("priceDate")!=cutoff:
-                raise ValueError(market+" 研究股票行情日期不符")
+    from shared.validation import validate
+    validate(snapshot)
     return snapshot
 
 

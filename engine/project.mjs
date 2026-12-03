@@ -3,6 +3,7 @@ import {createHash} from 'node:crypto';
 import {gzipSync} from 'node:zlib';
 import {threeReportEntry} from './three-report-entry.mjs';
 import {estimatePortfolios} from './tracking.ts';
+import {validCoverage} from './partial-quotes.mjs';
 import {validateResearch} from '../shared/research-validator.mjs';
 
 const publicFields = {
@@ -36,7 +37,7 @@ function stockView(i) {
     features:pick(i.features,publicFields.features),
     history:(i.history||[]).slice(-90).map(x=>pick(x,['date','close'])),
     marketEvent:i.marketEvent?pick(i.marketEvent,['effectiveDate','summary','source']):null,
-    priceValidation:pick(i.priceValidation,['cutoff','validatedAt','mode']),
+    priceValidation:pick(i.priceValidation,['cutoff','validatedAt','mode','referenceClose','googleClose']),
     evaluation:reasons(i.evaluation),
     researchRank:r?{...pick(r,['rank','score','date','archived','divergence']),detail:{
       ...pick(r.detail,['financialPeriod','filingDate','financialObservedAt','poolSize','industrySize']),
@@ -46,6 +47,7 @@ function stockView(i) {
 export function macroView(m) {
   return {...pick(m,publicFields.macro),
     ...(m.poolCheck ? {poolCheck:m.poolCheck} : {}),
+    ...(m.quoteCoverage ? {quoteCoverage:m.quoteCoverage} : {}),
     dataBasis:m.dataBasis??'OFFICIAL_VINTAGE',researchEstimates:m.researchEstimates??[],
     categoryStates:pick(m.categoryStates,macroCategories),
     scoreRange:Array.isArray(m.scoreRange)?m.scoreRange.slice(0,2):null,
@@ -57,7 +59,7 @@ export function validate(snapshot) {
   for(const [market,count] of Object.entries(markets)){
     const {stocks,macro}=snapshot.markets[market];
     if(stocks.length!==count||new Set(stocks.map(x=>x.symbol)).size!==count||!isDate(macro.marketAsOf)||
-       !macro.marketComplete||!dateString(macro.lastMarketPublishedAt)||macro.ruleVersion!=='grouped-2of3-20261111-tristate')fail(market+' 市場快照不完整');
+       !(macro.marketComplete||validCoverage(macro,stocks))||!dateString(macro.lastMarketPublishedAt)||macro.ruleVersion!=='grouped-2of3-20261111-tristate')fail(market+' 市場快照不完整');
     const lights=macroCategories.map(k=>macro.categoryStates[k]);
     const low=lights.filter(x=>x===1).length, high=low+lights.filter(x=>x===null).length;
     if(!lights.every(x=>[0,1,null].includes(x))||JSON.stringify(macro.scoreRange)!==JSON.stringify([low,high])||

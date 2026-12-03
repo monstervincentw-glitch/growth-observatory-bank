@@ -6,6 +6,7 @@ import {project, envelope} from './project.mjs';
 import {verifyMarketInputs, requirePublishable} from './publication.mjs';
 import {validateResearch} from '../shared/research-validator.mjs';
 import {reconcileClose} from './close-agreement.mjs';
+import {refreshIsolated, coverageFor} from './partial-quotes.mjs';
 
 export async function refreshMacroOnly(input,fetchMacro=refreshMacro,clock){
   const {market,batch,prior}=input;
@@ -32,14 +33,13 @@ export async function refreshMacroOnly(input,fetchMacro=refreshMacro,clock){
 
 export function checkQuotes(input, before) {
   const {market, batch} = input;
-  if (batch.market !== market || batch.status !== 'REFERENCE_QUOTES_COMPLETE' || batch.missing.length)
+  if (batch.market !== market || !['REFERENCE_QUOTES_COMPLETE','PARTIAL_REFERENCE_QUOTES'].includes(batch.status))
     throw Error('Google 行情批次尚未完整');
   const symbols = new Set(before.stocks.map(s => s.symbol));
-  if (batch.expected !== symbols.size || Object.keys(batch.quotes).length + batch.inactive.length !== symbols.size)
+  if (batch.expected !== symbols.size || (new Set([...Object.keys(batch.quotes),...batch.inactive,...batch.missing]).size !== symbols.size || [...batch.inactive,...batch.missing].some(s=>!symbols.has(s))))
     throw Error('Google 行情股票池不符');
   for (const [symbol, q] of Object.entries(batch.quotes)) {
-    if (!symbols.has(symbol) || q.priceDate !== batch.day || !Number.isFinite(q.close) || q.close <= 0 ||
-        q.currency !== (market === 'TW' ? 'TWD' : 'USD')) throw Error('Google 行情代號、日期、幣別不符');
+    if (!symbols.has(symbol)) throw Error('Google 行情代號不屬於股票池');
   }
   if (batch.day < before.macro.marketAsOf) throw Error('禁止行情日期倒退');
 }
@@ -49,7 +49,7 @@ export async function calculate(input, progress = () => {}) {
   const before = prior.snapshot.markets[market];
   checkQuotes(input, before);
   if(input.macroOnly)return refreshMacroOnly(input);
-  if (batch.day === before.macro.marketAsOf && !input.refreshFinancial) return {unchanged: true};
+  if (batch.day === before.macro.marketAsOf && before.macro.marketComplete && !input.refreshFinancial) return {unchanged: true};
   const names = market === 'TW' ? ['0052'] : ['QQQ', 'SOXX', 'IGV'];
   const benchmarks = {};
   for (const name of names) {
@@ -68,7 +68,7 @@ export async function calculate(input, progress = () => {}) {
   let reused = 0, changed = 0;
   const groupSize = market === 'US' ? 1 : 3; // SEC facts stay within the existing free service's memory.
   for (let offset = 0; offset < before.stocks.length; offset += groupSize) {
-    const results = await Promise.all(before.stocks.slice(offset, offset + groupSize).map(async old => {
+    const results = await Promise.all(before.stocks.slice(offset, offset + groupSize).map(old => refreshIsolated(old, async () => {
       const inactive = confirmedInactive(old, batch.day);
       if (inactive) return inactive;
       // Daily version comparison, not a repeat financial audit. Preserve all
@@ -80,6 +80,7 @@ export async function calculate(input, progress = () => {}) {
       if (market === 'TW' && !version) throw Error('最新財報來源未涵蓋：' + old.symbol);
       const result = await refreshInstrument(old, context, Boolean(reuse), runtime.bars?.[old.symbol] || []);
       const q = batch.quotes[old.symbol];
+      if(!q || q.priceDate!==batch.day || q.currency!==(market==='TW'?'TWD':'USD'))throw Error('個股參考行情缺漏或日期、幣別不符');
       let agreement;
       try { agreement = reconcileClose(result.close, q?.close); }
       catch (error) { throw Error('Google 與歷史行情收盤不一致：' + old.symbol + ' ' + error.message); }
@@ -92,10 +93,11 @@ export async function calculate(input, progress = () => {}) {
         ...priceFeatures(result._bars, benchmarks[old.benchmark] || benchmarks[market === 'TW' ? '0052' : 'QQQ'])};
       result.priceSource = 'Google Finance／交易所行情；既有歷史行情來源';
       result.priceValidation = {...result.priceValidation, ...agreement};
+      requirePublishable(verifyMarketInputs([{...result,evaluation:evaluate(result,macro)}],[old]));
       if (version) financialVersions[old.symbol] = version;
       if (reuse) reused++; else changed++;
       return result;
-    }));
+    }, now, runtime.bars?.[old.symbol])));
     for (const row of results) {
       const {_bars, ...stock} = row;
       stocks.push(stock);
@@ -103,14 +105,17 @@ export async function calculate(input, progress = () => {}) {
     }
     progress({stage: 'instruments', completed: stocks.length, expected: before.stocks.length});
   }
+  macro.quoteCoverage=coverageFor(stocks,batch.day,before.macro.quoteCoverage?.lastCompleteDate||before.macro.marketAsOf);
+  macro.marketComplete=macro.quoteCoverage.retained===0;
+  if(!macro.marketComplete)macro.warning='部分個股行情待補，其他已驗證個股正常更新';
   const scores = rankInstruments(stocks, macro, batch.day).filter(s => s.rankScore !== null)
     .sort((a, b) => b.rankScore - a.rankScore || a.key.localeCompare(b.key));
   const ranks = new Map(scores.map((s, i) => [s.key, {rank: i + 1, score: s.rankScore,
     detail: s.rankDetail, date: batch.day, archived: false, divergence: evaluate(s, macro).divergence}]));
   const instruments = stocks.map(s => ({...s, evaluation: evaluate(s, macro), researchRank: ranks.get(s.key) || null}));
-  requirePublishable(verifyMarketInputs(instruments, before.stocks));
-  const job = {market, status: 'done', total: before.stocks.length, updated: stocks.length,
-    failed: 0, created_at: now, updated_at: now, retained: 0, fallback: 0};
+  requirePublishable(verifyMarketInputs(instruments.filter(s=>!s.sourceError), before.stocks));
+  const job = {market, status: macro.marketComplete?'done':'partial', total: before.stocks.length, updated: macro.quoteCoverage.updated,
+    failed: macro.quoteCoverage.retained, created_at: now, updated_at: now, retained: macro.quoteCoverage.retained, fallback: 0};
   const dashboard = {authenticated: false, storageReady: true, serverTime: now,
     jobs: [job, ...prior.snapshot.jobs].slice(0, 16),
     instruments: [...instruments, ...Object.entries(prior.snapshot.markets)
@@ -121,8 +126,8 @@ export async function calculate(input, progress = () => {}) {
   const snapshot = project(dashboard, baseline, prior.snapshot.qa);
   const packed = envelope(snapshot);
   return {schema: 1, market, day: batch.day, snapshot, rows: packed.rows,
-    batch: packed.id, checksum: packed.checksum, financialReused: reused, financialRefreshed: changed,
-    runtime: {bars, financialVersions, completedDay: batch.day}, generatedAt: now};
+    batch: packed.id, checksum: packed.checksum, financialReused: reused, financialRefreshed: changed, coverage:macro.quoteCoverage,
+    runtime: {bars, financialVersions, completedDay: macro.quoteCoverage.lastCompleteDate}, generatedAt: now};
 }
 
 if (process.argv[1] && new URL(import.meta.url).pathname === process.argv[1]) {

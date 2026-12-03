@@ -206,6 +206,23 @@ def latest_finance(runtime, market, day, seed):
     return versions
 
 
+def include_partial_batches(book, quotes):
+    # market_latest contains only complete captures. Read lightweight metadata
+    # so a new partial capture cannot leave every other stock on yesterday.
+    rows=book.values_get('market_quote_batches!A1:H1000').get('values',[])
+    for market in ('US','TW'):
+        choices=[(r[1],r[7],n) for n,r in enumerate(rows[1:],2)
+                 if len(r)>=8 and r[0]==market and r[2] in ('REFERENCE_QUOTES_COMPLETE','PARTIAL_REFERENCE_QUOTES')]
+        if not choices:continue
+        day,_,index=max(choices)
+        if day<=quotes.get(market,{}).get('day',''):continue
+        values=book.values_get(f'market_quote_batches!I{index}').get('values',[])
+        if values and values[0]:
+            batch=json.loads(values[0][0])
+            if batch.get('market')==market and batch.get('day')==day:quotes[market]=batch
+    return quotes
+
+
 def run_cycle(client, node, seed):
     from research import decode_envelope
     failed = False
@@ -228,6 +245,7 @@ def run_cycle(client, node, seed):
     if not rows:
         return
     quotes = {row[0]: json.loads(row[8]) for row in rows[1:] if len(row) == 9 and row[8]}
+    quotes=include_partial_batches(book,quotes)
     current_entry = decode_envelope(book.values_get("bank_snapshot!A1:E300").get("values", []))
     from taiwan_capture import recover_quotes
     recovered = recover_quotes(book, current_entry["snapshot"]["markets"]["TW"],
@@ -236,7 +254,7 @@ def run_cycle(client, node, seed):
         quotes["TW"] = recovered
     needs_us_live = any(not stock.get("marketEvent") and stock["financial"].get("date_basis") != "LIVE_OBSERVED_SEC"
                         for stock in current_entry["snapshot"]["markets"]["US"]["stocks"])
-    if not needs_us_live and all(batch["day"] <= current_entry["snapshot"]["markets"][market]["macro"]["marketAsOf"]
+    if not needs_us_live and all(current_entry["snapshot"]["markets"][market]["macro"].get("marketComplete") and batch["day"] <= current_entry["snapshot"]["markets"][market]["macro"]["marketAsOf"]
            and not macro_refresh_required(current_entry["snapshot"]["markets"][market]["macro"])
            for market, batch in quotes.items()):
         return  # No history downloads, checkpoint reads, or source requests after success.
@@ -252,9 +270,9 @@ def run_cycle(client, node, seed):
         day, state = batch["day"], checkpoints.setdefault(market, seed[market])
         cutoff = entry["snapshot"]["markets"][market]["macro"]["marketAsOf"]
         refresh_financial = market == "US" and needs_us_live
-        macro_only = day == cutoff and not refresh_financial and macro_refresh_required(
+        macro_only = day == cutoff and entry["snapshot"]["markets"][market]["macro"].get("marketComplete") and not refresh_financial and macro_refresh_required(
             entry["snapshot"]["markets"][market]["macro"])
-        if day <= cutoff and not refresh_financial and not macro_only:
+        if day <= cutoff and entry["snapshot"]["markets"][market]["macro"].get("marketComplete") and not refresh_financial and not macro_only:
             continue
         if not macro_only and not state.get("bars"):
             archived = get_json(seed[market]["historySeed"])
@@ -284,7 +302,7 @@ def run_cycle(client, node, seed):
         # Persist attempt before doing network work; restarts cannot reset limits.
         write_rows(book, "pipeline_runtime!A1:E500", pack(checkpoints))
         def status(result, stage, error="", outcome=None):
-            row = [market, day, result, stage, len(batch["quotes"]) if result == "COMPLETE" else 0,
+            row = [market, day, result, stage, ((outcome or {}).get("coverage",{}).get("updated",len(batch["quotes"]))) if result in ("COMPLETE","PARTIAL") else 0,
                    batch["expected"], state["attempts"], now(), error[:500],
                    state.get("nextRetry", 0), (outcome or {}).get("financialReused", ""),
                    (outcome or {}).get("financialRefreshed", ""), (outcome or {}).get("batch", "")]
@@ -318,14 +336,19 @@ def run_cycle(client, node, seed):
             status("RUNNING", "publishing")
             padded = outcome["rows"] + [["", "", "", "", ""]] * (300 - len(outcome["rows"]))
             write_rows(book, "bank_snapshot!A1:E300", padded)
-            if macro_only:
+            partial=outcome.get("coverage",{}).get("retained",0)>0
+            if partial:
+                failed=True
+                state.update(outcome["runtime"])
+            elif macro_only:
                 state.update(outcome["runtime"], nextRetry=0)
             else:
                 checked_at = (seed["TW"].get("financialCheckedAt") if market == "TW" and seed["officialDay"] == day else now())
                 state.update(outcome["runtime"], officialDay=day, financialCheckedAt=checked_at,
                              attempts=state["attempts"], nextRetry=0)
             write_rows(book, "pipeline_runtime!A1:E500", pack(checkpoints))
-            status("COMPLETE", "published", outcome=outcome)
+            status("PARTIAL" if partial else "COMPLETE", "published",
+                   error=json.dumps(outcome.get("coverage",{}),ensure_ascii=False) if partial else "", outcome=outcome)
             print(json.dumps({"pipeline": "published", "market": market, "day": day,
                               "count": len(batch["quotes"]), "batch": outcome["batch"]}), flush=True)
         except Exception as error:
