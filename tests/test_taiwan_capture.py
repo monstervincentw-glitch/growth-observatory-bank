@@ -107,6 +107,16 @@ class CaptureTests(unittest.TestCase):
         self.assertEqual(saved['quotes']['2330']['close'], 2030)
         self.assertEqual(book.state[0][3], 'FAILED')
 
+    def test_partial_same_day_does_not_suppress_official_recovery(self):
+        from unittest.mock import Mock
+        book=Mock();book.values_get.side_effect=[{'values':[['header']]},ValueError('stop after recovery attempt')]
+        save=Mock()
+        block={'macro':{'marketAsOf':DAY,'marketComplete':False},'stocks':STOCKS}
+        published={'day':DAY,'status':'PARTIAL_REFERENCE_QUOTES'}
+        recover_quotes(book,block,published,Mock(),Mock(),save,clock(17,30))
+        self.assertEqual(book.values_get.call_count,2)
+        self.assertEqual(save.call_args_list[0].args[2][0][3],'RUNNING')
+
 
 if __name__ == '__main__':
     unittest.main()

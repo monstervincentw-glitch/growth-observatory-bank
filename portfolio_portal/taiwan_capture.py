@@ -84,7 +84,8 @@ def recover_quotes(book, block, published, get_json, ensure_tab, write_rows, clo
     clock = clock or datetime.now(ZoneInfo('Asia/Taipei'))
     local = clock.astimezone(ZoneInfo('Asia/Taipei'))
     day, slot = local.date().isoformat(), slot_at(clock)
-    if not slot or block['macro']['marketAsOf'] >= day or (published and published['day'] >= day):
+    if (not slot or (block['macro']['marketAsOf'] >= day and block['macro'].get('marketComplete',True))
+            or (published and published['day'] >= day and published.get('status')=='REFERENCE_QUOTES_COMPLETE')):
         return published
     ensure_tab(book, 'quote_capture_state', HEADERS, 10)
     rows = book.values_get('quote_capture_state!A1:I2').get('values', [])
