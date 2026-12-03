@@ -56,7 +56,8 @@ def run():
         "at":datetime.now(timezone.utc).isoformat()
     },ensure_ascii=False))
 
-    return recovery
+    return {**recovery, "market_dates":{
+        m:snapshot["markets"][m]["macro"]["marketAsOf"] for m in ("US","TW")}}
 
 
 if __name__=="__main__":
