@@ -10,7 +10,7 @@ def clock(s='2026-12-02T12:00:00+08:00'):
 
 def test_idle_after_startup_has_no_jobs_even_five_minutes_later():
     state = Schedule()
-    assert state.due(clock(), 0) == ('startup', 'recover')
+    assert state.due(clock(), 0) == ('startup', 'pipeline')
     state.finished('startup', True, 0)
     for minute in range(1, 181):
         assert state.due(clock() + timedelta(minutes=minute), minute * 60) is None
@@ -19,10 +19,10 @@ def test_failure_retries_only_after_15_then_45_minutes_and_stops():
     state = Schedule()
     state.finished('startup', False, 0)
     assert state.due(clock(), 899) is None
-    assert state.due(clock(), 900) == ('startup', 'recover')
+    assert state.due(clock(), 900) == ('startup', 'pipeline')
     state.finished('startup', False, 900)
     assert state.due(clock(), 3599) is None
-    assert state.due(clock(), 3600) == ('startup', 'recover')
+    assert state.due(clock(), 3600) == ('startup', 'pipeline')
     state.finished('startup', False, 3600)
     assert state.due(clock(), 99999) is None
 

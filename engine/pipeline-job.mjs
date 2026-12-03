@@ -5,6 +5,7 @@ import {evaluate, rankInstruments} from './rules.ts';
 import {project, envelope} from './project.mjs';
 import {verifyMarketInputs, requirePublishable} from './publication.mjs';
 import {validateResearch} from '../shared/research-validator.mjs';
+import {reconcileClose} from './close-agreement.mjs';
 
 export async function refreshMacroOnly(input,fetchMacro=refreshMacro,clock){
   const {market,batch,prior}=input;
@@ -79,17 +80,18 @@ export async function calculate(input, progress = () => {}) {
       if (market === 'TW' && !version) throw Error('最新財報來源未涵蓋：' + old.symbol);
       const result = await refreshInstrument(old, context, Boolean(reuse), runtime.bars?.[old.symbol] || []);
       const q = batch.quotes[old.symbol];
-      if (!q || Math.abs(q.close - result.close) / result.close > 0.001)
-        throw Error('Google 與歷史行情收盤不一致：' + old.symbol);
+      let agreement;
+      try { agreement = reconcileClose(result.close, q?.close); }
+      catch (error) { throw Error('Google 與歷史行情收盤不一致：' + old.symbol + ' ' + error.message); }
       const last = result._bars.at(-1), adjustment = last.adjClose / last.close;
-      last.close = q.close;
-      last.adjClose = q.close * adjustment;
-      result.close = q.close;
+      last.close = agreement.close;
+      last.adjClose = agreement.close * adjustment;
+      result.close = agreement.close;
       result.history = result._bars.slice(-90).map(b => ({date: b.date, close: b.adjClose}));
       result.features = {...result.features,
         ...priceFeatures(result._bars, benchmarks[old.benchmark] || benchmarks[market === 'TW' ? '0052' : 'QQQ'])};
       result.priceSource = 'Google Finance／交易所行情；既有歷史行情來源';
-      result.priceValidation = {...result.priceValidation, mode: 'google_corroborated'};
+      result.priceValidation = {...result.priceValidation, ...agreement};
       if (version) financialVersions[old.symbol] = version;
       if (reuse) reused++; else changed++;
       return result;

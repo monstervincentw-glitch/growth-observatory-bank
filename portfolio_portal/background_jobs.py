@@ -44,9 +44,9 @@ class Schedule:
             self.states.pop("startup", None)
             key, mode = slot, 'pipeline'
         elif not self.startup_done:
-            key, mode = 'startup', 'recover'
+            key, mode = 'startup', 'pipeline'
         else:
-            key, mode = 'startup', 'recover'
+            key, mode = 'startup', 'pipeline'
             if key not in self.states:
                 return None
         state = self.states.get(key, (0, 0, False))

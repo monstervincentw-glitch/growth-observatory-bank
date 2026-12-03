@@ -41,6 +41,25 @@ class MacroRefreshSchedule(unittest.TestCase):
         finance.assert_not_called()
         self.assertEqual(book.values_get.call_count, 3)
 
+    def test_retry_wait_is_pending_not_success_and_does_not_consume_attempt(self):
+        import json
+        from unittest.mock import Mock
+        macro={'marketAsOf':'2026-12-01'}
+        snapshot={'markets':{'US':{'macro':macro,'stocks':[{'financial':{'date_basis':'LIVE_OBSERVED_SEC'}}]},
+                             'TW':{'macro':macro,'stocks':[]}}}
+        batch={'day':'2026-12-02'}
+        state={'bars':{'A':[]},'attemptDay':'2026-12-02','attempts':1,'nextRetry':2000}
+        book=Mock();book.values_get.side_effect=[{'values':[]},
+            {'values':[['header'],['US','','','','','','','',json.dumps(batch)]]},
+            {'values':[]},{'values':[['scope','part','parts','sha256','payload'],['runtime']]},{'values':[]}]
+        client=Mock();client.open_by_key.return_value=book
+        with patch('research.decode_envelope',return_value={'snapshot':snapshot}), \
+             patch('pool_check.audit',return_value=None),patch('taiwan_capture.recover_quotes',return_value=None), \
+             patch.object(worker,'tab'),patch.object(worker,'unpack',return_value={'US':state}), \
+             patch.object(worker.time,'time',return_value=1000),patch.object(worker,'latest_finance') as finance:
+            self.assertFalse(worker.run_cycle(client,'node',{'US':{}}))
+        self.assertEqual(state['attempts'],1);finance.assert_not_called()
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -267,12 +267,15 @@ def run_cycle(client, node, seed):
             slot = slot_at(clock)
             slots = state.get("engineSlots", []) if state.get("engineSlotsDay") == day else []
             if day == clock.date().isoformat() and (not slot or slot in slots):
+                failed = True  # Deferred work is not a completed publication.
                 continue
             if day == clock.date().isoformat():
                 state.update(engineSlotsDay=day, engineSlots=slots + [slot])
             elif state.get("attempts", 0) >= 3 or time.time() < state.get("nextRetry", 0):
+                failed = True
                 continue
         elif state.get("attempts", 0) >= 3 or time.time() < state.get("nextRetry", 0):
+            failed = True
             continue
         state["attempts"] += 1
         state["nextRetry"] = time.time() + 20 * 60
