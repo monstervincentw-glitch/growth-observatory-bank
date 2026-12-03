@@ -370,7 +370,10 @@ def run_once():
     # Run once after publication/check; no separate simultaneous NAV worker.
     from monitor_job import run
     result = run()
-    if succeeded is False or result["status"] == "PENDING_PRICES":
+    from vgt_sync import sync
+    vgt=sync(client,result["market_dates"]["US"],get_json)
+    print(json.dumps({"vgt_sync":vgt}),flush=True)
+    if succeeded is False or result["status"] == "PENDING_PRICES" or vgt["status"]!="COMPLETE":
         raise SystemExit(2)
 
 
