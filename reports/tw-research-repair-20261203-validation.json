@@ -1,0 +1,17 @@
+{
+  "stage": 2,
+  "at": "2026-12-03T14:30:09.132818+00:00",
+  "node": {
+    "passed": 23,
+    "failed": 0
+  },
+  "python": {
+    "passed": 126,
+    "failed": 0,
+    "thirdPartyDeprecationWarnings": 2
+  },
+  "liveCollection": false,
+  "backtest": false,
+  "strategyChanges": false,
+  "navLedgerChanges": false
+}

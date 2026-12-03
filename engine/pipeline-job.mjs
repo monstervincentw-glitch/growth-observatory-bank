@@ -1,5 +1,5 @@
 import {installSourceCache} from './source-cache.mjs';
-installSourceCache();
+const sourceCache=installSourceCache();
 // Daily transport adapter. Strategy calculations remain in the existing engine.
 import {readFile, writeFile} from 'node:fs/promises';
 import {yahoo, refreshMacro, refreshInstrument, priceFeatures, confirmedInactive} from './providers.ts';
@@ -9,6 +9,33 @@ import {verifyMarketInputs, requirePublishable} from './publication.mjs';
 import {validateResearch} from '../shared/research-validator.mjs';
 import {reconcileClose} from './close-agreement.mjs';
 import {refreshIsolated, coverageFor} from './partial-quotes.mjs';
+import {sameCloseReusable} from './quality.ts';
+
+export function reconcilePipelineClose(result, quote, context) {
+  if(!quote || quote.priceDate!==context.cutoff || quote.currency!==(context.market==='TW'?'TWD':'USD'))
+    throw Error('個股參考行情缺漏或日期、幣別不符');
+  let agreement;
+  try { agreement=reconcileClose(result.close,quote.close); }
+  catch(error) { throw Error('Google 與歷史行情收盤不一致：'+result.symbol+' '+error.message); }
+  // Same-close snapshots already contain validated history/features. Do not
+  // fabricate bars or rerun technical calculations when the provider reuses one.
+  if(result.priceValidation?.mode==='same_close_snapshot' && sameCloseReusable(result,context.cutoff)) {
+    result.close=agreement.close;
+    result.priceValidation={...result.priceValidation,...agreement};
+    return result;
+  }
+  const last=result._bars?.at(-1);
+  if(!last || last.date!==context.cutoff)throw Error('尚無目標交易日的已驗證歷史行情');
+  const adjustment=last.adjClose/last.close;
+  if(!Number.isFinite(adjustment)||adjustment<=0)throw Error('歷史行情還原係數無效');
+  last.close=agreement.close;last.adjClose=agreement.close*adjustment;
+  result.close=agreement.close;
+  result.history=result._bars.slice(-90).map(b=>({date:b.date,close:b.adjClose}));
+  result.features={...result.features,...priceFeatures(result._bars,context.benchmarks[result.benchmark]||context.benchmarks[context.market==='TW'?'0052':'QQQ'])};
+  result.priceSource='Google Finance／交易所行情；既有歷史行情來源';
+  result.priceValidation={...result.priceValidation,...agreement};
+  return result;
+}
 
 export async function refreshMacroOnly(input,fetchMacro=refreshMacro,clock){
   const {market,batch,prior}=input;
@@ -46,27 +73,29 @@ export function checkQuotes(input, before) {
   if (batch.day < before.macro.marketAsOf) throw Error('禁止行情日期倒退');
 }
 
-export async function calculate(input, progress = () => {}) {
+export async function calculate(input, progress = () => {}, providers = {}) {
   const {market, batch, prior, runtime} = input;
   const before = prior.snapshot.markets[market];
   checkQuotes(input, before);
+  await sourceCache.restore(runtime.providerCooldowns);
   if(input.macroOnly)return refreshMacroOnly(input);
   if (batch.day === before.macro.marketAsOf && before.macro.marketComplete && !input.refreshFinancial) return {unchanged: true};
   const names = market === 'TW' ? ['0052'] : ['QQQ', 'SOXX', 'IGV'];
   const benchmarks = {};
   for (const name of names) {
-    benchmarks[name] = await yahoo(market === 'TW' ? '0052.TW' : name, market, batch.day);
+    benchmarks[name] = await (providers.yahoo||yahoo)(market === 'TW' ? '0052.TW' : name, market, batch.day);
     if (benchmarks[name].at(-1)?.date !== batch.day) throw Error('基準行情尚未到齊：' + name);
   }
   progress({stage: 'macro'});
   // Same original macro rules, including the already approved CPI overlay.
-  const macro = await refreshMacro(batch.day, undefined, market, false, undefined, true);
+  const macro = await (providers.refreshMacro||refreshMacro)(batch.day, undefined, market, false, undefined, true);
   if (before.macro.poolCheck) macro.poolCheck = before.macro.poolCheck;
   const now = new Date().toISOString();
   macro.marketComplete = true;
   macro.lastMarketPublishedAt = now;
   const context = {market, cutoff: batch.day, benchmarks, macro, createdAt: now, liveFinancial: true};
-  const stocks = [], bars = {}, financialVersions = {};
+  // Failed symbols must not erase successful checkpoints from earlier attempts.
+  const stocks = [], bars = {...runtime.bars}, financialVersions = {...runtime.financialVersions};
   let reused = 0, changed = 0;
   const groupSize = market === 'US' ? 1 : 3; // SEC facts stay within the existing free service's memory.
   for (let offset = 0; offset < before.stocks.length; offset += groupSize) {
@@ -80,21 +109,8 @@ export async function calculate(input, progress = () => {}) {
       const reuse = market === 'TW' && version && version.period === old.financial.latest_period &&
         version.token === saved?.token;
       if (market === 'TW' && !version) throw Error('最新財報來源未涵蓋：' + old.symbol);
-      const result = await refreshInstrument(old, context, Boolean(reuse), runtime.bars?.[old.symbol] || []);
-      const q = batch.quotes[old.symbol];
-      if(!q || q.priceDate!==batch.day || q.currency!==(market==='TW'?'TWD':'USD'))throw Error('個股參考行情缺漏或日期、幣別不符');
-      let agreement;
-      try { agreement = reconcileClose(result.close, q?.close); }
-      catch (error) { throw Error('Google 與歷史行情收盤不一致：' + old.symbol + ' ' + error.message); }
-      const last = result._bars.at(-1), adjustment = last.adjClose / last.close;
-      last.close = agreement.close;
-      last.adjClose = agreement.close * adjustment;
-      result.close = agreement.close;
-      result.history = result._bars.slice(-90).map(b => ({date: b.date, close: b.adjClose}));
-      result.features = {...result.features,
-        ...priceFeatures(result._bars, benchmarks[old.benchmark] || benchmarks[market === 'TW' ? '0052' : 'QQQ'])};
-      result.priceSource = 'Google Finance／交易所行情；既有歷史行情來源';
-      result.priceValidation = {...result.priceValidation, ...agreement};
+      const result = await (providers.refreshInstrument||refreshInstrument)(old, context, Boolean(reuse), runtime.bars?.[old.symbol] || []);
+      reconcilePipelineClose(result,batch.quotes[old.symbol],context);
       requirePublishable(verifyMarketInputs([{...result,evaluation:evaluate(result,macro)}],[old]));
       if (version) financialVersions[old.symbol] = version;
       if (reuse) reused++; else changed++;
@@ -108,6 +124,11 @@ export async function calculate(input, progress = () => {}) {
     progress({stage: 'instruments', completed: stocks.length, expected: before.stocks.length});
   }
   macro.quoteCoverage=coverageFor(stocks,batch.day,before.macro.quoteCoverage?.lastCompleteDate||before.macro.marketAsOf);
+  const checkpoint={bars,financialVersions,providerCooldowns:{...runtime.providerCooldowns,...sourceCache.providerCooldowns},completedDay:macro.quoteCoverage.lastCompleteDate};
+  // Save failure/cooldown progress without replacing a useful ranking by an
+  // all-failed publication. Source failure is not a strategy exit event.
+  if(macro.quoteCoverage.updated===0&&macro.quoteCoverage.retained>0)
+    return {noProgress:true,market,day:batch.day,coverage:macro.quoteCoverage,runtime:checkpoint,financialReused:reused,financialRefreshed:changed};
   macro.marketComplete=macro.quoteCoverage.retained===0;
   if(!macro.marketComplete)macro.warning='部分個股行情待補，其他已驗證個股正常更新';
   const scores = rankInstruments(stocks, macro, batch.day).filter(s => s.rankScore !== null)
@@ -129,7 +150,7 @@ export async function calculate(input, progress = () => {}) {
   const packed = envelope(snapshot);
   return {schema: 1, market, day: batch.day, snapshot, rows: packed.rows,
     batch: packed.id, checksum: packed.checksum, financialReused: reused, financialRefreshed: changed, coverage:macro.quoteCoverage,
-    runtime: {bars, financialVersions, completedDay: macro.quoteCoverage.lastCompleteDate}, generatedAt: now};
+    runtime: checkpoint, generatedAt: now};
 }
 
 if (process.argv[1] && new URL(import.meta.url).pathname === process.argv[1]) {

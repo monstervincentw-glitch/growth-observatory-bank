@@ -37,6 +37,15 @@ def now():
     return datetime.now(timezone.utc).isoformat()
 
 
+def merge_runtime(state, incoming):
+    """Commit successful symbol checkpoints without discarding retained ones."""
+    merged = dict(incoming)
+    for key in ("bars", "financialVersions", "providerCooldowns"):
+        if key in incoming:
+            merged[key] = {**state.get(key, {}), **incoming[key]}
+    state.update(merged)
+
+
 def get_json(url):
     import source_cache
     saved=source_cache.read(url)
@@ -331,6 +340,15 @@ def run_cycle(client, node, seed):
                 outcome = json.loads(target.read_text())
             if outcome.get("unchanged"):
                 continue
+            if outcome.get("noProgress"):
+                failed = True
+                merge_runtime(state, outcome["runtime"])
+                write_rows(book, "pipeline_runtime!A1:E500", pack(checkpoints))
+                outcome["batch"] = entry["batch"]
+                status("PARTIAL", "retained_no_progress", json.dumps(outcome["coverage"],ensure_ascii=False), outcome)
+                print(json.dumps({"pipeline":"retained","market":market,"day":day,
+                                  "batch":entry["batch"],"updated":0}),flush=True)
+                continue
             incoming = decode_envelope(outcome["rows"])
             if incoming["snapshot"]["markets"][market]["macro"]["marketAsOf"] != day:
                 raise ValueError("Calculated session does not match captured prices")
@@ -345,12 +363,14 @@ def run_cycle(client, node, seed):
             partial=outcome.get("coverage",{}).get("retained",0)>0
             if partial:
                 failed=True
-                state.update(outcome["runtime"])
+                merge_runtime(state, outcome["runtime"])
             elif macro_only:
-                state.update(outcome["runtime"], nextRetry=0)
+                merge_runtime(state, outcome["runtime"])
+                state.update(nextRetry=0)
             else:
                 checked_at = (seed["TW"].get("financialCheckedAt") if market == "TW" and seed["officialDay"] == day else now())
-                state.update(outcome["runtime"], officialDay=day, financialCheckedAt=checked_at,
+                merge_runtime(state, outcome["runtime"])
+                state.update(officialDay=day, financialCheckedAt=checked_at,
                              attempts=state["attempts"], nextRetry=0)
             write_rows(book, "pipeline_runtime!A1:E500", pack(checkpoints))
             status("PARTIAL" if partial else "COMPLETE", "published",

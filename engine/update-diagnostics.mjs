@@ -18,7 +18,7 @@ export async function monitoredFetch(url, options, diagnostic) {
   }
   try {
     const response = await fetch(url, options);
-    if([429,403].includes(response.status)){
+    if([429,403].includes(response.status)||(provider==='api.finmindtrade.com'&&response.status===402)){
       const retry=response.headers.get('retry-after');
       const parsed=retry && (/^\d+$/.test(retry)?Date.now()+Number(retry)*1000:Date.parse(retry));
       const until=Math.max(parsed||0,Date.now()+(response.status===403?21600000:3600000));
