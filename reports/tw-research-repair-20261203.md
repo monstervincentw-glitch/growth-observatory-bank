@@ -23,6 +23,16 @@
 
 ## Later stages
 
-- Stage 2: regression results and code changes — pending.
+## Stage 2 — implemented and offline verified
+
+- Reproduced the exact same-close `.at` failure with the real provider and network forbidden.
+- Fixed adapter reconciliation for reused snapshots; changed TW financial versions no longer bypass financial work because a quote is current.
+- Successful per-symbol history and financial-version checkpoints are merged across partial attempts.
+- HTTP/body FinMind quota responses block the host, honor Retry-After, and persist cooldown information in the existing runtime checkpoint.
+- All-failed attempts record PARTIAL / retained_no_progress and never replace bank_snapshot.
+- Added synthetic regressions for partial-cache round trips, same-close retries, changed same-day filings, quota host isolation, process/cold restarts, zero-progress publication and the existing three-attempt bound.
+- Validation: Node 23/23; Python 126/126. Two third-party deprecation warnings; no test failures.
+- No strategy, threshold, universe, schedule, ledger, baseline or NAV changes. No live full-pool requests or backtests performed.
+
 - Stage 3: repository synchronization and deployment — pending.
 - Stage 4: read-only live verification / authorized TW incremental validation — pending; no all-market run_once.

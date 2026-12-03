@@ -29,14 +29,14 @@ class RequestGuard:
         except Exception as error:
             self.metrics['failures']+=1
             response=getattr(error,'response',None)
-            if getattr(response,'status_code',None)==429:
+            if getattr(response,'status_code',None) in (402,429):
                 self.metrics['rateLimited']+=1
                 raw=response.headers.get('Retry-After','')
                 try:delay=float(raw)
                 except ValueError:
                     try:delay=parsedate_to_datetime(raw).timestamp()-self.clock()
                     except (ValueError,TypeError):delay=2700
-                item['nextRetry']=max(item['nextRetry'],self.clock()+max(0,delay))
+                item['nextRetry']=max(item['nextRetry'],self.clock()+max(0,delay),getattr(error,'retry_at',0))
                 # Honor provider-wide cooldown, not merely the failed ticker.
                 self.state['providerRetryAt']=max(self.state.get('providerRetryAt',0),item['nextRetry'])
             item['error']=type(error).__name__
@@ -57,23 +57,33 @@ class RequestGuard:
             raise Deferred('Provider cooldown')
         self.metrics['networkRequests']+=1
         response=session.get(url,timeout=25,headers={'User-Agent':'GrowthObservatory/1.0 owner portfolio research'},**kwargs)
-        if response.status_code in (403,429):
+        if response.status_code in (402,403,429):
             raw=response.headers.get('Retry-After','')
             try:delay=float(raw)
             except (ValueError,TypeError):
                 try:delay=parsedate_to_datetime(raw).timestamp()-self.clock()
                 except (ValueError,TypeError):delay=2700
-            until=self.clock()+max(21600 if response.status_code==403 else 900,delay)
+            until=self.clock()+max(21600 if response.status_code==403 else 3600 if response.status_code==402 else 900,delay)
             self.state.setdefault('providerCooldowns',{})[host]=until
             source_cache.block(url,until)
-        response.raise_for_status()
+        try:response.raise_for_status()
+        except Exception as error:
+            if response.status_code in (402,403,429):error.retry_at=until
+            raise
         data=response.json()
         if isinstance(data,dict) and str(data.get('status')) in ('402','429'):
             import requests
             response.status_code=429
-            until=self.clock()+3600
+            raw=response.headers.get('Retry-After','')
+            try:delay=float(raw)
+            except (ValueError,TypeError):
+                try:delay=parsedate_to_datetime(raw).timestamp()-self.clock()
+                except (ValueError,TypeError):delay=0
+            until=self.clock()+max(3600,delay)
             self.state.setdefault('providerCooldowns',{})[host]=until
             source_cache.block(url,until)
-            raise requests.HTTPError('Provider quota',response=response)
+            error=requests.HTTPError('Provider quota',response=response)
+            error.retry_at=until
+            raise error
         source_cache.save(url,data)
         return data
