@@ -217,9 +217,11 @@ export function confirmedInactive(instrument:Instrument,cutoff:string):Instrumen
 export async function refreshInstrument(old:Instrument,context:RefreshContext,reuseFinancial=false,cachedBars:Bar[]=[],diagnostic?:(type:string)=>Diagnostic,retainQuoteOnFinancialError=false):Promise<Instrument & {_bars?:Bar[],_financialError?:string}>{
  const inactive=confirmedInactive(old,context.cutoff);if(inactive)return inactive;
  if(context.cutoff<old.priceDate)throw new Error(`更新截止日${context.cutoff}落後既有收盤${old.priceDate}，拒絕覆寫較新的資料`);
- if(sameCloseReusable(old,context.cutoff))return{...old,sourceError:null,lastAttemptAt:new Date().toISOString(),sourceWarning:old.sourceError?`保留同一收盤日已成功驗證快照；前次重抓異常：${old.sourceError}`:old.sourceWarning,priceValidation:{cutoff:context.cutoff,validatedAt:old.priceValidation?.validatedAt||old.observedAt,mode:'same_close_snapshot'}};
- let bars:Bar[]=[],priceSource='Yahoo',primaryError='';
- try{bars=await yahoo(old.ticker,old.market,context.cutoff,diagnostic?.('quote'));}catch(e){primaryError=e instanceof Error?e.message:String(e);}
+ const sameQuote=sameCloseReusable(old,context.cutoff);
+ // A current quote must not bypass a changed Taiwan financial version.
+ if(sameQuote&&(old.market!=='TW'||reuseFinancial))return{...old,sourceError:null,lastAttemptAt:new Date().toISOString(),sourceWarning:old.sourceError?`保留同一收盤日已成功驗證快照；前次重抓異常：${old.sourceError}`:old.sourceWarning,priceValidation:{cutoff:context.cutoff,validatedAt:old.priceValidation?.validatedAt||old.observedAt,mode:'same_close_snapshot'}};
+ let bars:Bar[]=sameQuote&&cachedBars.length?requireClose(validateBars(cachedBars).bars,context.cutoff):[],priceSource=sameQuote?old.priceSource||'已驗證收盤快取':'Yahoo',primaryError='';
+ if(!bars.length)try{bars=await yahoo(old.ticker,old.market,context.cutoff,diagnostic?.('quote'));}catch(e){primaryError=e instanceof Error?e.message:String(e);}
  if(primaryError||bars.at(-1)?.date!==context.cutoff){
   primaryError=primaryError||`主來源最後完整日期${bars.at(-1)?.date||'無'}，目標${context.cutoff}`;
   try{
