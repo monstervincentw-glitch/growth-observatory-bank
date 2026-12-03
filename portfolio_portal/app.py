@@ -15,14 +15,12 @@ from core import (
     buy_plan, compute_account, contributions_through, divergence_plan,
     funding_decision, modified_dietz, owner_allowed, portfolio_value,
 )
-from entry_basis import ACCEPTED, apply_official_baselines, resolve_buy_baseline, sync_entry_baselines
+from entry_basis import apply_official_baselines, resolve_buy_baseline
 from monitor import portfolio_reviews, review_holding, data_too_old
 from oauth_messages import oauth_error_message
 from portfolio_admin import STRATEGIES, condition_timeline, weekday_gaps
 from research import latest_research
-from pool_check import render_checks
-from quotes import reference_valuation, valuation_curve_rows, pool_reference_valuation
-from google_market_quotes import fetch_google_quotes
+from quotes import valuation_curve_rows
 from storage import PortfolioSheets, sheets_client
 
 st.set_page_config(page_title="我的投資組合｜私人版", page_icon="🔐",
@@ -489,27 +487,12 @@ def render_stock_monitor(portfolio, valued, reviews, macro, transitions):
 
 
 
-@st.cache_data(ttl=180, show_spinner=False)
-def pool_quote_snapshot(market):
-    return fetch_google_quotes(market)
-
-
 def render_dashboard(store, portfolio, transactions, block, entry_batch, transitions, nav_cache):
     account = compute_account(transactions, portfolio["id"])
     research_valued = portfolio_value(account, block)
     valued = research_valued
-    valuation_info = {"date": block["macro"].get("marketAsOf") or "未知",
-                      "source": "研究收盤行情", "fallback": False}
-    try:
-        valued, valuation_info = pool_reference_valuation(
-            account, block, pool_quote_snapshot(portfolio["market"]), portfolio["market"])
-    except (OSError, ValueError, TypeError, KeyError):
-        if portfolio["market"] == "US":
-            try:
-                quote_rows = live_quote_snapshot(tuple(sorted(account["positions"])))
-                valued, valuation_info = reference_valuation(account, block, quote_rows, "US")
-            except Exception:
-                update_details.warning("Google 行情暫時無法讀取，保留研究行情估值。")
+    valuation_info = {"date": block.get("heldStatus", {}).get("valuationDate") or block["macro"].get("marketAsOf") or "未知",
+                      "source": "已保存持股核驗收盤價", "fallback": False}
     macro = block["macro"]
     market_asof = macro.get("marketAsOf") or ""
     contributed = contributions_through(transactions, portfolio["id"], date.today().isoformat())
@@ -525,10 +508,11 @@ def render_dashboard(store, portfolio, transactions, block, entry_batch, transit
     reviews = {}
     for holding in research_valued["holdings"]:
         reviews[holding["symbol"]] = shown_review(holding, portfolio["strategy"], macro, market_asof)
+    stock_by_symbol = {s["symbol"]: s for s in block["stocks"]}
     for symbol in research_valued["missing_prices"]:
-        reviews[symbol] = {"status": "無法判定", "reasons": [],
-                           "unknown": ["無法判定：沒有同日可驗證收盤價"],
-                           "baseline": {}, "latest": {}, "change": {}}
+        stock = stock_by_symbol.get(symbol, {"symbol": symbol, "integrity": False, "financial": {}, "evaluation": {}})
+        reviews[symbol] = shown_review({"stock": stock, "symbol": symbol, "lots": account["lots"][symbol]},
+                                       portfolio["strategy"], macro, market_asof)
 
     st.title(portfolio["name"])
     update_details.caption(portfolio["market"] + " · 策略 " + portfolio["strategy"] + " · " + portfolio["currency"]
@@ -650,7 +634,7 @@ def render_dashboard(store, portfolio, transactions, block, entry_batch, transit
                 for label, number in metrics
             )
             st.markdown('<div class="asset-stat-grid">' + cards + '</div>', unsafe_allow_html=True)
-        update_details.caption("估值來源：" + valuation_info["source"] + " · 策略研究日：" + market_asof)
+        update_details.caption("估值來源：" + valuation_info["source"] + " · 持股行情日：" + market_asof)
         if valuation_info["fallback"]:
             update_details.caption("市值與損益採較新 Google 延遲報價作參考估值；上方曲線已接上最新參考估值，來源標於資料點。")
         else:
@@ -751,37 +735,45 @@ def render_dashboard(store, portfolio, transactions, block, entry_batch, transit
         history = [row for row in transactions if row["portfolio_id"] == portfolio["id"]]
         st.dataframe(history[::-1], hide_index=True, use_container_width=True)
         st.subheader("A／B 與背離研究")
-        st.caption("這裡只比較研究候選，不會改你的組合，也不會下單。")
-        if portfolio["strategy"] in ("A", "B"):
-            st.caption("主策略新增部位檢查近三份財報。TTM 營益率連降兩次且累計達 5 個百分點，或 TTM 營收年增率連降兩次且累計達 10 個百分點，即暫停新增。")
-            for variant in ("A", "B"):
-                if data_too_old(market_asof):
-                    result = {"status": "市場研究資料已過期，暫停新增買入", "candidates": []}
+        st.caption("新增股票使用銀行版候選研究；持股估值與出場追蹤獨立更新。")
+        if st.checkbox("讀取銀行版候選研究", key="candidates-" + portfolio["id"]):
+            try:
+                candidate_entry, _, _ = research_snapshot()
+                candidate_block = candidate_entry["snapshot"]["markets"][portfolio["market"]]
+                candidate_value = portfolio_value(account, candidate_block)
+            except Exception:
+                st.warning("銀行版候選研究暫時無法讀取，持股更新仍可繼續。")
+            else:
+                if portfolio["strategy"] in ("A", "B"):
+                    st.caption("主策略新增部位檢查近三份財報。TTM 營益率連降兩次且累計達 5 個百分點，或 TTM 營收年增率連降兩次且累計達 10 個百分點，即暫停新增。")
+                    for variant in ("A", "B"):
+                        if data_too_old(candidate_block["macro"].get("marketAsOf", "1970-01-01")):
+                            result = {"status": "市場研究資料已過期，暫停新增買入", "candidates": []}
+                        else:
+                            result = buy_plan(account, candidate_value, candidate_block, variant)
+                        st.write("主策略 " + variant + "｜" + result["status"])
+                        if result["candidates"]:
+                            st.dataframe([
+                                {"代號": item["symbol"], "名稱": item["name"], "分數": item["score"],
+                                 "建議金額": f"{item['target']:,.2f}", "角色": "核心" if item["role"] == "core" else "額外",
+                                 "行情日": item["price_date"]}
+                                for item in result["candidates"]
+                            ], hide_index=True, use_container_width=True)
                 else:
-                    result = buy_plan(account, research_valued, block, variant)
-                st.write("主策略 " + variant + "｜" + result["status"])
-                if result["candidates"]:
+                    st.caption("A／B 加碼規則不套用在這個策略。")
+                if data_too_old(candidate_block["macro"].get("marketAsOf", "1970-01-01")):
+                    divergence = {"status": "市場研究資料已過期，暫停背離買入", "candidates": [], "hold_rule": ""}
+                else:
+                    divergence = divergence_plan(account, candidate_value, candidate_block)
+                st.write("背離長抱｜" + divergence["status"])
+                st.caption(divergence.get("hold_rule") or "")
+                if divergence["candidates"]:
                     st.dataframe([
                         {"代號": item["symbol"], "名稱": item["name"], "分數": item["score"],
-                         "建議金額": f"{item['target']:,.2f}", "角色": "核心" if item["role"] == "core" else "額外",
+                         "建議金額": "觀望" if item["target"] is None else f"{item['target']:,.2f}",
                          "行情日": item["price_date"]}
-                        for item in result["candidates"]
+                        for item in divergence["candidates"]
                     ], hide_index=True, use_container_width=True)
-        else:
-            st.caption("A／B 加碼規則不套用在這個策略。")
-        if data_too_old(market_asof):
-            divergence = {"status": "市場研究資料已過期，暫停背離買入", "candidates": [], "hold_rule": ""}
-        else:
-            divergence = divergence_plan(account, research_valued, block)
-        st.write("背離長抱｜" + divergence["status"])
-        st.caption(divergence.get("hold_rule") or "")
-        if divergence["candidates"]:
-            st.dataframe([
-                {"代號": item["symbol"], "名稱": item["name"], "分數": item["score"],
-                 "建議金額": "觀望" if item["target"] is None else f"{item['target']:,.2f}",
-                 "行情日": item["price_date"]}
-                for item in divergence["candidates"]
-            ], hide_index=True, use_container_width=True)
 
     with st.container(border=True):
         st.subheader("監控與事件歷史")
@@ -819,14 +811,8 @@ def research_snapshot():
     return latest_research(client)
 
 
-@st.cache_data(ttl=120, max_entries=8, show_spinner=False)
-def live_quote_snapshot(symbols):
-    # Owner guard has run before any call; no holdings or secrets enter public research.
-    return private_store().live_quotes(symbols)
-
-
 @st.cache_data(ttl=180, max_entries=3, show_spinner=False)
-def cached_portfolio_records(research_batch):
+def cached_portfolio_records():
     """One bounded private-Sheets read per cache window, not per Streamlit widget.
 
     Data are fetched ONLY after Google OIDC ownership verification. The result
@@ -842,26 +828,7 @@ def cached_portfolio_records(research_batch):
     saved_baselines = private_rows["baselines"]
     warnings = []
 
-    # Historical SEC recovery is needed only for BUY lots that still lack a
-    # verified baseline. No repeated SEC or Sheets writes on stock-detail clicks.
-    official_pairs = {
-        (str(b.get("portfolio_id") or ""), str(b.get("ledger_id") or ""))
-        for b in saved_baselines if b.get("verification") in ACCEPTED
-    }
-    has_missing = any(
-        str(tx.get("action") or "").upper() == "BUY"
-        and (str(tx.get("portfolio_id") or ""), str(tx.get("id") or "")) not in official_pairs
-        for tx in transactions
-    )
-    if has_missing:
-        try:
-            research_entry, _, _ = research_snapshot()
-            appended = sync_entry_baselines(
-                store, transactions, active, research_entry["snapshot"])
-            if appended:
-                saved_baselines = [*saved_baselines, *appended]
-        except Exception as exc:
-            warnings.append("部分建倉基準暫未補齊：" + public_error(exc))
+    # Page reads use saved baselines only. They never launch historical SEC recovery.
     try:
         transactions = apply_official_baselines(transactions, saved_baselines)
     except Exception as exc:
@@ -898,7 +865,6 @@ def manual_read():
         st.session_state["_manual_read_wait"] = remaining
         return
     research_snapshot.clear()
-    live_quote_snapshot.clear()
     cached_portfolio_records.clear()
     # Keep the last successful view for quota/source failures.
     st.session_state["_manual_read_requested"] = True
@@ -928,17 +894,22 @@ except Exception as exc:
 
 data_update_messages = []
 try:
-    entry, research_source, research_issues = research_snapshot()
-except Exception as exc:
-    data_update_messages.append("研究來源暫時無法取得；仍可用私人 Sheets 報價查看持股參考估值。")
+    from private_publication import cached_read
+    publication = cached_read(store.book)
+    entry = {"batch": publication["revision"], "snapshot": publication["snapshot"]}
+    research_source, research_issues = "持股獨立更新", []
+    if publication.get("readWarning"):
+        data_update_messages.append(publication["readWarning"])
+except Exception:
+    data_update_messages.append("持股更新結果尚未可讀，背景工作將接續處理。")
+    publication = {}
     entry = {"batch": "unavailable", "snapshot": {"markets": {
         m: {"stocks": [], "macro": {"marketAsOf": "1970-01-01", "decision": "unknown"}}
         for m in ("US", "TW")}}}
     research_source, research_issues = "暫無研究資料", []
-
 snapshot = entry["snapshot"]
 try:
-    private_data = cached_portfolio_records(str(entry["batch"]))
+    private_data = cached_portfolio_records()
     st.session_state["_last_good_private_snapshot"] = private_data
     st.session_state["_private_stale"] = False
 except Exception as exc:
@@ -986,9 +957,16 @@ for market,label in (("US","美股"),("TW","台股")):
         st.warning(f"{label}部分更新：{coverage['updated']} 檔成功，{coverage['retained']} 檔保留前次資料（{'、'.join(coverage['affected'])}）；異常個股暫停新買入訊號。")
 update_details = st.expander("資料更新狀態與錯誤明細", expanded=False)
 with update_details:
-    render_checks(st, snapshot)
-    st.caption("研究來源：" + research_source)
-    st.caption("研究批次：" + str(entry["batch"]))
+    for market, label in (("US", "美股"), ("TW", "台股")):
+        status = snapshot["markets"][market].get("heldStatus", {})
+        st.caption(label + "財報檢查：" + str(status.get("financialCheckedAt") or "待檢查")
+                   + " · 資金溫度檢查：" + str(status.get("fundingCheckedAt") or "待檢查"))
+        if status.get("pricePending"):
+            st.warning(label + "持股缺價待補：" + "、".join(status["pricePending"]))
+        if status.get("financialPending"):
+            st.warning(label + "財報版本待確認：" + "、".join(status["financialPending"]))
+    st.caption("資料來源：" + research_source)
+    st.caption("持股更新批次：" + str(entry["batch"]))
     for message in data_update_messages + list(research_issues):
         st.warning(message)
 

@@ -500,7 +500,20 @@ class PortfolioSheets:
                 fresh.append(row);history.append(row);known.add((pid,day))
             if not fresh:return []
             self.nav_tab.append_rows([[r[k] for k in NAV_HEADERS]for r in fresh],value_input_option='RAW')
-            saved=self.nav_snapshots();keys=[(r['portfolio_id'],r['date'])for r in saved]
+            raw=self.nav_tab.get_all_values()
+            saved=self._decode_rows(raw[1:],NAV_HEADERS);keys=[(r['portfolio_id'],r['date'])for r in saved]
             if any(keys.count((r['portfolio_id'],r['date']))!=1 for r in fresh):raise RuntimeError('NAV batch readback failed')
-            records['nav']=saved
+            earliest={}
+            for row in fresh:earliest[row['portfolio_id']]=min(earliest.get(row['portfolio_id'],row['date']),row['date'])
+            edits=[]
+            for index,row in enumerate(raw[1:],2):
+                if len(row)<6 or row[0]not in earliest or row[1]<=earliest[row[0]]:continue
+                derived=nav_extension(records['transactions'],row[0],[h for h in saved if h['portfolio_id']==row[0] and h['date']!=row[1]],row[1],row[2],row[3],row[4])
+                values=[derived[k]for k in ('daily_pnl','daily_return','cumulative_pnl')]
+                if row[6:9]!=values:
+                    edits.append({'range':f'G{index}:I{index}','values':[values]})
+                    for h in saved:
+                        if h['portfolio_id']==row[0] and h['date']==row[1]:h.update(dict(zip(('daily_pnl','daily_return','cumulative_pnl'),values)))
+            if edits:self.nav_tab.batch_update(edits,value_input_option='RAW')
+            records['nav']=sorted(saved,key=lambda r:(r['date'],r['portfolio_id']))
             return fresh

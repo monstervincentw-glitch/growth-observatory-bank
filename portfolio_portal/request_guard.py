@@ -11,7 +11,7 @@ class RequestGuard:
         self.state=state;self.clock=clock
         self.entries=state.setdefault('requests',{})
         self.metrics=state.setdefault('metrics',{})
-        for key in ('networkRequests','cacheHits','deferred','rateLimited','failures'):
+        for key in ('networkRequests','fetchAttempts','cacheHits','deferred','rateLimited','failures'):
             self.metrics.setdefault(key,0)
     def call(self,key,fetch):
         item=self.entries.setdefault(key,{'attempts':0,'nextRetry':0})
@@ -21,8 +21,8 @@ class RequestGuard:
         if item['attempts']>=3 or self.clock()<item['nextRetry']:
             self.metrics['deferred']+=1
             raise Deferred('Source call deferred')
-        item['attempts']+=1;self.metrics['networkRequests']+=1
-        # Claim before I/O. The enclosing stage persists this state before calls.
+        item['attempts']+=1;self.metrics['fetchAttempts']+=1
+        # The enclosing stage lease is already persisted; result keys flush at phase checkpoints.
         item['nextRetry']=self.clock()+(900 if item['attempts']==1 else 2700)
         try:
             value=fetch()
@@ -45,13 +45,35 @@ class RequestGuard:
         item.pop('error',None)
         return value
     def network(self,session,url,**kwargs):
-        if self.clock()<self.state.get('providerRetryAt',0):
+        from urllib.parse import urlparse
+        import source_cache
+        cached=source_cache.read(url)
+        if cached is not None:
+            self.metrics['cacheHits']+=1
+            return cached
+        host=urlparse(url).hostname
+        until=max(source_cache.cooldown(url),self.state.get('providerCooldowns',{}).get(host,0))
+        if self.clock()<until:
             raise Deferred('Provider cooldown')
+        self.metrics['networkRequests']+=1
         response=session.get(url,timeout=25,headers={'User-Agent':'GrowthObservatory/1.0 owner portfolio research'},**kwargs)
+        if response.status_code in (403,429):
+            raw=response.headers.get('Retry-After','')
+            try:delay=float(raw)
+            except (ValueError,TypeError):
+                try:delay=parsedate_to_datetime(raw).timestamp()-self.clock()
+                except (ValueError,TypeError):delay=2700
+            until=self.clock()+max(21600 if response.status_code==403 else 900,delay)
+            self.state.setdefault('providerCooldowns',{})[host]=until
+            source_cache.block(url,until)
         response.raise_for_status()
         data=response.json()
         if isinstance(data,dict) and str(data.get('status')) in ('402','429'):
             import requests
             response.status_code=429
+            until=self.clock()+3600
+            self.state.setdefault('providerCooldowns',{})[host]=until
+            source_cache.block(url,until)
             raise requests.HTTPError('Provider quota',response=response)
+        source_cache.save(url,data)
         return data

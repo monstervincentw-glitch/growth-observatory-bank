@@ -33,3 +33,17 @@ def test_private_checksum_and_lock_reject_duplicate_work(tmp_path):
     try:decode(rows)
     except ValueError:pass
     else:raise AssertionError('checksum accepted')
+
+def test_python_public_input_is_reused_by_node_without_network(tmp_path,monkeypatch):
+    import os,json,subprocess,uuid
+    from pathlib import Path
+    import source_cache
+    scope='test-'+uuid.uuid4().hex;monkeypatch.setenv('PUBLIC_INPUT_CACHE_SCOPE',scope)
+    url='https://data.sec.gov/submissions/CIK0000000001.json'
+    source_cache.save(url,{'public':'same-response'})
+    module=(Path(__file__).resolve().parents[1]/'engine/source-cache.mjs').as_uri()
+    js=f"import {{installSourceCache}} from {json.dumps(module)};globalThis.fetch=()=>{{throw Error('duplicate source request')}};const m=installSourceCache();const r=await fetch({json.dumps(url)});process.stdout.write(JSON.stringify({{body:await r.json(),metrics:m}}));"
+    result=subprocess.run(['node','--input-type=module','-e',js],capture_output=True,text=True,check=True)
+    out=json.loads(result.stdout)
+    assert out['body']=={'public':'same-response'}
+    assert out['metrics']['networkRequests']==0 and out['metrics']['cacheHits']==1

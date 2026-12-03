@@ -1,3 +1,5 @@
+import {installSourceCache} from './source-cache.mjs';
+installSourceCache();
 // Daily transport adapter. Strategy calculations remain in the existing engine.
 import {readFile, writeFile} from 'node:fs/promises';
 import {yahoo, refreshMacro, refreshInstrument, priceFeatures, confirmedInactive} from './providers.ts';

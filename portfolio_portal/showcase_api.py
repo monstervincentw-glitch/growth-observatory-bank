@@ -38,32 +38,19 @@ def verify(headers, now=None):
 
 def read_projection():
     import gspread
-    from storage import PORTFOLIO_HEADERS, LEDGER_HEADERS, NAV_HEADERS, BASELINE_HEADERS, BANK_RESEARCH_SHEET_ID
-    from research import latest_research
-    from showcase_projection import project
+    from storage import BANK_RESEARCH_SHEET_ID
+    from private_publication import cached_read
     info = json.loads(os.environ["GOOGLE_SERVICE_ACCOUNT_JSON"])
     book_id = os.environ["PRIVATE_PORTFOLIO_SHEET_ID"]
     if not book_id or book_id == BANK_RESEARCH_SHEET_ID:
         raise ValueError("Invalid private source")
-    # No PortfolioSheets constructor; no table creation, writes, or formula sync.
     client = gspread.service_account_from_dict(info, scopes=["https://www.googleapis.com/auth/spreadsheets.readonly"])
-    definitions = [("portfolios", "portfolios", PORTFOLIO_HEADERS, "H"),
-                   ("transactions", "ledger", LEDGER_HEADERS, "O"),
-                   ("nav", "nav_history", NAV_HEADERS, "L"),
-                   ("baselines", "entry_baselines", BASELINE_HEADERS, "N")]
-    response = client.open_by_key(book_id).values_batch_get([f"'{tab}'!A1:{col}5001" for _, tab, _, col in definitions])
-    parts = response.get("valueRanges", [])
-    if len(parts) != len(definitions):
-        raise ValueError("Incomplete batch")
-    raw = {}
-    for (key, _tab, headers, _col), part in zip(definitions, parts):
-        rows = part.get("values") or []
-        if not rows or rows[0] != headers or len(rows) >= 5001:
-            raise ValueError("Invalid source schema or read limit")
-        raw[key] = [dict(zip(headers, r + [""]*(len(headers)-len(r)))) for r in rows[1:] if r and r[0]]
-    entry, _, _ = latest_research(client)
-    # Fixed published research only. Never send private tickers to quote services.
-    return project(raw, entry["snapshot"])
+    # The collector precomputes an allowlisted anonymous result. No ledger,
+    # research pool, prices or filings are fetched by this view.
+    result = cached_read(client.open_by_key(book_id)).get("showcase")
+    if not isinstance(result, dict):
+        raise ValueError("Saved showcase unavailable")
+    return result
 
 
 class RefreshCooldown(Exception):

@@ -66,7 +66,7 @@ def project_account(p, label, raw, snapshot, pools, today):
     basis = apply_official_baselines(txs, raw.get("baselines", []))
     account = compute_account(basis, pid)
     research_valued = portfolio_value(account, block)
-    valued, info = research_valued, {"date": signal_day, "source": "研究收盤行情", "fallback": False}
+    valued, info = research_valued, {"date": signal_day, "source": "已保存持股收盤行情", "fallback": False}
     if market in pools:
         valued, info = pool_reference_valuation(account, block, pools[market], market, today=today)
     later_trade = any((t.get("trade_date") or t.get("at", "")[:10]) > info["date"] for t in txs)
@@ -107,8 +107,10 @@ def project_account(p, label, raw, snapshot, pools, today):
         h = valued_by_symbol.get(symbol)
         rh = research_by_symbol.get(symbol)
         status = "無法判定"
-        if rh and not data_too_old(signal_day, today=today):
-            status = review_holding(rh, p["strategy"], block["macro"])["status"]
+        if not data_too_old(signal_day, today=today):
+            target = rh or {"stock": stocks.get(symbol, {"symbol": symbol, "integrity": False, "financial": {}, "evaluation": {}}),
+                            "symbol": symbol, "lots": account["lots"][symbol]}
+            status = review_holding(target, p["strategy"], block["macro"])["status"]
         holdings.append({"symbol": symbol, "name": stocks.get(symbol, {}).get("name") or symbol,
                          "weightPct": ratio(h["value"], valued["nav"]) if h and valued["nav"] and not later_trade else None,
                          "returnPct": ratio(h["pnl"], h["cost"]) if h and not later_trade else None,

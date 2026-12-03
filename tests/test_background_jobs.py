@@ -54,3 +54,10 @@ def test_timeout_kills_worker_and_node_process_group():
         popen.return_value.wait.side_effect = [subprocess.TimeoutExpired('worker', 1100), 0]
         assert execute('pipeline') is False
         assert kill.call_args.args[0] == 123
+
+def test_provider_retry_after_extends_the_single_scheduler_retry():
+    state=Schedule()
+    state.finished('startup',False,0,retry_delay=3600)
+    assert state.due(clock(),900) is None
+    assert state.due(clock(),3599) is None
+    assert state.due(clock(),3600)==('startup','pipeline')

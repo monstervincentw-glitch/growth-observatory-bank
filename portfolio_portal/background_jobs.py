@@ -7,6 +7,7 @@ import os
 import signal
 import sys
 import time
+import tempfile
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -55,15 +56,19 @@ class Schedule:
             return None
         return key, mode
 
-    def finished(self, key, success, monotonic):
+    def finished(self, key, success, monotonic, retry_delay=0):
         attempts = self.states.get(key, (0, 0, False))[0] + 1
-        delay = RETRIES[min(attempts - 1, len(RETRIES) - 1)]
+        delay = max(RETRIES[min(attempts - 1, len(RETRIES) - 1)], retry_delay)
         self.states[key] = (attempts, monotonic + delay, success)
         if key == 'startup' and success:
             self.startup_done = True
 
 
+LAST_RETRY_DELAY = 0
+
 def execute(mode):
+    global LAST_RETRY_DELAY
+    LAST_RETRY_DELAY = 0
     # Imports, calendars, research payloads and Node buffers die with this worker.
     # No worker-specific PYTHONPATH: sitecustomize is only for the web process.
     command = ('from pipeline_worker import run_once; run_once()' if mode == 'pipeline'
@@ -72,9 +77,16 @@ def execute(mode):
                     'raise SystemExit(0 if r["status"]!="PENDING_PRICES" else 2)')
     script = ('import sys; sys.path.insert(0,"portfolio_portal")\ntry:\n    ' + command +
               '\nexcept Exception as e:\n    print({"background_error":type(e).__name__},flush=True);sys.exit(2)')
-    process = subprocess.Popen([sys.executable, '-c', script], cwd=ROOT, start_new_session=True)
+    result_path=Path(tempfile.gettempdir())/'portfolio-job-result.json'
+    result_path.unlink(missing_ok=True)
+    process = subprocess.Popen([sys.executable, '-c', script], cwd=ROOT, start_new_session=True,
+                               env={**os.environ,'PRIVATE_JOB_RESULT_PATH':str(result_path)})
     try:
-        return process.wait(timeout=1100) == 0
+        success=process.wait(timeout=1100) == 0
+        if result_path.exists():
+            try:LAST_RETRY_DELAY=max(0,float(json.loads(result_path.read_text()).get('nextRetry',0))-time.time())
+            except (ValueError,TypeError,OSError):pass
+        return success
     except subprocess.TimeoutExpired:
         os.killpg(process.pid, signal.SIGKILL)
         process.wait()
@@ -90,7 +102,7 @@ def loop():
         if job:
             key, mode = job
             success = execute(mode)
-            schedule.finished(key, success, time.monotonic())
+            schedule.finished(key, success, time.monotonic(), LAST_RETRY_DELAY)
             print(json.dumps({'background_job': mode, 'slot': key,
                               'status': 'complete' if success else 'retry_bounded'}), flush=True)
         time.sleep(30)  # Local clock only; makes no Sheets or HTTP requests.

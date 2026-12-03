@@ -361,20 +361,35 @@ def run_cycle(client, node, seed):
 
 
 def run_once():
-    """A bounded scheduled process; never stay resident in the web supervisor."""
+    """Held values publish first; bank failures cannot cancel private results."""
     from storage import sheets_client
-    node = None  # Install runtime only if a new calculation actually needs it.
-    seed = json.loads((Path(__file__).parent / "pipeline_seed.json").read_text())
-    client = sheets_client(json.loads(os.environ["GOOGLE_SERVICE_ACCOUNT_JSON"]))
-    succeeded = run_cycle(client, node, seed)
-    # Run once after publication/check; no separate simultaneous NAV worker.
-    from monitor_job import run
-    result = run()
+    from background_jobs import market_slot
+    from held_updates import run,latest_close
     from vgt_sync import sync
-    vgt=sync(client,result["market_dates"]["US"],get_json)
-    print(json.dumps({"vgt_sync":vgt}),flush=True)
-    if succeeded is False or result["status"] == "PENDING_PRICES" or vgt["status"]!="COMPLETE":
-        raise SystemExit(2)
+    scope=market_slot(datetime.now(timezone.utc)) or datetime.now(ZoneInfo('Asia/Taipei')).date().isoformat()+'-startup'
+    os.environ['PUBLIC_INPUT_CACHE_SCOPE']=scope
+    client=sheets_client(json.loads(os.environ['GOOGLE_SERVICE_ACCOUNT_JSON']))
+    held={'complete':False,'nextRetry':time.time()+900,'market_dates':{m:latest_close(m)for m in ('US','TW')}}
+    try:
+        held=run(client=client,slot=scope)
+    except Exception as error:
+        print(json.dumps({'held_update_error':type(error).__name__}),flush=True)
+    bank=False
+    try:
+        seed=json.loads((Path(__file__).parent/'pipeline_seed.json').read_text())
+        bank=run_cycle(client,None,seed) is not False
+    except Exception as error:
+        print(json.dumps({'bank_update_error':type(error).__name__}),flush=True)
+    try:
+        vgt=sync(client,held.get('market_dates',{}).get('US') or latest_close('US'),get_json)
+    except Exception as error:
+        vgt={'status':'PENDING','error':type(error).__name__}
+    print(json.dumps({'vgt_sync':vgt}),flush=True)
+    complete=bool(held.get('complete')) and bank and vgt['status']=='COMPLETE'
+    report={'complete':complete,'nextRetry':held.get('nextRetry',time.time()+900)}
+    if os.environ.get('PRIVATE_JOB_RESULT_PATH'):
+        Path(os.environ['PRIVATE_JOB_RESULT_PATH']).write_text(json.dumps(report))
+    if not complete:raise SystemExit(2)
 
 
 if __name__ == "__main__":

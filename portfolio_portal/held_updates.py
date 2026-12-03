@@ -86,7 +86,7 @@ def node_job(job):
         if out.get('error'):
             if out.get('retryAfter'):
                 response=requests.Response();response.status_code=429;response.headers['Retry-After']=str(out['retryAfter'])
-                raise requests.HTTPError('Macro provider cooldown',response=response)
+                error=requests.HTTPError('Macro provider cooldown',response=response);error.networkRequests=out.get('requests',0);raise error
             raise ValueError(out['error'])
         return out
 
@@ -118,7 +118,7 @@ def fetch_quotes(state,snapshot,needed,batches,guard,session):
         q=batch.get('quotes',{}).get(symbol,{})
         if batch.get('day')==target and q.get('priceDate')==target and q.get('currency')==('USD' if market=='US' else 'TWD'):
             try:
-                if float(q.get('close',0))>0:prices.setdefault(target,{'close':q['close'],'currency':q['currency'],'source':q.get('source','shared captured close')})
+                if 0<float(q.get('close',0))<float('inf'):prices.setdefault(target,{'close':q['close'],'currency':q['currency'],'source':q.get('source','shared captured close')})
             except (TypeError,ValueError):pass
         missing=sorted(d for d in days if d not in prices)
         if missing and not stock.get('marketEvent'):
@@ -131,6 +131,8 @@ def fetch_quotes(state,snapshot,needed,batches,guard,session):
                 def fetch():
                     rows,splits=parse_prices(guard.network(session,url),market,ticker,target)
                     if splits and any(d<max(splits) for d in missing):raise ValueError('Corporate action requires dated ledger reconciliation')
+                    prices.update(rows)
+                    if any(d not in rows for d in missing):raise ValueError('Requested daily closes incomplete')
                     return rows
                 prices.update(guard.call('quote:'+key+':'+target+':'+hashlib.sha256('|'.join(missing).encode()).hexdigest()[:8],fetch))
             except Exception as error:pending.append({'market':market,'symbol':symbol,'reason':type(error).__name__})
@@ -141,6 +143,8 @@ def apply_prices(state,snapshot,targets):
     for market,block in snapshot['markets'].items():
         target=targets[market];block['macro']['marketAsOf']=target
         for stock in block['stocks']:
+            if stock.get('integrity') and not stock.get('sourceError') and stock.get('priceDate')==target and stock.get('close'):
+                state.setdefault('prices',{}).setdefault(market+':'+stock['symbol'],{}).setdefault(target,{'close':stock['close'],'source':stock.get('priceSource') or 'saved verified close','currency':'USD' if market=='US' else 'TWD'})
             p=state.get('prices',{}).get(market+':'+stock['symbol'],{}).get(target)
             ok=bool(p and not stock.get('marketEvent'))
             stock['integrity']=ok;stock['sourceError']=None if ok else '持股當日收盤價待補'
@@ -148,6 +152,7 @@ def apply_prices(state,snapshot,targets):
             stock['priceValidation']={'cutoff':stock['priceDate'],'mode':'held_close','validatedAt':stamp()}
         missing=[s['symbol'] for s in block['stocks'] if not s['integrity']]
         block['macro']['marketComplete']=not missing
+        block['macro']['quoteCoverage']={'status':'PARTIAL' if missing else 'COMPLETE','updated':len(block['stocks'])-len(missing),'retained':len(missing),'affected':missing}
         block['heldStatus']={'valuationDate':target,'pricePending':missing,'financialPending':[s['symbol']for s in block['stocks']if s.get('financialPending')],
                              'financialCheckedAt':max((s.get('financialCheckedAt','')for s in block['stocks']),default=None),
                              'fundingCheckedAt':state.get('funding',{}).get(market,{}).get('at')}
@@ -246,8 +251,13 @@ def refresh_funding(state,snapshot,targets,seed,guard,transform=node_job,slot="d
                 from pipeline_worker import macro_refresh_required
                 if bank.get('marketAsOf','')>=day and not macro_refresh_required(bank) and bank.get('decision')in('red','non_red'):
                     return {'macro':deepcopy(bank),'requests':0}
-                result=transform({'kind':'macro','market':market,'day':day})
+                try:result=transform({'kind':'macro','market':market,'day':day})
+                except Exception as error:
+                    guard.metrics['networkRequests']+=getattr(error,'networkRequests',0);raise
                 guard.metrics['networkRequests']+=result.get('requests',0)
+                guard.metrics['cacheHits']+=result.get('cacheHits',0)
+                from core import funding_decision
+                if funding_decision(result.get('macro',{}))=='unknown':raise ValueError('Funding inputs incomplete')
                 return result
             out=guard.call('funding:'+market+':'+day,get)
             macro=out['macro'];state['funding'][market]={'day':day,'macro':macro,'at':stamp()}
@@ -373,6 +383,7 @@ def run(client=None,store=None,clock=None,slot=None):
             pending=sum(b['macro'].get('decision') not in ('red','non_red')for b in snapshot['markets'].values()if b['stocks'])
             statuses['funding']={'status':'PARTIAL' if pending else 'COMPLETE','pending':pending}
         stage('funding',funding)
+        apply_prices(state,snapshot,targets)
         try:records['transactions']=apply_official_baselines(records['transactions'],records['baselines'])
         except Exception:statuses['baselines']={'status':'PENDING'}
         from monitor import portfolio_reviews
@@ -391,7 +402,7 @@ def run(client=None,store=None,clock=None,slot=None):
         publish(store,state,snapshot,records,statuses)
         pending=[v.get('nextRetry',0) for v in state.get('requests',{}).values() if not v.get('complete') and v.get('attempts',0)<3]
         next_retry=max(time.time()+900,min(pending)) if pending else time.time()+900
-        next_retry=max(next_retry,state.get('providerRetryAt',0))
+        next_retry=max(next_retry,state.get('providerRetryAt',0),max(state.get('providerCooldowns',{}).values(),default=0))
         result={'status':'COMPLETE' if all(v.get('status')=='COMPLETE'for v in statuses.values())else'PARTIAL',
                 'complete':all(v.get('status')=='COMPLETE'for v in statuses.values()),'nextRetry':next_retry,
                 'market_dates':targets,'stages':statuses,'held_count':sum(map(len,held.values())),

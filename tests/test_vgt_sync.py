@@ -20,16 +20,20 @@ def test_new_verified_batch_updates_all_three_tabs_once_and_repeated_read_is_noo
     sync(client,'2026-12-02',lambda _:manifest)
     book.values_batch_update.assert_not_called()
 
-def test_worker_consumes_monitor_market_dates_and_syncs_after_monitor():
-    import json,types
+def test_worker_keeps_private_and_vgt_results_when_bank_research_raises():
+    import types,pytest
     from unittest.mock import patch
     import pipeline_worker
-    client=Mock();monitored={'status':'COMPLETE','added':0,'market_dates':{'US':'2026-12-02','TW':'2026-12-02'}}
+    client=Mock();calls=[]
+    held={'complete':True,'market_dates':{'US':'2026-12-02','TW':'2026-12-03'}}
+    def collect(**_):calls.append('private');return held
+    def bank(*_):calls.append('bank');raise RuntimeError('research unavailable')
     fake_storage=types.SimpleNamespace(sheets_client=lambda _:client)
-    fake_monitor=types.SimpleNamespace(run=lambda:monitored)
-    with patch.dict(sys.modules,{'storage':fake_storage,'monitor_job':fake_monitor}), \
+    with patch.dict(sys.modules,{'storage':fake_storage}), \
          patch.dict('os.environ',{'GOOGLE_SERVICE_ACCOUNT_JSON':'{}'}), \
-         patch.object(pipeline_worker,'run_cycle',return_value=True), \
+         patch('held_updates.run',side_effect=collect), \
+         patch.object(pipeline_worker,'run_cycle',side_effect=bank), \
          patch('vgt_sync.sync',return_value={'status':'COMPLETE'}) as mirror:
-        pipeline_worker.run_once()
+        with pytest.raises(SystemExit):pipeline_worker.run_once()
+        assert calls==['private','bank']
         mirror.assert_called_once_with(client,'2026-12-02',pipeline_worker.get_json)

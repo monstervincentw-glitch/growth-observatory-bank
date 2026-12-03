@@ -65,3 +65,29 @@ def test_us_newest_nav_has_one_writer_but_older_gaps_are_recovered():
         recover_held_nav(store,records,{}, {'US':DAY,'TW':DAY})
     proposed=store.record_nav_batch.call_args.args[0]
     assert proposed==[{'session_date':'2026-12-01'}]
+
+def test_full_collector_repeated_success_uses_persisted_results_without_source_requests():
+    import held_updates,private_publication
+    from datetime import datetime
+    seed=snapshot({'US':['MU']})
+    for block in seed['markets'].values():block['macro'].update(liveMacroPolicy='post-release-20261121',macro_vintage_date=DAY)
+    seed['markets']['US']['stocks'][0].update(cik=723125,integrity=True,close=100,priceDate=DAY,financial={'financial_status':'ok','latest_period':'2026-09-30','max_input_filed':'2026-10-11'})
+    records={'portfolios':[{'id':'p','market':'US','strategy':'A','created_at':DAY}],
+             'transactions':[{'id':'a','portfolio_id':'p','trade_date':DAY,'at':DAY+'T09:00:00Z','action':'DEPOSIT','cash_amount':'1000'},
+                             {'id':'b','portfolio_id':'p','trade_date':DAY,'at':DAY+'T10:00:00Z','action':'BUY','symbol':'MU','quantity':'2','price':'90','fee':'0'}],
+             'nav':[{'portfolio_id':'p','date':DAY,'nav':'1020'}],'baselines':[],'transitions':[]}
+    class Book:
+        def __init__(self):self.rows=private_publication.encode({'schema':1})
+        def values_get(self,*_):return {'values':self.rows}
+        def values_update(self,*_,body,**__):self.rows=body['values']
+    store=Mock();store.book=Book();store.read_snapshot.side_effect=lambda:deepcopy(records);store.record_nav_batch.return_value=[]
+    session=Mock();session.get.return_value.json.return_value={'filings':{'recent':{'form':['10-Q'],'filingDate':['2026-10-11'],'accessionNumber':['same']}}}
+    with patch.object(held_updates,'shared_inputs',return_value=(seed,{})),patch.object(held_updates,'latest_close',return_value=DAY),patch.object(held_updates.requests,'Session',return_value=session),patch('pipeline_worker.macro_refresh_required',return_value=False):
+        first=held_updates.run(client=Mock(),store=store,slot='test-slot')
+        second=held_updates.run(client=Mock(),store=store,slot='test-slot')
+    assert first['complete'] and second['complete']
+    assert first['requests']['networkRequests']==1 and second['requests']['networkRequests']==0
+    assert session.get.call_count==1
+    saved=private_publication.decode(store.book.rows)
+    assert saved['showcase']['accounts'][0]['valuationAsOf']==DAY
+    assert 'p' not in [a['key'] for a in saved['showcase']['accounts']]
