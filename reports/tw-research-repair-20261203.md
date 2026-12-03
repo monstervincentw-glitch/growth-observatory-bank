@@ -5,8 +5,8 @@
 - 三個程式缺陷已修正：同日快照缺少歷史陣列、部分失敗覆蓋成功快取、HTTP 402 未進入來源冷卻。
 - 零成功批次只保存失敗進度，不覆蓋既有研究榜單；不產生策略賣出事件。
 - 私人站修正版已正式上線，健康檢查 HTTP 200 / ok。銀行 main 已合併；銀行畫面執行版本未經登入畫面驗證。
-- 今日台股研究資料仍為 PARTIAL；原四個更新時段已執行，未重設重試計數或強跑全池。最後完整研究日仍為 2026-12-02。
-- 程式上線與新資料完整發布分開驗收；尚未宣稱 80 檔更新恢復成功。
+- 後續取得使用者明確接手授權，已以官方版本及保存行情證據恢復 TW 80/80 完整研究；最後完整研究日已為 2026-12-03。原自動 attempts=4 未重設，未重抓全池。
+- 程式上線與新資料發布已分開驗收；接手恢復批次 v29-befabd9e90887496 已寫入 Sheets 與 GitHub 並讀回一致。
 
 
 ## Stage 1 — baseline and confirmed defects
@@ -66,3 +66,7 @@
 - Acceptance still pending: a new TW research batch produced by the next original eligible update window. Preserve PARTIAL/unknown if a source remains unavailable; do not claim 80/80 success from code deployment alone.
 - Frozen rule, schedule and ledger/NAV files were checked for zero diff.
 
+
+## Subsequent user-authorized assistant recovery — completed
+
+See reports/tw-assistant-recovery-20261203.md and reports/assistant-recovery-procedure.md. Both TW and US observation tasks now take over verifiable failed updates without changing their schedules. TW 2026-12-03 recovered to COMPLETE 80/80; source evidence is archived in research-data/recovery-evidence/TW/2026-12-03.json. No other-market, ledger, NAV or strategy changes.
