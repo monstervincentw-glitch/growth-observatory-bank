@@ -1,0 +1,1257 @@
+{
+  "batch": "v29-befabd9e90887496",
+  "checksum": "89184f1a91dbce8e65f713b9de34af8bd0d748e07c5f10d8daddd963096bef45",
+  "coverage": {
+    "status": "COMPLETE",
+    "day": "2026-12-03",
+    "expected": 80,
+    "updated": 80,
+    "inactive": 0,
+    "retained": 0,
+    "affected": [],
+    "lastCompleteDate": "2026-12-03"
+  },
+  "market": "TW",
+  "day": "2026-12-03",
+  "beforeBatch": "v29-86cbf9834f44a0a7",
+  "evidence": [
+    {
+      "symbol": "2330",
+      "ok": true,
+      "priceDate": "2026-12-03",
+      "close": 2315,
+      "referenceClose": 2315,
+      "googleClose": 2315,
+      "originalValidatedAt": "2026-12-03T10:31:37.078Z",
+      "financialVersion": "2026-09-30|3898726974.00|2302013957.00",
+      "financialReleaseKey": "2026-09-30|0.36167409639781933|0.5797820507788438|0.6325057655642712"
+    },
+    {
+      "symbol": "2303",
+      "ok": true,
+      "priceDate": "2026-12-03",
+      "close": 94.69999694824219,
+      "referenceClose": 94.69999694824219,
+      "googleClose": 94.7,
+      "originalValidatedAt": "2026-12-03T10:31:37.075Z",
+      "financialVersion": "2026-09-30|204009681.00|44868934.00",
+      "financialReleaseKey": "2026-09-30|0.1257336707455481|0.21478646920746056|0.4465332804783654"
+    },
+    {
+      "symbol": "2454",
+      "ok": true,
+      "priceDate": "2026-12-03",
+      "close": 3995,
+      "referenceClose": 3995,
+      "googleClose": 3995,
+      "originalValidatedAt": "2026-12-03T10:31:36.982Z",
+      "financialVersion": "2026-09-30|469390909.00|72860839.00",
+      "financialReleaseKey": "2026-09-30|0.06124845713786464|0.1528631173456694|0.10790962208318776"
+    },
+    {
+      "symbol": "2379",
+      "ok": true,
+      "priceDate": "2026-12-03",
+      "close": 709,
+      "referenceClose": 709,
+      "googleClose": 709,
+      "originalValidatedAt": "2026-12-03T10:31:37.576Z",
+      "financialVersion": "2026-09-30|111707580.00|12201318.00",
+      "financialReleaseKey": "2026-09-30|0.12391644319103334|0.10534375452174319|0.1168373073412187"
+    },
+    {
+      "symbol": "3034",
+      "ok": true,
+      "priceDate": "2026-12-03",
+      "close": 456,
+      "referenceClose": 456,
+      "googleClose": 456,
+      "originalValidatedAt": "2026-12-03T10:31:37.380Z",
+      "financialVersion": "2026-09-30|82776517.00|17578214.00",
+      "financialReleaseKey": "2026-09-30|0.024103474580270623|0.20303876766314696|0.152647090036391"
+    },
+    {
+      "symbol": "2458",
+      "ok": true,
+      "priceDate": "2026-12-03",
+      "close": 110,
+      "referenceClose": 110,
+      "googleClose": 110,
+      "originalValidatedAt": "2026-12-03T10:31:37.489Z",
+      "financialVersion": "2026-09-30|8650439.00|1771620.00",
+      "financialReleaseKey": "2026-09-30|-0.07936015840789701|0.21135888524748542|0.22913900645113983"
+    },
+    {
+      "symbol": "3035",
+      "ok": true,
+      "priceDate": "2026-12-03",
+      "close": 183,
+      "referenceClose": 183,
+      "googleClose": 183,
+      "originalValidatedAt": "2026-12-03T10:31:37.987Z",
+      "financialVersion": "2026-09-30|9566239.00|580838.00",
+      "financialReleaseKey": "2026-09-30|-0.3177800138638316|0.053439231730986886|0.1648086443194314"
+    },
+    {
+      "symbol": "3443",
+      "ok": true,
+      "priceDate": "2026-12-03",
+      "close": 6620,
+      "referenceClose": 6620,
+      "googleClose": 6620,
+      "originalValidatedAt": "2026-12-03T10:31:37.978Z",
+      "financialVersion": "2026-09-30|44098869.00|6051687.00",
+      "financialReleaseKey": "2026-09-30|1.0349580384247612|0.1293521362808136|0.06961959603966957"
+    },
+    {
+      "symbol": "5269",
+      "ok": true,
+      "priceDate": "2026-12-03",
+      "close": 1185,
+      "referenceClose": 1185,
+      "googleClose": 1185,
+      "originalValidatedAt": "2026-12-03T10:31:38.081Z",
+      "financialVersion": "2026-09-30|8881048.00|2034353.00",
+      "financialReleaseKey": "2026-09-30|0.05150092903470438|0.2290945946098501|0.4102749359304244"
+    },
+    {
+      "symbol": "6415",
+      "ok": true,
+      "priceDate": "2026-12-03",
+      "close": 363,
+      "referenceClose": 363,
+      "googleClose": 363,
+      "originalValidatedAt": "2026-12-03T10:31:38.385Z",
+      "financialVersion": "2026-09-30|18121971.00|2097360.00",
+      "financialReleaseKey": "2026-09-30|0.26903552532401354|0.12167068930731761|-0.01206928286875633"
+    },
+    {
+      "symbol": "3661",
+      "ok": true,
+      "priceDate": "2026-12-03",
+      "close": 4200,
+      "referenceClose": 4200,
+      "googleClose": 4200,
+      "originalValidatedAt": "2026-12-03T10:31:38.487Z",
+      "financialVersion": "2026-09-30|37877562.00|6643602.00",
+      "financialReleaseKey": "2026-09-30|0.0849238164975108|0.18445404760790426|-0.41981437270821775"
+    },
+    {
+      "symbol": "3529",
+      "ok": true,
+      "priceDate": "2026-12-03",
+      "close": 2360,
+      "referenceClose": 2360,
+      "googleClose": 2360,
+      "originalValidatedAt": "2026-12-03T09:33:46.181Z",
+      "financialVersion": "2026-09-30|3400810.00|2093085.00",
+      "financialReleaseKey": "2026-09-30|0.16733028843933795|0.6133343462558876|0.5970830078045982"
+    },
+    {
+      "symbol": "5274",
+      "ok": true,
+      "priceDate": "2026-12-03",
+      "close": 11525,
+      "referenceClose": 11525,
+      "googleClose": 11525,
+      "originalValidatedAt": "2026-12-03T09:33:46.553Z",
+      "financialVersion": "2026-09-30|11804447.00|6241405.00",
+      "financialReleaseKey": "2026-09-30|0.6291389751622041|0.5235371666458561|0.47525673319940176"
+    },
+    {
+      "symbol": "2344",
+      "ok": true,
+      "priceDate": "2026-12-03",
+      "close": 120,
+      "referenceClose": 120,
+      "googleClose": 120,
+      "originalValidatedAt": "2026-12-03T10:31:38.879Z",
+      "financialVersion": "2026-09-30|180427134.00|85313499.00",
+      "financialReleaseKey": "2026-09-30|1.5413566931907585|0.4318010412137213|0.420457250086413"
+    },
+    {
+      "symbol": "2408",
+      "ok": true,
+      "priceDate": "2026-12-03",
+      "close": 369,
+      "referenceClose": 369,
+      "googleClose": 369,
+      "originalValidatedAt": "2026-12-03T10:31:39.181Z",
+      "financialVersion": "2026-09-30|265284971.00|197831577.00",
+      "financialReleaseKey": "2026-09-30|5.858424269380911|0.7096392115272783|0.6782403987988446"
+    },
+    {
+      "symbol": "2337",
+      "ok": true,
+      "priceDate": "2026-12-03",
+      "close": 74.30000305175781,
+      "referenceClose": 74.30000305175781,
+      "googleClose": 74.3,
+      "originalValidatedAt": "2026-12-03T10:31:39.381Z",
+      "financialVersion": "2026-09-30|53830664.00|23832529.00",
+      "financialReleaseKey": "2026-09-30|1.2746183275211371|0.3807718742288998|0.4220818888699552"
+    },
+    {
+      "symbol": "8299",
+      "ok": true,
+      "priceDate": "2026-12-03",
+      "close": 1835,
+      "referenceClose": 1835,
+      "googleClose": 1835,
+      "originalValidatedAt": "2026-12-03T09:33:47.085Z",
+      "financialVersion": "2026-09-30|194931541.00|74109183.00",
+      "financialReleaseKey": "2026-09-30|2.487156838567288|0.3556862638057847|-0.03648669792471002"
+    },
+    {
+      "symbol": "3260",
+      "ok": true,
+      "priceDate": "2026-12-03",
+      "close": 282,
+      "referenceClose": 282,
+      "googleClose": 282,
+      "originalValidatedAt": "2026-12-03T09:33:47.187Z",
+      "financialVersion": "2026-09-30|117235826.00|40358436.00",
+      "financialReleaseKey": "2026-09-30|1.8259669585288334|0.3453591345810214|-0.03917660604961068"
+    },
+    {
+      "symbol": "4967",
+      "ok": true,
+      "priceDate": "2026-12-03",
+      "close": 239,
+      "referenceClose": 239,
+      "googleClose": 239,
+      "originalValidatedAt": "2026-12-03T10:31:39.877Z",
+      "financialVersion": "2026-09-30|26772275.00|10489838.00",
+      "financialReleaseKey": "2026-09-30|0.9094280234765653|0.34804720224250174|-0.15212379083948682"
+    },
+    {
+      "symbol": "3711",
+      "ok": true,
+      "priceDate": "2026-12-03",
+      "close": 588,
+      "referenceClose": 588,
+      "googleClose": 588,
+      "originalValidatedAt": "2026-12-03T10:31:39.881Z",
+      "financialVersion": "2026-09-30|608886833.00|71764849.00",
+      "financialReleaseKey": "2026-09-30|0.2494156718368763|0.1136947974730163|0.26012666311363414"
+    },
+    {
+      "symbol": "2449",
+      "ok": true,
+      "priceDate": "2026-12-03",
+      "close": 209,
+      "referenceClose": 209,
+      "googleClose": 209,
+      "originalValidatedAt": "2026-12-03T10:31:39.977Z",
+      "financialVersion": "2026-09-30|33475818.00|8732446.00",
+      "financialReleaseKey": "2026-09-30|0.3464042738334936|0.2657370940716325|0.4262482369956634"
+    },
+    {
+      "symbol": "6239",
+      "ok": true,
+      "priceDate": "2026-12-03",
+      "close": 225.5,
+      "referenceClose": 225.5,
+      "googleClose": 225.5,
+      "originalValidatedAt": "2026-12-03T10:31:40.168Z",
+      "financialVersion": "2026-09-30|69764228.00|10763300.00",
+      "financialReleaseKey": "2026-09-30|0.29101716554671975|0.14763167205438407|0.2559330564500351"
+    },
+    {
+      "symbol": "3374",
+      "ok": true,
+      "priceDate": "2026-12-03",
+      "close": 381,
+      "referenceClose": 381,
+      "googleClose": 381,
+      "originalValidatedAt": "2026-12-03T09:33:47.391Z",
+      "financialVersion": "2026-09-30|6800480.00|1694665.00",
+      "financialReleaseKey": "2026-09-30|0.27008042483750017|0.2547733337544015|0.35492142191704806"
+    },
+    {
+      "symbol": "6223",
+      "ok": true,
+      "priceDate": "2026-12-03",
+      "close": 5060,
+      "referenceClose": 5060,
+      "googleClose": 5060,
+      "originalValidatedAt": "2026-12-03T09:33:47.486Z",
+      "financialVersion": "2026-09-30|15070517.00|5351159.00",
+      "financialReleaseKey": "2026-09-30|0.5079199070926996|0.33377103265480945|0.16649913992242005"
+    },
+    {
+      "symbol": "6510",
+      "ok": true,
+      "priceDate": "2026-12-03",
+      "close": 2820,
+      "referenceClose": 2820,
+      "googleClose": 2820,
+      "originalValidatedAt": "2026-12-03T09:33:47.784Z",
+      "financialVersion": "2026-09-30|4901661.00|1637623.00",
+      "financialReleaseKey": "2026-09-30|0.24454876126441016|0.32095876183327315|0.20748069997512109"
+    },
+    {
+      "symbol": "6488",
+      "ok": true,
+      "priceDate": "2026-12-03",
+      "close": 602,
+      "referenceClose": 602,
+      "googleClose": 602,
+      "originalValidatedAt": "2026-12-03T09:33:47.930Z",
+      "financialVersion": "2026-09-30|44069861.00|4351759.00",
+      "financialReleaseKey": "2026-09-30|-0.061936492811190624|0.11491744493190202|0.1928590577186678"
+    },
+    {
+      "symbol": "3532",
+      "ok": true,
+      "priceDate": "2026-12-03",
+      "close": 223,
+      "referenceClose": 223,
+      "googleClose": 223,
+      "originalValidatedAt": "2026-12-03T10:31:40.321Z",
+      "financialVersion": "2026-09-30|10903288.00|238002.00",
+      "financialReleaseKey": "2026-09-30|0.1632966538298255|0.03789076355968507|0.17672543571566215"
+    },
+    {
+      "symbol": "2317",
+      "ok": true,
+      "priceDate": "2026-12-03",
+      "close": 228,
+      "referenceClose": 228,
+      "googleClose": 228,
+      "originalValidatedAt": "2026-12-03T10:31:40.593Z",
+      "financialVersion": "2026-09-30|7661061739.00|285802170.00",
+      "financialReleaseKey": "2026-09-30|0.34615383625006757|0.0361719163195233|0.014674082778008154"
+    },
+    {
+      "symbol": "2382",
+      "ok": true,
+      "priceDate": "2026-12-03",
+      "close": 278,
+      "referenceClose": 278,
+      "googleClose": 278,
+      "originalValidatedAt": "2026-12-03T10:31:40.574Z",
+      "financialVersion": "2026-09-30|2961358288.00|89471802.00",
+      "financialReleaseKey": "2026-09-30|0.8923791389569202|0.031525135883272964|-0.005253665702144037"
+    },
+    {
+      "symbol": "2357",
+      "ok": true,
+      "priceDate": "2026-12-03",
+      "close": 818,
+      "referenceClose": 818,
+      "googleClose": 818,
+      "originalValidatedAt": "2026-12-03T10:31:40.678Z",
+      "financialVersion": "2026-09-30|742431278.00|56150348.00",
+      "financialReleaseKey": "2026-09-30|0.3702713784469549|0.06934240972404003|-0.12263993634054297"
+    },
+    {
+      "symbol": "2376",
+      "ok": true,
+      "priceDate": "2026-12-03",
+      "close": 270.5,
+      "referenceClose": 270.5,
+      "googleClose": 270.5,
+      "originalValidatedAt": "2026-12-03T10:31:41.083Z",
+      "financialVersion": "2026-09-30|403983007.00|28372187.00",
+      "financialReleaseKey": "2026-09-30|0.5751251767288916|0.06521966708600982|-0.1638877570573593"
+    },
+    {
+      "symbol": "3231",
+      "ok": true,
+      "priceDate": "2026-12-03",
+      "close": 167,
+      "referenceClose": 167,
+      "googleClose": 167,
+      "originalValidatedAt": "2026-12-03T10:31:40.973Z",
+      "financialVersion": "2026-09-30|2890836071.00|111256480.00",
+      "financialReleaseKey": "2026-09-30|1.048928726325773|0.037856769295072715|-0.024270361190614667"
+    },
+    {
+      "symbol": "2356",
+      "ok": true,
+      "priceDate": "2026-12-03",
+      "close": 43,
+      "referenceClose": 43,
+      "googleClose": 43,
+      "originalValidatedAt": "2026-12-03T10:31:41.079Z",
+      "financialVersion": "2026-09-30|742261384.00|12729577.00",
+      "financialReleaseKey": "2026-09-30|0.27292897988313847|0.016712133377672817|-0.008027916575408196"
+    },
+    {
+      "symbol": "4938",
+      "ok": true,
+      "priceDate": "2026-12-03",
+      "close": 86.5999984741211,
+      "referenceClose": 86.5999984741211,
+      "googleClose": 86.6,
+      "originalValidatedAt": "2026-12-03T10:31:41.700Z",
+      "financialVersion": "2026-09-30|907626109.00|15063413.00",
+      "financialReleaseKey": "2026-09-30|0.09115647781233127|0.01589073123262129|-0.10790073055380679"
+    },
+    {
+      "symbol": "2324",
+      "ok": true,
+      "priceDate": "2026-12-03",
+      "close": 26.850000381469727,
+      "referenceClose": 26.850000381469727,
+      "googleClose": 26.85,
+      "originalValidatedAt": "2026-12-03T10:31:41.783Z",
+      "financialVersion": "2026-09-30|682375555.00|7746823.00",
+      "financialReleaseKey": "2026-09-30|0.09727320389603289|0.011888445565336145|-0.09643634839627056"
+    },
+    {
+      "symbol": "2353",
+      "ok": true,
+      "priceDate": "2026-12-03",
+      "close": 29.049999237060547,
+      "referenceClose": 29.049999237060547,
+      "googleClose": 29.05,
+      "originalValidatedAt": "2026-12-03T10:31:41.802Z",
+      "financialVersion": "2026-09-30|249547896.00|5607075.00",
+      "financialReleaseKey": "2026-09-30|0.2118195173164783|0.02307141891500743|-0.07757277055617723"
+    },
+    {
+      "symbol": "2377",
+      "ok": true,
+      "priceDate": "2026-12-03",
+      "close": 131.5,
+      "referenceClose": 131.5,
+      "googleClose": 131.5,
+      "originalValidatedAt": "2026-12-03T10:31:42.272Z",
+      "financialVersion": "2026-09-30|163115513.00|11854266.00",
+      "financialReleaseKey": "2026-09-30|-0.01495584094532354|0.06057217236860665|-0.012068858955587049"
+    },
+    {
+      "symbol": "3706",
+      "ok": true,
+      "priceDate": "2026-12-03",
+      "close": 61.099998474121094,
+      "referenceClose": 61.099998474121094,
+      "googleClose": 61.1,
+      "originalValidatedAt": "2026-12-03T10:31:42.275Z",
+      "financialVersion": "2026-09-30|118121853.00|4684986.00",
+      "financialReleaseKey": "2026-09-30|0.5091195288639023|0.039656683775062505|-0.2100378304594988"
+    },
+    {
+      "symbol": "6669",
+      "ok": true,
+      "priceDate": "2026-12-03",
+      "close": 1640,
+      "referenceClose": 1640,
+      "googleClose": 1640,
+      "originalValidatedAt": "2026-12-03T10:31:42.175Z",
+      "financialVersion": "2026-09-30|989278016.00|70126660.00",
+      "financialReleaseKey": "2026-09-30|0.6563170404499776|0.06755970691121266|-0.034702637204743404"
+    },
+    {
+      "symbol": "2308",
+      "ok": true,
+      "priceDate": "2026-12-03",
+      "close": 1235,
+      "referenceClose": 1235,
+      "googleClose": 1235,
+      "originalValidatedAt": "2026-12-03T10:31:42.645Z",
+      "financialVersion": "2026-09-30|539667536.00|91607475.00",
+      "financialReleaseKey": "2026-09-30|0.3819030574758753|0.1683005834033903|0.18297095855213513"
+    },
+    {
+      "symbol": "2301",
+      "ok": true,
+      "priceDate": "2026-12-03",
+      "close": 230,
+      "referenceClose": 230,
+      "googleClose": 230,
+      "originalValidatedAt": "2026-12-03T10:31:42.585Z",
+      "financialVersion": "2026-09-30|153513764.00|20957308.00",
+      "financialReleaseKey": "2026-09-30|0.236473345784582|0.12943035110479836|0.03690603082836418"
+    },
+    {
+      "symbol": "3044",
+      "ok": true,
+      "priceDate": "2026-12-03",
+      "close": 536,
+      "referenceClose": 536,
+      "googleClose": 536,
+      "originalValidatedAt": "2026-12-03T10:31:42.482Z",
+      "financialVersion": "2026-09-30|76515848.00|17905160.00",
+      "financialReleaseKey": "2026-09-30|0.3362329823491865|0.22145394268187227|0.11671325540476869"
+    },
+    {
+      "symbol": "3037",
+      "ok": true,
+      "priceDate": "2026-12-03",
+      "close": 826,
+      "referenceClose": 826,
+      "googleClose": 826,
+      "originalValidatedAt": "2026-12-03T10:31:42.974Z",
+      "financialVersion": "2026-09-30|132986108.00|19935519.00",
+      "financialReleaseKey": "2026-09-30|0.33149992057549516|0.13300080391469804|0.17372017654371832"
+    },
+    {
+      "symbol": "8046",
+      "ok": true,
+      "priceDate": "2026-12-03",
+      "close": 787,
+      "referenceClose": 787,
+      "googleClose": 787,
+      "originalValidatedAt": "2026-12-03T10:31:42.879Z",
+      "financialVersion": "2026-09-30|41130983.00|8574251.00",
+      "financialReleaseKey": "2026-09-30|0.41804337210198095|0.18237117666482355|0.16268891752441297"
+    },
+    {
+      "symbol": "2313",
+      "ok": true,
+      "priceDate": "2026-12-03",
+      "close": 235.5,
+      "referenceClose": 235.5,
+      "googleClose": 235.5,
+      "originalValidatedAt": "2026-12-03T10:31:42.978Z",
+      "financialVersion": "2026-09-30|62124650.00|6689954.00",
+      "financialReleaseKey": "2026-09-30|0.11132979697690071|0.10819834541718651|0.021519112202346483"
+    },
+    {
+      "symbol": "3189",
+      "ok": true,
+      "priceDate": "2026-12-03",
+      "close": 620,
+      "referenceClose": 620,
+      "googleClose": 620,
+      "originalValidatedAt": "2026-12-03T10:31:43.679Z",
+      "financialVersion": "2026-09-30|38140960.00|5785216.00",
+      "financialReleaseKey": "2026-09-30|0.3381315093867856|0.13698918283839742|0.22685648617254664"
+    },
+    {
+      "symbol": "2383",
+      "ok": true,
+      "priceDate": "2026-12-03",
+      "close": 4595,
+      "referenceClose": 4595,
+      "googleClose": 4595,
+      "originalValidatedAt": "2026-12-03T10:31:43.676Z",
+      "financialVersion": "2026-09-30|141226994.00|38548717.00",
+      "financialReleaseKey": "2026-09-30|0.8903603078491933|0.261706537227365|0.11214661525321194"
+    },
+    {
+      "symbol": "4958",
+      "ok": true,
+      "priceDate": "2026-12-03",
+      "close": 425,
+      "referenceClose": 425,
+      "googleClose": 425,
+      "originalValidatedAt": "2026-12-03T10:31:43.579Z",
+      "financialVersion": "2026-09-30|153783283.00|14981811.00",
+      "financialReleaseKey": "2026-09-30|0.15880655109211728|0.09922803187588909|0.10828350459895525"
+    },
+    {
+      "symbol": "6274",
+      "ok": true,
+      "priceDate": "2026-12-03",
+      "close": 862,
+      "referenceClose": 862,
+      "googleClose": 862,
+      "originalValidatedAt": "2026-12-03T09:33:48.095Z",
+      "financialVersion": "2026-09-30|42303815.00|10753480.00",
+      "financialReleaseKey": "2026-09-30|0.8683854246705531|0.23418118456194353|-0.02329705740763145"
+    },
+    {
+      "symbol": "2368",
+      "ok": true,
+      "priceDate": "2026-12-03",
+      "close": 958,
+      "referenceClose": 958,
+      "googleClose": 958,
+      "originalValidatedAt": "2026-12-03T10:31:43.973Z",
+      "financialVersion": "2026-09-30|73159351.00|20355271.00",
+      "financialReleaseKey": "2026-09-30|0.6756821149679897|0.2717712457373655|0.15284361619561904"
+    },
+    {
+      "symbol": "2492",
+      "ok": true,
+      "priceDate": "2026-12-03",
+      "close": 270.5,
+      "referenceClose": 270.5,
+      "googleClose": 270.5,
+      "originalValidatedAt": "2026-12-03T10:31:44.008Z",
+      "financialVersion": "2026-09-30|34669238.00|4515375.00",
+      "financialReleaseKey": "2026-09-30|0.20389688859730493|0.11682281676662912|0.12320532702814566"
+    },
+    {
+      "symbol": "2327",
+      "ok": true,
+      "priceDate": "2026-12-03",
+      "close": 399.5,
+      "referenceClose": 399.5,
+      "googleClose": 399.5,
+      "originalValidatedAt": "2026-12-03T10:31:44.282Z",
+      "financialVersion": "2026-09-30|132153512.00|35964518.00",
+      "financialReleaseKey": "2026-09-30|0.32412938740437514|0.26585693117974224|0.2273347313163849"
+    },
+    {
+      "symbol": "3008",
+      "ok": true,
+      "priceDate": "2026-12-03",
+      "close": 4650,
+      "referenceClose": 4650,
+      "googleClose": 4650,
+      "originalValidatedAt": "2026-12-03T10:31:44.374Z",
+      "financialVersion": "2026-09-30|44859658.00|15695208.00",
+      "financialReleaseKey": "2026-09-30|-0.0009806525619441286|0.3547745139533304|0.49545042294812913"
+    },
+    {
+      "symbol": "3019",
+      "ok": true,
+      "priceDate": "2026-12-03",
+      "close": 124,
+      "referenceClose": 124,
+      "googleClose": 124,
+      "originalValidatedAt": "2026-12-03T10:31:44.380Z",
+      "financialVersion": "2026-09-30|22083542.00|2378602.00",
+      "financialReleaseKey": "2026-09-30|0.12694216628509625|0.09578116431998229|0.11846669943817567"
+    },
+    {
+      "symbol": "3406",
+      "ok": true,
+      "priceDate": "2026-12-03",
+      "close": 822,
+      "referenceClose": 822,
+      "googleClose": 822,
+      "originalValidatedAt": "2026-12-03T10:31:44.776Z",
+      "financialVersion": "2026-09-30|19635411.00|3706032.00",
+      "financialReleaseKey": "2026-09-30|0.14929579434797424|0.1930990297544|0.2510327331662394"
+    },
+    {
+      "symbol": "2409",
+      "ok": true,
+      "priceDate": "2026-12-03",
+      "close": 26.799999237060547,
+      "referenceClose": 26.799999237060547,
+      "googleClose": 26.8,
+      "originalValidatedAt": "2026-12-03T10:31:44.682Z",
+      "financialVersion": "2026-09-30|206797987.00|-2790848.00",
+      "financialReleaseKey": "2026-09-30|-0.010711761241146811|-0.01691416748652668|0.0495234494383565"
+    },
+    {
+      "symbol": "3481",
+      "ok": true,
+      "priceDate": "2026-12-03",
+      "close": 37,
+      "referenceClose": 37,
+      "googleClose": 37,
+      "originalValidatedAt": "2026-12-03T10:31:44.778Z",
+      "financialVersion": "2026-09-30|187922041.00|4111766.00",
+      "financialReleaseKey": "2026-09-30|0.09388248144055189|0.012030299408024017|0.10784232541829004"
+    },
+    {
+      "symbol": "2474",
+      "ok": true,
+      "priceDate": "2026-12-03",
+      "close": 199.5,
+      "referenceClose": 199.5,
+      "googleClose": 199.5,
+      "originalValidatedAt": "2026-12-03T10:31:45.076Z",
+      "financialVersion": "2026-09-30|9542853.00|106736.00",
+      "financialReleaseKey": "2026-09-30|-0.265466220699606|0.05062374496656265|-0.03453321313585125"
+    },
+    {
+      "symbol": "2498",
+      "ok": true,
+      "priceDate": "2026-12-03",
+      "close": 35.150001525878906,
+      "referenceClose": 35.150001525878906,
+      "googleClose": 35.15,
+      "originalValidatedAt": "2026-12-03T10:31:44.983Z",
+      "financialVersion": "2026-09-30|2030455.00|-1642025.00",
+      "financialReleaseKey": "2026-09-30|-0.08282800207221708|-0.8039710865177835|-0.8775100287327907"
+    },
+    {
+      "symbol": "2371",
+      "ok": true,
+      "priceDate": "2026-12-03",
+      "close": 25.5,
+      "referenceClose": 25.5,
+      "googleClose": 25.5,
+      "originalValidatedAt": "2026-12-03T10:31:45.083Z",
+      "financialVersion": "2026-09-30|36249750.00|1658456.00",
+      "financialReleaseKey": "2026-09-30|0.014045473908454564|0.04121540170924246|-0.00022100222006408984"
+    },
+    {
+      "symbol": "2347",
+      "ok": true,
+      "priceDate": "2026-12-03",
+      "close": 73.69999694824219,
+      "referenceClose": 73.69999694824219,
+      "googleClose": 73.7,
+      "originalValidatedAt": "2026-12-03T10:31:45.778Z",
+      "financialVersion": "2026-09-30|563975067.00|14294107.00",
+      "financialReleaseKey": "2026-09-30|0.7333116123218548|0.025352484790741567|-0.11961381995024283"
+    },
+    {
+      "symbol": "3702",
+      "ok": true,
+      "priceDate": "2026-12-03",
+      "close": 81.69999694824219,
+      "referenceClose": 81.69999694824219,
+      "googleClose": 81.7,
+      "originalValidatedAt": "2026-12-03T10:31:45.877Z",
+      "financialVersion": "2026-09-30|1282706758.00|34920502.00",
+      "financialReleaseKey": "2026-09-30|0.5769188149453635|0.02623485389805669|-0.06630810514269724"
+    },
+    {
+      "symbol": "5434",
+      "ok": true,
+      "priceDate": "2026-12-03",
+      "close": 459,
+      "referenceClose": 459,
+      "googleClose": 459,
+      "originalValidatedAt": "2026-12-03T10:31:45.874Z",
+      "financialVersion": "2026-09-30|63028872.00|4547737.00",
+      "financialReleaseKey": "2026-09-30|0.213550975349468|0.07009318214544996|0.05827400631711329"
+    },
+    {
+      "symbol": "3017",
+      "ok": true,
+      "priceDate": "2026-12-03",
+      "close": 3045,
+      "referenceClose": 3045,
+      "googleClose": 3045,
+      "originalValidatedAt": "2026-12-03T10:31:46.077Z",
+      "financialVersion": "2026-09-30|157248258.00|42352194.00",
+      "financialReleaseKey": "2026-09-30|0.8180909320099605|0.25542028743470374|0.2595911215147003"
+    },
+    {
+      "symbol": "3324",
+      "ok": true,
+      "priceDate": "2026-12-03",
+      "close": 983,
+      "referenceClose": 983,
+      "googleClose": 983,
+      "originalValidatedAt": "2026-12-03T09:33:48.291Z",
+      "financialVersion": "2026-09-30|27038707.00|4271893.00",
+      "financialReleaseKey": "2026-09-30|0.7489351828825388|0.15420756427052287|0.010592764265349074"
+    },
+    {
+      "symbol": "2421",
+      "ok": true,
+      "priceDate": "2026-12-03",
+      "close": 130,
+      "referenceClose": 130,
+      "googleClose": 130,
+      "originalValidatedAt": "2026-12-03T10:31:46.176Z",
+      "financialVersion": "2026-09-30|16580627.00|2756814.00",
+      "financialReleaseKey": "2026-09-30|0.2203929830664264|0.16591216013657448|0.12837571415700158"
+    },
+    {
+      "symbol": "3013",
+      "ok": true,
+      "priceDate": "2026-12-03",
+      "close": 65.9000015258789,
+      "referenceClose": 65.9000015258789,
+      "googleClose": 65.9,
+      "originalValidatedAt": "2026-12-03T10:31:46.576Z",
+      "financialVersion": "2026-09-30|9017026.00|1232547.00",
+      "financialReleaseKey": "2026-09-30|0.18564254235543598|0.13837097638220672|0.09706268000659701"
+    },
+    {
+      "symbol": "6121",
+      "ok": true,
+      "priceDate": "2026-12-03",
+      "close": 289,
+      "referenceClose": 289,
+      "googleClose": 289,
+      "originalValidatedAt": "2026-12-03T09:33:48.488Z",
+      "financialVersion": "2026-09-30|59292385.00|6458136.00",
+      "financialReleaseKey": "2026-09-30|0.04042467686899598|0.10813791613901899|0.06719136045760911"
+    },
+    {
+      "symbol": "3533",
+      "ok": true,
+      "priceDate": "2026-12-03",
+      "close": 1740,
+      "referenceClose": 1740,
+      "googleClose": 1740,
+      "originalValidatedAt": "2026-12-03T10:31:46.477Z",
+      "financialVersion": "2026-09-30|28854018.00|7094560.00",
+      "financialReleaseKey": "2026-09-30|0.16117163164706083|0.25883386283388865|0.2571736550524974"
+    },
+    {
+      "symbol": "3105",
+      "ok": true,
+      "priceDate": "2026-12-03",
+      "close": 612,
+      "referenceClose": 612,
+      "googleClose": 612,
+      "originalValidatedAt": "2026-12-03T09:33:49.019Z",
+      "financialVersion": "2026-09-30|15706314.00|2588552.00",
+      "financialReleaseKey": "2026-09-30|0.3183650699077083|0.15869737172773235|0.13609187714333434"
+    },
+    {
+      "symbol": "3081",
+      "ok": true,
+      "priceDate": "2026-12-03",
+      "close": 1830,
+      "referenceClose": 1830,
+      "googleClose": 1830,
+      "originalValidatedAt": "2026-12-03T09:33:49.152Z",
+      "financialVersion": "2026-09-30|3687740.00|1717268.00",
+      "financialReleaseKey": "2026-09-30|1.341626780286295|0.44523022464286555|0.33069247755626696"
+    },
+    {
+      "symbol": "3363",
+      "ok": true,
+      "priceDate": "2026-12-03",
+      "close": 322,
+      "referenceClose": 322,
+      "googleClose": 322,
+      "originalValidatedAt": "2026-12-03T09:33:48.786Z",
+      "financialVersion": "2026-09-30|1410739.00|-273727.00",
+      "financialReleaseKey": "2026-09-30|-0.03201500621139375|-0.1717944860792012|-0.10575888156233122"
+    },
+    {
+      "symbol": "3023",
+      "ok": true,
+      "priceDate": "2026-12-03",
+      "close": 285.5,
+      "referenceClose": 285.5,
+      "googleClose": 285.5,
+      "originalValidatedAt": "2026-12-03T10:31:46.974Z",
+      "financialVersion": "2026-09-30|27007617.00|2839820.00",
+      "financialReleaseKey": "2026-09-30|0.08886739964474|0.10215908047705205|0.010961325359816627"
+    },
+    {
+      "symbol": "2385",
+      "ok": true,
+      "priceDate": "2026-12-03",
+      "close": 94.19999694824219,
+      "referenceClose": 94.19999694824219,
+      "googleClose": 94.2,
+      "originalValidatedAt": "2026-12-03T10:31:46.978Z",
+      "financialVersion": "2026-09-30|65052042.00|3534205.00",
+      "financialReleaseKey": "2026-09-30|-0.1082003259319061|0.057706199734132206|0.041872197843058345"
+    },
+    {
+      "symbol": "6117",
+      "ok": true,
+      "priceDate": "2026-12-03",
+      "close": 57.70000076293945,
+      "referenceClose": 57.70000076293945,
+      "googleClose": 57.7,
+      "originalValidatedAt": "2026-12-03T10:31:46.882Z",
+      "financialVersion": "2026-09-30|2587038.00|425220.00",
+      "financialReleaseKey": "2026-09-30|0.09534617167931247|0.16294022520714588|0.3020336628866908"
+    },
+    {
+      "symbol": "6116",
+      "ok": true,
+      "priceDate": "2026-12-03",
+      "close": 11.850000381469727,
+      "referenceClose": 11.850000381469727,
+      "googleClose": 11.85,
+      "originalValidatedAt": "2026-12-03T10:31:47.280Z",
+      "financialVersion": "2026-09-30|8647744.00|-2194343.00",
+      "financialReleaseKey": "2026-09-30|-0.009391618757458087|-0.285116378240336|-0.13038714815409921"
+    },
+    {
+      "symbol": "2402",
+      "ok": true,
+      "priceDate": "2026-12-03",
+      "close": 47.099998474121094,
+      "referenceClose": 47.099998474121094,
+      "googleClose": 47.1,
+      "originalValidatedAt": "2026-12-03T10:31:47.212Z",
+      "financialVersion": "2026-09-30|9497995.00|430516.00",
+      "financialReleaseKey": "2026-09-30|0.148788346501866|0.05524669818691743|0.041328399396866354"
+    },
+    {
+      "symbol": "2481",
+      "ok": true,
+      "priceDate": "2026-12-03",
+      "close": 107.5,
+      "referenceClose": 107.5,
+      "googleClose": 107.5,
+      "originalValidatedAt": "2026-12-03T10:31:47.375Z",
+      "financialVersion": "2026-09-30|11726386.00|1384005.00",
+      "financialReleaseKey": "2026-09-30|0.18238292921953758|0.10915088837723745|0.10171735999355919"
+    },
+    {
+      "symbol": "5425",
+      "ok": true,
+      "priceDate": "2026-12-03",
+      "close": 74,
+      "referenceClose": 74,
+      "googleClose": 74,
+      "originalValidatedAt": "2026-12-03T09:33:49.793Z",
+      "financialVersion": "2026-09-30|14715446.00|1463900.00",
+      "financialReleaseKey": "2026-09-30|0.07276395152109782|0.09406148218486533|0.050509332883850115"
+    },
+    {
+      "symbol": "8086",
+      "ok": true,
+      "priceDate": "2026-12-03",
+      "close": 94.19999694824219,
+      "referenceClose": 94.19999694824219,
+      "googleClose": 94.2,
+      "originalValidatedAt": "2026-12-03T09:33:49.800Z",
+      "financialVersion": "2026-09-30|3782676.00|833351.00",
+      "financialReleaseKey": "2026-09-30|0.38984614637318216|0.22078521417143365|0.25976235586094815"
+    }
+  ],
+  "receipts": {
+    "income-listed": {
+      "source": "https://openapi.twse.com.tw/v1/opendata/t187ap06_L_ci",
+      "status": 200,
+      "at": "2026-12-03T14:47:27.989181+00:00",
+      "rows": 1053
+    },
+    "income-otc": {
+      "source": "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap06_O_ci",
+      "status": 200,
+      "at": "2026-12-03T14:47:38.313774+00:00",
+      "rows": 893
+    },
+    "notices-listed": {
+      "source": "https://openapi.twse.com.tw/v1/opendata/t187ap04_L",
+      "status": 200,
+      "attempt": 2,
+      "at": "2026-12-03T14:50:27.811833+00:00",
+      "rows": 84
+    },
+    "notices-otc": {
+      "source": "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap04_O",
+      "status": 200,
+      "at": "2026-12-03T14:48:02.383949+00:00",
+      "rows": 50
+    }
+  },
+  "officialFinancialVersions": {
+    "2301": {
+      "period": "2026-09-30",
+      "token": "2026-09-30|153513764.00|20957308.00"
+    },
+    "2303": {
+      "period": "2026-09-30",
+      "token": "2026-09-30|204009681.00|44868934.00"
+    },
+    "2308": {
+      "period": "2026-09-30",
+      "token": "2026-09-30|539667536.00|91607475.00"
+    },
+    "2313": {
+      "period": "2026-09-30",
+      "token": "2026-09-30|62124650.00|6689954.00"
+    },
+    "2317": {
+      "period": "2026-09-30",
+      "token": "2026-09-30|7661061739.00|285802170.00"
+    },
+    "2324": {
+      "period": "2026-09-30",
+      "token": "2026-09-30|682375555.00|7746823.00"
+    },
+    "2327": {
+      "period": "2026-09-30",
+      "token": "2026-09-30|132153512.00|35964518.00"
+    },
+    "2330": {
+      "period": "2026-09-30",
+      "token": "2026-09-30|3898726974.00|2302013957.00"
+    },
+    "2337": {
+      "period": "2026-09-30",
+      "token": "2026-09-30|53830664.00|23832529.00"
+    },
+    "2344": {
+      "period": "2026-09-30",
+      "token": "2026-09-30|180427134.00|85313499.00"
+    },
+    "2347": {
+      "period": "2026-09-30",
+      "token": "2026-09-30|563975067.00|14294107.00"
+    },
+    "2353": {
+      "period": "2026-09-30",
+      "token": "2026-09-30|249547896.00|5607075.00"
+    },
+    "2356": {
+      "period": "2026-09-30",
+      "token": "2026-09-30|742261384.00|12729577.00"
+    },
+    "2357": {
+      "period": "2026-09-30",
+      "token": "2026-09-30|742431278.00|56150348.00"
+    },
+    "2368": {
+      "period": "2026-09-30",
+      "token": "2026-09-30|73159351.00|20355271.00"
+    },
+    "2371": {
+      "period": "2026-09-30",
+      "token": "2026-09-30|36249750.00|1658456.00"
+    },
+    "2376": {
+      "period": "2026-09-30",
+      "token": "2026-09-30|403983007.00|28372187.00"
+    },
+    "2377": {
+      "period": "2026-09-30",
+      "token": "2026-09-30|163115513.00|11854266.00"
+    },
+    "2379": {
+      "period": "2026-09-30",
+      "token": "2026-09-30|111707580.00|12201318.00"
+    },
+    "2382": {
+      "period": "2026-09-30",
+      "token": "2026-09-30|2961358288.00|89471802.00"
+    },
+    "2383": {
+      "period": "2026-09-30",
+      "token": "2026-09-30|141226994.00|38548717.00"
+    },
+    "2385": {
+      "period": "2026-09-30",
+      "token": "2026-09-30|65052042.00|3534205.00"
+    },
+    "2402": {
+      "period": "2026-09-30",
+      "token": "2026-09-30|9497995.00|430516.00"
+    },
+    "2408": {
+      "period": "2026-09-30",
+      "token": "2026-09-30|265284971.00|197831577.00"
+    },
+    "2409": {
+      "period": "2026-09-30",
+      "token": "2026-09-30|206797987.00|-2790848.00"
+    },
+    "2421": {
+      "period": "2026-09-30",
+      "token": "2026-09-30|16580627.00|2756814.00"
+    },
+    "2449": {
+      "period": "2026-09-30",
+      "token": "2026-09-30|33475818.00|8732446.00"
+    },
+    "2454": {
+      "period": "2026-09-30",
+      "token": "2026-09-30|469390909.00|72860839.00"
+    },
+    "2458": {
+      "period": "2026-09-30",
+      "token": "2026-09-30|8650439.00|1771620.00"
+    },
+    "2474": {
+      "period": "2026-09-30",
+      "token": "2026-09-30|9542853.00|106736.00"
+    },
+    "2481": {
+      "period": "2026-09-30",
+      "token": "2026-09-30|11726386.00|1384005.00"
+    },
+    "2492": {
+      "period": "2026-09-30",
+      "token": "2026-09-30|34669238.00|4515375.00"
+    },
+    "2498": {
+      "period": "2026-09-30",
+      "token": "2026-09-30|2030455.00|-1642025.00"
+    },
+    "3008": {
+      "period": "2026-09-30",
+      "token": "2026-09-30|44859658.00|15695208.00"
+    },
+    "3013": {
+      "period": "2026-09-30",
+      "token": "2026-09-30|9017026.00|1232547.00"
+    },
+    "3017": {
+      "period": "2026-09-30",
+      "token": "2026-09-30|157248258.00|42352194.00"
+    },
+    "3019": {
+      "period": "2026-09-30",
+      "token": "2026-09-30|22083542.00|2378602.00"
+    },
+    "3023": {
+      "period": "2026-09-30",
+      "token": "2026-09-30|27007617.00|2839820.00"
+    },
+    "3034": {
+      "period": "2026-09-30",
+      "token": "2026-09-30|82776517.00|17578214.00"
+    },
+    "3035": {
+      "period": "2026-09-30",
+      "token": "2026-09-30|9566239.00|580838.00"
+    },
+    "3037": {
+      "period": "2026-09-30",
+      "token": "2026-09-30|132986108.00|19935519.00"
+    },
+    "3044": {
+      "period": "2026-09-30",
+      "token": "2026-09-30|76515848.00|17905160.00"
+    },
+    "3081": {
+      "period": "2026-09-30",
+      "token": "2026-09-30|3687740.00|1717268.00"
+    },
+    "3105": {
+      "period": "2026-09-30",
+      "token": "2026-09-30|15706314.00|2588552.00"
+    },
+    "3189": {
+      "period": "2026-09-30",
+      "token": "2026-09-30|38140960.00|5785216.00"
+    },
+    "3231": {
+      "period": "2026-09-30",
+      "token": "2026-09-30|2890836071.00|111256480.00"
+    },
+    "3260": {
+      "period": "2026-09-30",
+      "token": "2026-09-30|117235826.00|40358436.00"
+    },
+    "3324": {
+      "period": "2026-09-30",
+      "token": "2026-09-30|27038707.00|4271893.00"
+    },
+    "3363": {
+      "period": "2026-09-30",
+      "token": "2026-09-30|1410739.00|-273727.00"
+    },
+    "3374": {
+      "period": "2026-09-30",
+      "token": "2026-09-30|6800480.00|1694665.00"
+    },
+    "3406": {
+      "period": "2026-09-30",
+      "token": "2026-09-30|19635411.00|3706032.00"
+    },
+    "3443": {
+      "period": "2026-09-30",
+      "token": "2026-09-30|44098869.00|6051687.00"
+    },
+    "3481": {
+      "period": "2026-09-30",
+      "token": "2026-09-30|187922041.00|4111766.00"
+    },
+    "3529": {
+      "period": "2026-09-30",
+      "token": "2026-09-30|3400810.00|2093085.00"
+    },
+    "3532": {
+      "period": "2026-09-30",
+      "token": "2026-09-30|10903288.00|238002.00"
+    },
+    "3533": {
+      "period": "2026-09-30",
+      "token": "2026-09-30|28854018.00|7094560.00"
+    },
+    "3661": {
+      "period": "2026-09-30",
+      "token": "2026-09-30|37877562.00|6643602.00"
+    },
+    "3702": {
+      "period": "2026-09-30",
+      "token": "2026-09-30|1282706758.00|34920502.00"
+    },
+    "3706": {
+      "period": "2026-09-30",
+      "token": "2026-09-30|118121853.00|4684986.00"
+    },
+    "3711": {
+      "period": "2026-09-30",
+      "token": "2026-09-30|608886833.00|71764849.00"
+    },
+    "4938": {
+      "period": "2026-09-30",
+      "token": "2026-09-30|907626109.00|15063413.00"
+    },
+    "4958": {
+      "period": "2026-09-30",
+      "token": "2026-09-30|153783283.00|14981811.00"
+    },
+    "4967": {
+      "period": "2026-09-30",
+      "token": "2026-09-30|26772275.00|10489838.00"
+    },
+    "5269": {
+      "period": "2026-09-30",
+      "token": "2026-09-30|8881048.00|2034353.00"
+    },
+    "5274": {
+      "period": "2026-09-30",
+      "token": "2026-09-30|11804447.00|6241405.00"
+    },
+    "5425": {
+      "period": "2026-09-30",
+      "token": "2026-09-30|14715446.00|1463900.00"
+    },
+    "5434": {
+      "period": "2026-09-30",
+      "token": "2026-09-30|63028872.00|4547737.00"
+    },
+    "6116": {
+      "period": "2026-09-30",
+      "token": "2026-09-30|8647744.00|-2194343.00"
+    },
+    "6117": {
+      "period": "2026-09-30",
+      "token": "2026-09-30|2587038.00|425220.00"
+    },
+    "6121": {
+      "period": "2026-09-30",
+      "token": "2026-09-30|59292385.00|6458136.00"
+    },
+    "6223": {
+      "period": "2026-09-30",
+      "token": "2026-09-30|15070517.00|5351159.00"
+    },
+    "6239": {
+      "period": "2026-09-30",
+      "token": "2026-09-30|69764228.00|10763300.00"
+    },
+    "6274": {
+      "period": "2026-09-30",
+      "token": "2026-09-30|42303815.00|10753480.00"
+    },
+    "6415": {
+      "period": "2026-09-30",
+      "token": "2026-09-30|18121971.00|2097360.00"
+    },
+    "6488": {
+      "period": "2026-09-30",
+      "token": "2026-09-30|44069861.00|4351759.00"
+    },
+    "6510": {
+      "period": "2026-09-30",
+      "token": "2026-09-30|4901661.00|1637623.00"
+    },
+    "6669": {
+      "period": "2026-09-30",
+      "token": "2026-09-30|989278016.00|70126660.00"
+    },
+    "8046": {
+      "period": "2026-09-30",
+      "token": "2026-09-30|41130983.00|8574251.00"
+    },
+    "8086": {
+      "period": "2026-09-30",
+      "token": "2026-09-30|3782676.00|833351.00"
+    },
+    "8299": {
+      "period": "2026-09-30",
+      "token": "2026-09-30|194931541.00|74109183.00"
+    }
+  },
+  "untouchedMarket": "US",
+  "untouchedMarketHash": "9d0860104ec6e15b7210f9fb88f0c80f1a23ed19a90653a6010ef598bc492eb7",
+  "agent": "assistant",
+  "purpose": "verified saved-observation recovery",
+  "strategyRulesChanged": false,
+  "tests": {
+    "nodePassed": 26,
+    "pythonPassed": 126
+  }
+}
