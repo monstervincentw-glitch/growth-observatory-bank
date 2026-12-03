@@ -111,9 +111,11 @@ def official_tw_closes(state,snapshot,targets,guard,session,slot):
     day=targets['TW'];stocks=snapshot['markets']['TW']['stocks']
     needed=[s for s in stocks if s.get('ticker','').endswith('.TWO') and day not in state.get('prices',{}).get('TW:'+s['symbol'],{})]
     if not needed:return
-    def fetch():return guard.network(session,SOURCE)
+    symbols={s['symbol']for s in needed}
+    def fetch():return [r for r in guard.network(session,SOURCE) if str(r.get('SecuritiesCompanyCode','')).strip()in symbols]
     try:
-        rows=guard.call('TW:official-close:'+day+':'+str(slot),fetch)
+        signature=hashlib.sha256('|'.join(sorted(symbols)).encode()).hexdigest()[:12]
+        rows=guard.call('TW:official-close:'+day+':'+str(slot)+':'+signature,fetch)
         batch=merge_quotes(needed,[],None,rows,day,stamp())
         for symbol,p in batch['quotes'].items():
             state.setdefault('prices',{}).setdefault('TW:'+symbol,{})[day]={'close':p['close'],'source':p['source'],'currency':'TWD'}
@@ -304,6 +306,14 @@ def shared_inputs(client):
     except Exception:pass
     return seed,batches
 
+def trim_public_quote_cache(state,held):
+    # Keep successful keys and retry counters while dropping unrelated public
+    # rows. Persisting the full exchange feed for every slot would fill the book.
+    symbols=set(held.get('TW',set()))
+    for key,item in state.get('requests',{}).items():
+        if key.startswith('TW:official-close:') and isinstance(item.get('value'),list):
+            item['value']=[r for r in item['value'] if str(r.get('SecuritiesCompanyCode','')).strip()in symbols]
+
 def recover_held_nav(store,records,state,targets):
     from nav_recovery import plan
     proposed=[];pending=[]
@@ -348,6 +358,7 @@ def run(client=None,store=None,clock=None,slot=None):
             else:raise error
         targets={m:latest_close(m,clock) for m in ('US','TW')}
         held,needed=universe(records,targets)
+        trim_public_quote_cache(state,held)
         from background_jobs import market_slot
         clock=clock or datetime.now(UTC)
         slot=slot or market_slot(clock) or clock.astimezone(ZoneInfo('Asia/Taipei')).date().isoformat()+'-startup'
