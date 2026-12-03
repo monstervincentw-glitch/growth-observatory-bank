@@ -109,7 +109,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git -C /tmp/research-data add release.json attempts.json observed-primary-inputs etf-inputs weekly-vintages financial-versions continuation-runtime.json.gz
+          git -C /tmp/research-data add release.json attempts.json observed-primary-inputs etf-inputs etf-bindings weekly-vintages financial-versions continuation-runtime.json.gz
           if ! git -C /tmp/research-data diff --cached --quiet; then
             git -C /tmp/research-data commit -m "Archive Sheets continuation inputs $GITHUB_RUN_ID"
             git -C /tmp/research-data pull --rebase origin research-data

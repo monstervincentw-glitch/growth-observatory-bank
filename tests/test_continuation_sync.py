@@ -26,12 +26,13 @@ class ContinuationTests(unittest.TestCase):
   from unittest.mock import patch
   from continuation_sync import build
   with tempfile.TemporaryDirectory() as tmp:
-   root=Path(tmp);(root/'etf-inputs').mkdir();(root/'etf-inputs/2026-11-25.json').write_text('{"batch":"old"}')
-   entry={'batch':'new','snapshot':{'markets':{'US':{'macro':{'marketAsOf':'2026-11-25'}},'TW':{'macro':{'marketAsOf':'2026-11-26'}}}}}
+   root=Path(tmp);(root/'etf-inputs').mkdir();(root/'etf-inputs/2026-11-25.json').write_text('{"batch":"old","cutoff":"2026-11-25","status":"VERIFIED"}')
+   entry={'batch':'new','checksum':'verified-sha','snapshot':{'markets':{'US':{'macro':{'marketAsOf':'2026-11-25'}},'TW':{'macro':{'marketAsOf':'2026-11-26'}}}}}
    with patch('continuation_sync.build_market',side_effect=[ValueError('US source unavailable'),None]) as markets:
     with self.assertRaises(ValueError):build(root,root,[],entry,{})
     self.assertEqual([call.args[4] for call in markets.call_args_list],['US','TW'])
-   self.assertEqual(json.loads((root/'etf-inputs/2026-11-25.json').read_text())['batch'],'new')
+   self.assertEqual(json.loads((root/'etf-inputs/2026-11-25.json').read_text())['batch'],'old')
+   self.assertEqual(json.loads((root/'etf-bindings/2026-11-25.json').read_text())['batch'],'new')
 
  def test_completed_etf_same_close_batch_refresh_is_metadata_only(self):
   import json,tempfile
@@ -44,8 +45,8 @@ class ContinuationTests(unittest.TestCase):
    path.write_text(json.dumps(original))
    entry={'batch':'new','checksum':'verified-sha','snapshot':{'markets':{'US':{'macro':{'marketAsOf':'2026-11-25'}}}}}
    bind_completed_etf_batch(root,root,entry)
-   data=json.loads(path.read_text());self.assertEqual(data['batch'],'new')
-   self.assertEqual(data['originalResearchBatch'],'old');self.assertEqual(data['prices'],original['prices'])
+   data=json.loads(path.read_text());self.assertEqual(data['batch'],'old')
+   self.assertEqual(json.loads((root/'etf-bindings/2026-11-25.json').read_text())['sourceBatch'],'old');self.assertEqual(data['prices'],original['prices'])
    self.assertEqual(data['weeks'],original['weeks'])
    raw=path.read_bytes();bind_completed_etf_batch(root,root,entry);self.assertEqual(path.read_bytes(),raw)
    original['status']='PARTIAL';original['batch']='old';path.write_text(json.dumps(original))
@@ -65,4 +66,27 @@ class ContinuationTests(unittest.TestCase):
    entry={'batch':'new','checksum':'verified-sha','snapshot':{'generatedAt':'2026-11-27T00:00:00Z','markets':{'US':{'macro':{'marketAsOf':'2026-11-25'}},'TW':{'macro':{'marketAsOf':'2026-11-26'}}}}}
    with patch('sys.argv',['continuation_sync',str(root),str(root)]),patch('continuation_sync.fetch_snapshot',return_value=([],entry)),patch('continuation_sync.subprocess.run') as sources:
     main();sources.assert_not_called()
-   self.assertEqual(json.loads(feed.read_text())['batch'],'new')
+   self.assertEqual(json.loads(feed.read_text())['batch'],'old')
+   self.assertEqual(json.loads((root/'etf-bindings/2026-11-25.json').read_text())['batch'],'new')
+
+
+class EtfPublicationBindingTests(unittest.TestCase):
+ def test_lagging_etf_accepts_bound_same_close_and_rejects_changed_input(self):
+  import json,tempfile
+  from unittest.mock import patch
+  from continuation_sync import bind_completed_etf_batch
+  from production import etf
+  with tempfile.TemporaryDirectory() as tmp:
+   root=Path(tmp);(root/'etf-inputs').mkdir()
+   path=root/'etf-inputs/2026-12-01.json'
+   feed={'schema':1,'cutoff':'2026-12-01','status':'VERIFIED','batch':'original','prices':{},'errors':{}}
+   path.write_text(json.dumps(feed));original=path.read_bytes()
+   release={'batch':'composite','checksum':'snapshot-sha','snapshot':{'markets':{'US':{'macro':{'marketAsOf':'2026-12-01'}}}},
+            'attempts':{'US':{'batch':'composite','status':'published'}}}
+   bind_completed_etf_batch(root,root,release)
+   self.assertEqual(path.read_bytes(),original)
+   with patch('production.read_state',return_value=({'through':'2026-11-27'},None,None)),patch('production.advance',return_value=None) as advance:
+    self.assertEqual(etf(root,release,root)['status'],'NO_NEW_DATA');advance.assert_called_once()
+    path.write_text(json.dumps(feed|{'prices':{'bad':[]}}))
+    self.assertEqual(etf(root,release,root)['status'],'VALIDATION_FAILED')
+    self.assertEqual(advance.call_count,1)

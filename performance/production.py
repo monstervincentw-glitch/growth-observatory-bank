@@ -40,7 +40,13 @@ def etf(inputs, release, output):
             # A same-close retry can be recorded in a later combined market batch.
             # Accept the archive only if its batch belongs to an existing verified US session.
             primary = inputs/'primary-inputs'/'US'/f'{cutoff}.json'
-            if not primary.exists() or json.loads(primary.read_text())['batch'] != feed['batch']:
+            binding_path=inputs/'etf-bindings'/f'{cutoff}.json'
+            binding=json.loads(binding_path.read_text()) if binding_path.exists() else {}
+            bound=(binding.get('cutoff')==cutoff and binding.get('batch')==latest['batch']
+                   and binding.get('sourceBatch')==feed['batch']
+                   and binding.get('inputSHA256')==sha256(path.read_bytes()).hexdigest()
+                   and binding.get('snapshotSHA256')==release['checksum'])
+            if not bound and (not primary.exists() or json.loads(primary.read_text())['batch'] != feed['batch']):
                 raise ValueError('ETF research batch mismatch')
         if feed['status']!='VERIFIED':
             raise PartialData(str(feed['errors']))

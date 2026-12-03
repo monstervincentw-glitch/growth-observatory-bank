@@ -42,9 +42,7 @@ def build(inputs,output,rows,entry,quotes):
     attempt=dict(status='published',batch=batch,at=now,detail='Completed shared Sheets batch',runId='sheets-continuation')
     save(inputs/'release.json',dict(snapshot=snapshot,rows=rows,attempt=attempt))
     save(inputs/'attempts.json',{m:dict(attempt,market=m) for m in ['US','TW']})
-    feed=inputs/'etf-inputs'/f"{snapshot['markets']['US']['macro']['marketAsOf']}.json"
-    if feed.exists():
-        data=json.loads(feed.read_text());data['batch']=batch;save(feed,data)
+    bind_completed_etf_batch(inputs,output,entry)
     errors={}
     for market in ['US','TW']:
       try:
@@ -55,6 +53,8 @@ def build(inputs,output,rows,entry,quotes):
     return {m:b['macro']['marketAsOf'] for m,b in snapshot['markets'].items()}
 
 def build_market(inputs,output,entry,quotes,market,now,batch):
+        if quotes.get('errors',{}).get(market):
+            raise ValueError(quotes['errors'][market])
         snapshot=entry['snapshot']
         block=snapshot['markets'][market];cutoff=block['macro']['marketAsOf']
         manifest=output/'primary'/market/'release.json'
@@ -112,20 +112,16 @@ def build_market(inputs,output,entry,quotes,market,now,batch):
                 dest.with_suffix('.json.gz').write_bytes(gzip.compress(json.dumps(payload,ensure_ascii=False,allow_nan=False,separators=(',',':')).encode(),mtime=0))
 
 def bind_completed_etf_batch(inputs,output,entry):
-    """Same-close metadata refresh must retain the verified ETF price archive."""
+    """Bind the composite publication without modifying a sealed ETF input."""
     cutoff=entry['snapshot']['markets']['US']['macro']['marketAsOf']
-    manifest=output/'etf/manifest.json'
     feed=inputs/'etf-inputs'/f'{cutoff}.json'
-    if not manifest.exists() or not feed.exists():return
-    if json.loads(manifest.read_text())['through']!=cutoff:return
-    data=json.loads(feed.read_text())
+    if not feed.exists():return
+    raw=feed.read_bytes();data=json.loads(raw)
     if data.get('status')!='VERIFIED' or data.get('cutoff')!=cutoff:return
-    if data.get('batch')==entry['batch']:return
-    data.setdefault('originalResearchBatch',data['batch'])
-    data['batch']=entry['batch']
-    data['researchBinding']=dict(cutoff=cutoff,snapshotSHA256=entry['checksum'],
-                                 basis='ALREADY_COMPLETED_US_CLOSE_METADATA_REFRESH')
-    save(feed,data)
+    binding=dict(schema=1,cutoff=cutoff,batch=entry['batch'],sourceBatch=data['batch'],
+                 inputSHA256=hashlib.sha256(raw).hexdigest(),snapshotSHA256=entry['checksum'])
+    path=inputs/'etf-bindings'/f'{cutoff}.json'
+    if not path.exists() or json.loads(path.read_text())!=binding:save(path,binding)
 
 
 def main():
