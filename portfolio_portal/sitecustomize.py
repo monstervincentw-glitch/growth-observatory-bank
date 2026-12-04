@@ -29,30 +29,27 @@ def _install():
     routes._portfolio_oauth_hook = True
     original = routes._auth_callback
 
-    def fail(raw, showcase=False):
+    def fail(raw):
         code = quote(oauth_error_code(raw))
         print('{"oauth_error":"' + code + '"}', flush=True)
-        target = "/showcase?login_error=" if showcase else "/?oauth_error="
-        return RedirectResponse(target + code, status_code=302, headers={"Cache-Control": "private, no-store"})
+        return RedirectResponse("/?oauth_error=" + code, status_code=302)
 
     async def wrapped(request, base_url):
-        from showcase_web import is_showcase_callback, callback_landing
-        showcase = is_showcase_callback(request)
-        # Capture before Authlib consumes the state. Cookie presence alone does
-        # not mean that the state for this particular login is available.
-        provider = routes._get_provider_by_state(request, request.query_params.get("state"))
         provider_error = request.query_params.get("error")
         if provider_error:
-            return fail(provider_error, showcase)
+            return fail(provider_error)
         response = await original(request, base_url)
         if not request.query_params.get("code"):
             return response
         if _sets_user_cookie(response):
-            if showcase:
-                print('{"showcase_auth":"cookie_issued","stage":"callback"}', flush=True)
-                return callback_landing(response)
+            from showcase_web import returning, COOKIE
+            if returning(request):
+                response.headers["location"] = "/showcase"
+                response.delete_cookie(COOKIE, path="/")
             return response
-        return fail("token_exchange" if provider else "state_mismatch", showcase)
+        if request.cookies.get("_streamlit_session"):
+            return fail("token_exchange")
+        return fail("state_mismatch")
 
     routes._auth_callback = wrapped
 

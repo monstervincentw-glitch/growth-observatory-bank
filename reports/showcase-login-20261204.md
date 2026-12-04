@@ -1,43 +1,37 @@
-# Showcase Google login return repair — 2026-12-04
+# Investment showcase — six-digit PIN login, 2026-12-04
 
-The owner reports entering their own Google account through the showcase on a
-family iPad, completing a Google prompt in YouTube, and returning to the login
-screen. Changing the iPad's Apple ID or the browser's default Google account is
-not required. The precise failing stage was not recorded by the old flow and
-has not been reproduced on the owner's iPad.
+The owner requested the same six-digit PIN login method and PIN as their FCN
+website. The PIN was supplied directly for this task. It is not recorded here,
+in source, in tests or in commit messages. Only a randomly salted PBKDF2-SHA256
+verifier is configured in the existing Render service's secret environment.
 
-## Confirmed defects and changes
+## Resulting behavior
 
-- Previously, missing/invalid identity cookies, denied accounts and origin
-  failures all produced the same anonymous login screen.
-- The old showcase return hint expired after five minutes. If absent, a valid
-  callback could fall back to the private management UI. The hint now lasts
-  fifteen minutes; a random OAuth state prefix also selects the fixed showcase
-  destination. It cannot authenticate anyone and never replaces Authlib's full
-  state, PKCE, nonce or identity verification.
-- Showcase login explicitly requests Google's account chooser and clears stale
-  app identity cookies when starting a fresh login.
-- A successful showcase callback now commits all Streamlit identity/token cookie
-  chunks on a no-store same-origin HTML page before navigating to an explicit
-  completion route. That route verifies the browser's actual returned identity
-  cookie, origin and verified owner email before showing any portfolio data.
-- Completion failures stop with a specific reason and a manual retry/account
-  chooser button. No automatic login retry loop is used.
-- Callback errors stay in the showcase. State availability is checked for this
-  specific callback instead of assuming any session cookie means token exchange
-  failed. Logs contain only bounded reason/stage codes, no emails or OAuth data.
-- The original private app callback destination and access checks are retained.
+- `/showcase` presents a masked six-digit numeric password field and a login
+  button. Google/YouTube sign-in is not part of the showcase flow.
+- PIN verification happens on the server before any projection read. The
+  anonymous projection, manual refresh cooldown and source cache are retained.
+- A valid PIN grants only a showcase session: signed, Secure, HttpOnly,
+  SameSite=Lax, scoped to `/showcase`, expiring after thirty minutes without
+  activity. The signing salt and cookie name differ from Streamlit's Google
+  login. A PIN change invalidates outstanding showcase sessions.
+- Five failed attempts lock further attempts for fifteen minutes, matching
+  FCN's current policy. The attempt counter is atomic and shared within the
+  single web process; restarts reset the counter, as with FCN.
+- Login and data POSTs require the exact same origin. Invalid forms, excessive
+  bodies, invalid/expired cookies and missing server configuration fail closed.
+- The private management app retains its existing verified-Google-owner gate.
+  Its callback code is identical to the previous deployed version. Showcase
+  login/logout never creates or removes the private app's Google login cookie.
 
-## Verification before deployment
+## Acceptance before deployment
 
-49 relevant Python tests passed: original projection/privacy tests, private app
-tests and new callback/identity-cookie round trips using the real Streamlit
-callback with a synthetic identity provider. Covered owner versus family
-account, missing cookies, missing return marker, invalid/replayed state,
-preserved cookie chunks, longer verification and the original private callback.
-These tests do not claim real Google sign-in or Safari/iPad acceptance.
+50 relevant Python tests passed: PIN access and session tests, anonymous
+projection tests, original private app rules and private read-path tests.
+Covered fresh browser login, wrong PIN, numeric format, cooldown, expiry,
+PIN rotation, cookie tampering, Google/PIN isolation, logout, cross-origin
+rejection, manual refresh and no source reads before successful login.
 
-No strategy, holdings, ledger, research or pricing logic was changed. A real
-Google login on the affected iPad remains necessary for final acceptance. If it
-fails, `cookie_issued` at callback and the completion reason identify whether
-the identity was issued, returned and accepted.
+The deployed commit and real login/source-read result must still be verified
+before reporting the change as live. No raw PIN, session cookie or private
+account amount belongs in the acceptance receipt.
