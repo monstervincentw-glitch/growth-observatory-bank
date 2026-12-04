@@ -15,7 +15,7 @@ import showcase_pin as pin
 # never grant access to this PIN-protected showcase.
 COOKIE = "showcase_return"
 HEADERS = {"Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff",
-           "Referrer-Policy": "no-referrer", "X-Robots-Tag": "noindex, nofollow",
+           "Referrer-Policy": "same-origin", "X-Robots-Tag": "noindex, nofollow",
            "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self'; frame-ancestors 'self'; base-uri 'none'; form-action 'self'"}
 
 

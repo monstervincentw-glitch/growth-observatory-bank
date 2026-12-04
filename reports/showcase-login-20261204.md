@@ -49,3 +49,24 @@ rejection, manual refresh and no source reads before successful login.
 The affected iPad itself was not remotely operated. The live PIN method avoids
 the previous external Google/YouTube callback entirely. No raw PIN, session
 cookie or private account amount is saved in this receipt.
+
+## Native browser form correction
+
+The owner subsequently supplied a screenshot showing the source-verification
+error on native browser form submission. Password verification was never
+reached. Live checks confirmed the configured PIN succeeds with a same-origin
+request (HTTP 303), while `Origin: null` reproduces the exact screenshot (403).
+
+Root cause: the shared `Referrer-Policy: no-referrer` response header causes a
+native navigation POST to serialize its Origin as `null`, per the Fetch
+standard's append-Origin algorithm. The strict same-origin login guard then
+rejects the form. The first production acceptance used an HTTP client that
+explicitly supplied the Origin and therefore missed this real browser path.
+
+Changed the response policy to `same-origin`: native same-origin form POSTs
+retain their Origin while cross-origin referrers remain suppressed. The
+origin guard, PIN, verifier, cookies and attempt limit are unchanged. Twenty-
+seven PIN/projection tests pass, including the form-policy regression and
+continued rejection of missing, null and cross-origin request origins.
+
+Reference: https://fetch.spec.whatwg.org/#append-a-request-origin-header

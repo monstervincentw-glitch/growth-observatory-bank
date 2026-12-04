@@ -44,6 +44,20 @@ def test_anonymous_login_page_has_only_pin_form_and_no_private_data(client):
         read.assert_not_called()
 
 
+def test_native_form_keeps_same_origin_for_post_without_exposing_cross_origin_referrers(client):
+    response = client.get('/showcase')
+    # Fetch's append-Origin algorithm serializes the origin as "null" on a
+    # native navigation POST under no-referrer. Our same-origin check must
+    # receive the real origin from the native form, as it does from fetch().
+    assert response.headers['referrer-policy'] == 'same-origin'
+    assert 'method="post"' in response.text
+    assert 'action="/showcase/login"' in response.text
+    assert enter(client).status_code == 303
+    client.get('/showcase/logout')
+    denied = client.post('/showcase/login',data={'pin':TEST_PIN},headers={'origin':'null'})
+    assert denied.status_code == 403
+
+
 def test_new_device_pin_login_reads_existing_projection_and_cookie_is_scoped(client):
     response = enter(client)
     assert response.status_code == 303
