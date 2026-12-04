@@ -70,3 +70,11 @@ seven PIN/projection tests pass, including the form-policy regression and
 continued rejection of missing, null and cross-origin request origins.
 
 Reference: https://fetch.spec.whatwg.org/#append-a-request-origin-header
+
+The correction became live at 2026-12-04 20:41:15 Asia/Taipei, deploy
+`dep-dc9b958m7kps7380f4f0`, source
+`379cfac3beef8fa0f19abb65cca063c0853a09bf`. A fresh production GET returned
+HTTP 200 with `Referrer-Policy: same-origin`, and the refreshed browser showed
+the PIN form. The secure browser credential request was declined; no native
+browser submission or affected-device acceptance is claimed. Existing tabs
+must refresh to pick up the corrected response policy before submitting again.
