@@ -32,6 +32,20 @@ Covered fresh browser login, wrong PIN, numeric format, cooldown, expiry,
 PIN rotation, cookie tampering, Google/PIN isolation, logout, cross-origin
 rejection, manual refresh and no source reads before successful login.
 
-The deployed commit and real login/source-read result must still be verified
-before reporting the change as live. No raw PIN, session cookie or private
-account amount belongs in the acceptance receipt.
+## Production acceptance — completed
+
+- Render deploy `dep-dc9b4gq0317s73bi9md0` became live at
+  2026-12-04 20:31:48 Asia/Taipei.
+- Deployed source: `db9e77076b5dc227deab4605a142e75e2b2615f5`.
+- Public `/showcase` was verified in the browser: six-digit masked field and
+  the login button, with no Google sign-in control.
+- An independent new HTTP session successfully logged in with the authorized
+  PIN, opened the presentation page and read its existing anonymous projection
+  (HTTP 200, schema 1, three accounts; NAV dates 2026-12-03 and 2026-12-04).
+- PIN login did not create the private management app's Google identity cookie.
+- After logout, the same browser session's projection request returned HTTP 401.
+- No new showcase traceback or OAuth error appeared in the queried runtime log.
+
+The affected iPad itself was not remotely operated. The live PIN method avoids
+the previous external Google/YouTube callback entirely. No raw PIN, session
+cookie or private account amount is saved in this receipt.
