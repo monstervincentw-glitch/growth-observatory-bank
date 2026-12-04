@@ -2,7 +2,7 @@ import json
 import os
 import sys
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import patch, AsyncMock
 import unittest
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"portfolio_portal"))
 from starlette.applications import Starlette
@@ -49,12 +49,16 @@ class GoogleShowcaseTests(unittest.TestCase):
         self.assertIn('/showcase/performance',page.text)
         self.assertNotIn('chatgpt',page.text.lower())
     def test_return_marker_cannot_redirect_elsewhere(self):
-        with patch('streamlit.auth_util.encode_provider_token',return_value='test-provider'):
+        from starlette.responses import RedirectResponse
+        provider = type('Provider', (), {'authorize_redirect': AsyncMock(return_value=RedirectResponse('https://accounts.google.com/authorize'))})()
+        with patch.object(auth, '_create_oauth_client', return_value=(provider, 'https://private.test/oauth2callback')):
             r=self.client.get('/showcase/login',follow_redirects=False)
-        self.assertEqual(r.status_code,303)
-        self.assertTrue(r.headers['location'].startswith('/auth/login?provider='))
-        self.assertIn('HttpOnly',r.headers['set-cookie'])
-        self.assertIn('Secure',r.headers['set-cookie'])
+        self.assertEqual(r.headers['location'],'https://accounts.google.com/authorize')
+        self.assertEqual(provider.authorize_redirect.await_args.kwargs['prompt'], 'select_account')
+        self.assertTrue(provider.authorize_redirect.await_args.kwargs['state'].startswith(web.STATE_PREFIX))
+        marker = next(c for c in r.headers.get_list('set-cookie') if c.startswith(web.COOKIE+'='))
+        self.assertIn('HttpOnly',marker)
+        self.assertIn('Secure',marker)
         req=type('Request',(),{'cookies':{web.COOKIE:web.serializer().dumps('showcase')}})()
         self.assertTrue(web.returning(req))
         req.cookies[web.COOKIE]=web.serializer().dumps('https://evil.test')
