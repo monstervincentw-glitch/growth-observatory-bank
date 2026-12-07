@@ -1,0 +1,47 @@
+{
+  "market": "US",
+  "tradeDate": "2026-12-07",
+  "beforeBatch": "v29-bac1ec1b4951d850",
+  "afterBatch": "v29-13649764a9d726f5",
+  "publicationCommit": "90097580b8f10a6ff155fc7d427a9a7db5a81cce",
+  "checks": {
+    "bankRowsExact": true,
+    "runtimeExact": true,
+    "statusExact": true,
+    "auditExact": true,
+    "gitRowsExact": true,
+    "twRuntimeUnchanged": true,
+    "coverage": {
+      "status": "PARTIAL",
+      "day": "2026-12-07",
+      "expected": 89,
+      "updated": 87,
+      "inactive": 1,
+      "retained": 1,
+      "affected": [
+        "SITM"
+      ],
+      "lastCompleteDate": "2026-12-04"
+    },
+    "top": [
+      "MU",
+      "NVDA",
+      "WDC",
+      "AVGO",
+      "STX",
+      "APP",
+      "LITE",
+      "VIAV",
+      "GEN",
+      "ADI"
+    ]
+  },
+  "sheetWrites": [
+    "bank_snapshot!A1:E300",
+    "pipeline_runtime!A1:E500 (TW records unchanged)",
+    "pipeline_status!A2:M2",
+    "bank_runs!A35:I35"
+  ],
+  "privateLedgerOrNavChanged": false,
+  "sourceRequestsSaved": "recovery-evidence/US/2026-12-07.json"
+}
