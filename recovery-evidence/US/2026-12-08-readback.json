@@ -1,0 +1,42 @@
+{
+  "market": "US",
+  "tradeDate": "2026-12-08",
+  "beforeBatch": "v29-39ee3725f637cc87",
+  "afterBatch": "v29-cc42d88218ee8f45",
+  "publicationCommit": "b587452c77de562a36e2ac6dadf8477f57c4c870",
+  "checks": {
+    "bankExact": true,
+    "statusExact": true,
+    "auditExact": true,
+    "gitExact": true,
+    "coverage": {
+      "status": "PARTIAL",
+      "day": "2026-12-08",
+      "expected": 89,
+      "updated": 87,
+      "inactive": 1,
+      "retained": 1,
+      "affected": [
+        "SITM"
+      ],
+      "lastCompleteDate": "2026-12-04"
+    },
+    "priceRetained": 133.63999938964844,
+    "newCandidateDisabled": true
+  },
+  "websiteReader": {
+    "batch": "v29-cc42d88218ee8f45",
+    "originalReader": "sheets_data.fetch_rows + parse_envelope",
+    "verified": true
+  },
+  "scope": {
+    "TWRecalculated": false,
+    "programChanged": false,
+    "strategyChanged": false,
+    "schedulesChanged": false,
+    "retryCountersChanged": false,
+    "privateLedgerChanged": false,
+    "NAVChanged": false
+  },
+  "remaining": "SITM needs verified split-aligned valuation inputs. Automatic updater has no persistent US split-share alignment guard."
+}
