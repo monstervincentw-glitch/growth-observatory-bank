@@ -1,0 +1,56 @@
+{
+  "market": "US",
+  "tradeDate": "2026-12-09",
+  "beforeBatch": "v29-9d54dac7dba74866",
+  "afterBatch": "v29-b58ba53c24dd3fa1",
+  "publicationCommit": "e4a9b2d576b1e414f55fb25ee47f4f82e0fd4653",
+  "checks": {
+    "bankExact": true,
+    "statusExact": true,
+    "auditExact": true,
+    "gitRowsExact": true,
+    "coverage": {
+      "status": "PARTIAL",
+      "day": "2026-12-09",
+      "expected": 89,
+      "updated": 87,
+      "inactive": 1,
+      "retained": 1,
+      "affected": [
+        "SITM"
+      ],
+      "lastCompleteDate": "2026-12-04"
+    },
+    "SITM": {
+      "close": 141.69000244140625,
+      "primary": false
+    },
+    "top": [
+      "MU",
+      "WDC",
+      "NVDA",
+      "AVGO",
+      "STX",
+      "APP",
+      "LITE",
+      "VIAV",
+      "GEN",
+      "ADI"
+    ]
+  },
+  "websiteReader": {
+    "original": "sheets_data.fetch_rows + parse_envelope",
+    "batch": "v29-b58ba53c24dd3fa1",
+    "verified": true
+  },
+  "boundaries": {
+    "TWRecomputed": false,
+    "codeChanged": false,
+    "strategiesChanged": false,
+    "retryCountersChanged": false,
+    "schedulesChanged": false,
+    "ledgerChanged": false,
+    "NAVChanged": false
+  },
+  "scope": "New session, same persistent SITM split/share basis defect. Reuse official evidence and success data; zero additional data-source collection."
+}
