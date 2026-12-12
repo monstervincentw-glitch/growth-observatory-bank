@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "market": "US",
+  "closeDate": "2026-12-11",
+  "publishedAt": "2026-12-12T06:34:00.467Z",
+  "beforeBatch": "v29-c9220b2f2e8dc968",
+  "afterBatch": "v29-b0487cf1a23dd3e0",
+  "checksum": "65921056aaf7d7de3d54561157bb6ea7a845a43315467e23869953f8f9a2d31a",
+  "publicationCommit": "b5c4fbf90752233fa9f2b8d344c6af1125006ff9",
+  "checks": {
+    "sheetsChecksumVerified": true,
+    "bankRenderedRankingVerified": true,
+    "taiwanSnapshotUnchanged": true,
+    "privateNavRowsAdded": 0,
+    "noPriceOrFinancialRefetchRequired": true
+  },
+  "SITM": {
+    "verifiedClose": 147.7100067138672,
+    "ranking": null,
+    "newBuy": false,
+    "valuationBasis": "awaiting verified post-split share observation"
+  },
+  "ADI": {
+    "ranking": 10
+  }
+}
