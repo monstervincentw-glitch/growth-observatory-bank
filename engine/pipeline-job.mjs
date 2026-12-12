@@ -10,6 +10,7 @@ import {validateResearch} from '../shared/research-validator.mjs';
 import {reconcileClose} from './close-agreement.mjs';
 import {refreshIsolated, coverageFor} from './partial-quotes.mjs';
 import {sameCloseReusable} from './quality.ts';
+import {applyBankShareBasisGate, preSplitCompleteDate} from './split-basis.mjs';
 
 export function reconcilePipelineClose(result, quote, context) {
   if(!quote || quote.priceDate!==context.cutoff || quote.currency!==(context.market==='TW'?'TWD':'USD'))
@@ -37,19 +38,50 @@ export function reconcilePipelineClose(result, quote, context) {
   return result;
 }
 
+function rankBank(stocks, macro, day) {
+  const scores = rankInstruments(stocks, macro, day).filter(s => s.rankScore !== null)
+    .sort((a, b) => b.rankScore - a.rankScore || a.key.localeCompare(b.key));
+  const ranks = new Map(scores.map((s, i) => [s.key, {rank: i + 1, score: s.rankScore,
+    detail: s.rankDetail, date: day, archived: false, divergence: evaluate(s, macro).divergence}]));
+  return stocks.map(s => ({...s, evaluation: evaluate(s, macro), researchRank: ranks.get(s.key) || null}));
+}
+
+// Read/re-project the current verified close only; never call a price or
+// financial provider here. Other-market rows, chart data and jobs stay intact.
+export function repairBankShareBasis(prior, clock = new Date()) {
+  const before = prior.markets.US;
+  const day = before.macro.marketAsOf;
+  const guarded = before.stocks.map(s => applyBankShareBasisGate(s, day));
+  if (guarded.every((s, i) => s === before.stocks[i])) return {unchanged:true};
+  const at = clock.toISOString();
+  const coverage = coverageFor(guarded, day,
+    [before.macro.quoteCoverage?.lastCompleteDate || before.macro.marketAsOf,
+      ...guarded.map(preSplitCompleteDate).filter(Boolean)].sort()[0]);
+  const macro = {...before.macro, quoteCoverage:coverage, marketComplete:coverage.retained===0,
+    lastMarketPublishedAt:at, warning:coverage.retained?'部分個股資料待核對，其他已驗證個股正常更新':null};
+  const snapshot = {...prior, generatedAt:at, markets:{...prior.markets, US:{
+    ...before, macro, stocks:rankBank(guarded,macro,day)}}};
+  validateResearch(snapshot);
+  const packed = envelope(snapshot);
+  return {schema:1, market:'US', day, snapshot, rows:packed.rows, batch:packed.id,
+    checksum:packed.checksum, coverage, generatedAt:at};
+}
+
 export async function refreshMacroOnly(input,fetchMacro=refreshMacro,clock){
   const {market,batch,prior}=input;
-  const before=prior.snapshot.markets[market];
+  const candidate = market === 'US' ? repairBankShareBasis(prior.snapshot, clock || new Date()) : {unchanged:true};
+  const snapshot = structuredClone(candidate.unchanged ? prior.snapshot : candidate.snapshot);
+  const before = snapshot.markets[market];
   checkQuotes(input,before);
   if(batch.day!==before.macro.marketAsOf)throw Error('總經補更只能沿用同一完整行情日');
   const macro=await fetchMacro(batch.day,undefined,market,false,undefined,true);
   if(macro.status!=='vintage_verified'||macro.decision==='unknown')throw Error('總經補更未取得完整資料，保留原訊號');
   clock??=new Date();
   const at=clock.toISOString();
-  macro.marketComplete=true;
+  macro.marketComplete=before.macro.marketComplete;
+  if(before.macro.quoteCoverage)macro.quoteCoverage=before.macro.quoteCoverage;
   macro.lastMarketPublishedAt=at;
   if(before.macro.poolCheck)macro.poolCheck=before.macro.poolCheck;
-  const snapshot=structuredClone(prior.snapshot);
   snapshot.generatedAt=at;
   snapshot.markets[market]={...snapshot.markets[market],macro,signalAt:at,
     stocks:before.stocks.map(stock=>({...stock,evaluation:evaluate(stock,macro,clock)}))};
@@ -57,7 +89,7 @@ export async function refreshMacroOnly(input,fetchMacro=refreshMacro,clock){
   const packed=envelope(snapshot);
   return {schema:1,market,day:batch.day,snapshot,rows:packed.rows,batch:packed.id,
     checksum:packed.checksum,financialReused:before.stocks.length,financialRefreshed:0,
-    runtime:{},generatedAt:at};
+    coverage:macro.quoteCoverage, runtime:{},generatedAt:at};
 }
 
 export function checkQuotes(input, before) {
@@ -74,6 +106,7 @@ export function checkQuotes(input, before) {
 }
 
 export async function calculate(input, progress = () => {}, providers = {}) {
+  if (input.repairBankBasisOnly) return repairBankShareBasis(input.prior.snapshot);
   const {market, batch, prior, runtime} = input;
   const before = prior.snapshot.markets[market];
   checkQuotes(input, before);
@@ -114,7 +147,7 @@ export async function calculate(input, progress = () => {}, providers = {}) {
       requirePublishable(verifyMarketInputs([{...result,evaluation:evaluate(result,macro)}],[old]));
       if (version) financialVersions[old.symbol] = version;
       if (reuse) reused++; else changed++;
-      return result;
+      return applyBankShareBasisGate(result,batch.day);
     }, now, runtime.bars?.[old.symbol])));
     for (const row of results) {
       const {_bars, ...stock} = row;
@@ -131,11 +164,7 @@ export async function calculate(input, progress = () => {}, providers = {}) {
     return {noProgress:true,market,day:batch.day,coverage:macro.quoteCoverage,runtime:checkpoint,financialReused:reused,financialRefreshed:changed};
   macro.marketComplete=macro.quoteCoverage.retained===0;
   if(!macro.marketComplete)macro.warning='部分個股行情待補，其他已驗證個股正常更新';
-  const scores = rankInstruments(stocks, macro, batch.day).filter(s => s.rankScore !== null)
-    .sort((a, b) => b.rankScore - a.rankScore || a.key.localeCompare(b.key));
-  const ranks = new Map(scores.map((s, i) => [s.key, {rank: i + 1, score: s.rankScore,
-    detail: s.rankDetail, date: batch.day, archived: false, divergence: evaluate(s, macro).divergence}]));
-  const instruments = stocks.map(s => ({...s, evaluation: evaluate(s, macro), researchRank: ranks.get(s.key) || null}));
+  const instruments = rankBank(stocks,macro,batch.day);
   requirePublishable(verifyMarketInputs(instruments.filter(s=>!s.sourceError), before.stocks));
   const job = {market, status: macro.marketComplete?'done':'partial', total: before.stocks.length, updated: macro.quoteCoverage.updated,
     failed: macro.quoteCoverage.retained, created_at: now, updated_at: now, retained: macro.quoteCoverage.retained, fallback: 0};
@@ -147,6 +176,10 @@ export async function calculate(input, progress = () => {}, providers = {}) {
     strategySignalTimes: {...Object.fromEntries(Object.entries(prior.snapshot.markets).map(([key, b]) => [key, b.signalAt])), [market]: now}};
   const baseline = JSON.parse(await readFile(new URL('../data/tracking-baseline.json', import.meta.url)));
   const snapshot = project(dashboard, baseline, prior.snapshot.qa);
+  for (const name of Object.keys(snapshot.markets)) {
+    if (name !== market) snapshot.markets[name] = prior.snapshot.markets[name];
+  }
+  validateResearch(snapshot);
   const packed = envelope(snapshot);
   return {schema: 1, market, day: batch.day, snapshot, rows: packed.rows,
     batch: packed.id, checksum: packed.checksum, financialReused: reused, financialRefreshed: changed, coverage:macro.quoteCoverage,
@@ -164,3 +197,4 @@ if (process.argv[1] && new URL(import.meta.url).pathname === process.argv[1]) {
     process.exitCode = 1;
   }
 }
+

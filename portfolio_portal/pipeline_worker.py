@@ -21,6 +21,8 @@ STATUS = ["market", "session_date", "status", "stage", "completed", "expected", 
           "at", "error", "next_retry", "financial_reused", "financial_refreshed", "batch"]
 RUNTIME = ["scope", "part", "parts", "sha256", "payload"]
 LIVE_MACRO_POLICY = "post-release-20261121"
+BASIS_POLICY = json.loads((ROOT / "engine" / "split-basis-policy.json").read_text())
+BASIS_PREFIX = "CORPORATE_ACTION_BASIS_UNVERIFIED:"
 
 
 def macro_refresh_required(macro, clock=None):
@@ -238,6 +240,81 @@ def include_partial_batches(book, quotes):
     return quotes
 
 
+def basis_quarantined(stock):
+    return bool(stock["key"] in BASIS_POLICY and
+                str(stock.get("sourceError") or "").startswith(BASIS_PREFIX) and
+                stock.get("integrity") is False and not stock.get("researchRank") and
+                stock.get("features", {}).get("price_sales") is None)
+
+
+def usable_bank_close(block):
+    if block["macro"].get("marketComplete"):
+        return True
+    coverage = block["macro"].get("quoteCoverage") or {}
+    affected = set(coverage.get("affected") or [])
+    blocked = [stock for stock in block["stocks"] if stock["symbol"] in affected]
+    return bool(affected and len(blocked) == len(affected) and
+                all(basis_quarantined(stock) and stock["priceDate"] == block["macro"]["marketAsOf"]
+                    for stock in blocked))
+
+
+def bank_engine(node, payload):
+    with tempfile.TemporaryDirectory(prefix="daily-research-") as directory:
+        source, target = Path(directory) / "input.json", Path(directory) / "output.json"
+        source.write_text(json.dumps(payload))
+        environment = dict(os.environ, NODE_USE_ENV_PROXY="1")
+        node = node or ensure_node()
+        result = subprocess.run([node, "--max-old-space-size=192", str(ROOT / "engine/pipeline-job.mjs"),
+                                 str(source), str(target)], cwd=ROOT, env=environment,
+                                capture_output=True, text=True, timeout=600)
+        if result.returncode:
+            raise RuntimeError((result.stderr or result.stdout)[-1500:])
+        return json.loads(target.read_text())
+
+
+def repair_saved_bank_basis(book, node, entry):
+    """One idempotent archival repair, before any market quote/filing requests."""
+    from research import decode_envelope
+    us = entry["snapshot"]["markets"]["US"]
+    day = us["macro"]["marketAsOf"]
+    pending = any(stock["key"] in BASIS_POLICY and
+                  stock["priceDate"] == day and day >= BASIS_POLICY[stock["key"]]["tradingDate"] and
+                  (not stock.get("sourceError") or str(stock.get("sourceError")).startswith(BASIS_PREFIX)) and
+                  not basis_quarantined(stock) for stock in us["stocks"])
+    if not pending:
+        return entry
+    result = bank_engine(node, {"repairBankBasisOnly": True, "prior": {"snapshot": entry["snapshot"]}})
+    if result.get("unchanged"):
+        return entry
+    incoming = decode_envelope(result["rows"])
+    if (incoming["snapshot"]["markets"]["TW"] != entry["snapshot"]["markets"]["TW"] or
+            incoming["snapshot"]["markets"]["US"]["macro"]["marketAsOf"] != day or len(result["rows"]) > 300):
+        raise ValueError("拆股重發不得修改其他市場或交易日")
+    status = book.values_get("pipeline_status!A2:M2").get("values", [])
+    if not status or status[0][:2] != ["US", day]:
+        raise RuntimeError("美股批次狀態已變動，等下一次接續")
+    row = list(status[0]) + [""] * (len(STATUS) - len(status[0]))
+    coverage = result["coverage"]
+    row[2:6] = ["PARTIAL", "share_basis_repair", coverage["updated"], coverage["expected"]]
+    row[7:9] = [now(), json.dumps(coverage, ensure_ascii=False)]
+    row[12] = incoming["batch"]
+    current = decode_envelope(book.values_get("bank_snapshot!A1:E300").get("values", []))
+    if current["checksum"] != entry["checksum"]:
+        raise RuntimeError("拆股重發期間已有較新批次，等下一次接續")
+    padded = result["rows"] + [["", "", "", "", ""]] * (300 - len(result["rows"]))
+    book.values_batch_update({"valueInputOption": "RAW", "data": [
+        {"range": "bank_snapshot!A1:E300", "values": padded},
+        {"range": "pipeline_status!A2:M2", "values": [row]},
+    ]})
+    saved = decode_envelope(book.values_get("bank_snapshot!A1:E300").get("values", []))
+    status = book.values_get("pipeline_status!A2:M2").get("values", [])
+    if saved["checksum"] != incoming["checksum"] or not status or status[0][12] != incoming["batch"]:
+        raise RuntimeError("拆股批次無法讀回確認")
+    print(json.dumps({"pipeline": "bank_share_basis_repaired", "market": "US", "day": day,
+                      "batch": incoming["batch"], "checksum": incoming["checksum"]}), flush=True)
+    return saved
+
+
 def run_cycle(client, node, seed):
     from research import decode_envelope
     failed = False
@@ -246,6 +323,7 @@ def run_cycle(client, node, seed):
     # must not suppress the daily membership audit. No second scheduler/writer.
     from pool_check import audit, envelope as pool_envelope
     checked_entry = decode_envelope(book.values_get("bank_snapshot!A1:E300").get("values", []))
+    checked_entry = repair_saved_bank_basis(book, node, checked_entry)
     audited = audit(checked_entry["snapshot"], now())
     if audited is not None:
         rows = pool_envelope(audited)
@@ -269,7 +347,7 @@ def run_cycle(client, node, seed):
         quotes["TW"] = recovered
     needs_us_live = any(not stock.get("marketEvent") and stock["financial"].get("date_basis") != "LIVE_OBSERVED_SEC"
                         for stock in current_entry["snapshot"]["markets"]["US"]["stocks"])
-    if not needs_us_live and all(current_entry["snapshot"]["markets"][market]["macro"].get("marketComplete") and batch["day"] <= current_entry["snapshot"]["markets"][market]["macro"]["marketAsOf"]
+    if not needs_us_live and all(usable_bank_close(current_entry["snapshot"]["markets"][market]) and batch["day"] <= current_entry["snapshot"]["markets"][market]["macro"]["marketAsOf"]
            and not macro_refresh_required(current_entry["snapshot"]["markets"][market]["macro"])
            for market, batch in quotes.items()):
         return  # No history downloads, checkpoint reads, or source requests after success.
@@ -285,9 +363,9 @@ def run_cycle(client, node, seed):
         day, state = batch["day"], checkpoints.setdefault(market, seed[market])
         cutoff = entry["snapshot"]["markets"][market]["macro"]["marketAsOf"]
         refresh_financial = market == "US" and needs_us_live
-        macro_only = day == cutoff and entry["snapshot"]["markets"][market]["macro"].get("marketComplete") and not refresh_financial and macro_refresh_required(
+        macro_only = day == cutoff and usable_bank_close(entry["snapshot"]["markets"][market]) and not refresh_financial and macro_refresh_required(
             entry["snapshot"]["markets"][market]["macro"])
-        if day <= cutoff and entry["snapshot"]["markets"][market]["macro"].get("marketComplete") and not refresh_financial and not macro_only:
+        if day <= cutoff and usable_bank_close(entry["snapshot"]["markets"][market]) and not refresh_financial and not macro_only:
             continue
         if not macro_only and not state.get("bars"):
             archived = get_json(seed[market]["historySeed"])
@@ -328,16 +406,7 @@ def run_cycle(client, node, seed):
             payload = {"market": market, "batch": batch, "prior": {"snapshot": entry["snapshot"]},
                        "runtime": state, "financialVersions": versions, "refreshFinancial": refresh_financial,
                        "macroOnly": macro_only}
-            with tempfile.TemporaryDirectory(prefix="daily-research-") as directory:
-                source, target = Path(directory) / "input.json", Path(directory) / "output.json"
-                source.write_text(json.dumps(payload))
-                environment = dict(os.environ, NODE_USE_ENV_PROXY="1")
-                node = node or ensure_node()
-                result = subprocess.run([node, "--max-old-space-size=192", str(ROOT / "engine/pipeline-job.mjs"), str(source), str(target)],
-                                        cwd=ROOT, env=environment, capture_output=True, text=True, timeout=600)
-                if result.returncode:
-                    raise RuntimeError((result.stderr or result.stdout)[-1500:])
-                outcome = json.loads(target.read_text())
+            outcome = bank_engine(node, payload)
             if outcome.get("unchanged"):
                 continue
             if outcome.get("noProgress"):
@@ -362,7 +431,9 @@ def run_cycle(client, node, seed):
             write_rows(book, "bank_snapshot!A1:E300", padded)
             partial=outcome.get("coverage",{}).get("retained",0)>0
             if partial:
-                failed=True
+                # Known valuation quarantine is stable until another close or
+                # verified share evidence; repeating quotes cannot resolve it.
+                failed = failed or not usable_bank_close(incoming["snapshot"]["markets"][market])
                 merge_runtime(state, outcome["runtime"])
             elif macro_only:
                 merge_runtime(state, outcome["runtime"])
@@ -422,3 +493,4 @@ def run_once():
 
 if __name__ == "__main__":
     run_once()
+
