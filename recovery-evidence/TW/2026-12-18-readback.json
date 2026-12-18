@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "market": "TW",
+  "day": "2026-12-18",
+  "status": "COMPLETE",
+  "kind": "fallback_sync_readback",
+  "publishedCommit": "304bab9a97827e2402f06c8788c8dc9db019e9d1",
+  "sourceBatch": "v29-119fb950e878cb22",
+  "afterBatch": "v29-119fb950e878cb22",
+  "checksum": "2e8843b6acc3928f6fc57f63602b5e467f4dba09c5dc55cdc6ee20eb7bb2bfc9",
+  "parts": 14,
+  "sheetsIdentical": true,
+  "githubEnvelopeIdentical": true,
+  "USUnchanged": true,
+  "referenceQuotesMatch": 80,
+  "website": {
+    "bank": "https://growth-observatory-bank.streamlit.app/",
+    "source": "Google Sheets",
+    "observedBatch": "v29-119fb950e878cb22",
+    "TWDate": "2026-12-18",
+    "githubSheetsMatch": true,
+    "eligibleResearchNames": 37,
+    "liveObservationUsesPublishedData": true,
+    "private": "https://growth-portfolio-private-v1.onrender.com/",
+    "privateState": "Google sign-in required; no owner session; holdings and durable NAV unverified"
+  },
+  "privateAnonymousLog": {
+    "at": "2026-12-18T11:10:31.22456752Z",
+    "update": {
+      "status": "COMPLETE",
+      "complete": true,
+      "nextRetry": 1797593131.2243412,
+      "market_dates": {
+        "US": "2026-12-17",
+        "TW": "2026-12-18"
+      },
+      "stages": {
+        "official_close": {
+          "status": "COMPLETE"
+        },
+        "prices": {
+          "status": "COMPLETE",
+          "pending": 0,
+          "nav": {
+            "added": 0,
+            "pending": [],
+            "status": "COMPLETE"
+          }
+        },
+        "financial": {
+          "status": "COMPLETE",
+          "pending": 0
+        },
+        "funding": {
+          "status": "COMPLETE",
+          "pending": 0
+        }
+      },
+      "held_count": 21,
+      "requests": {
+        "networkRequests": 0,
+        "fetchAttempts": 0,
+        "cacheHits": 0,
+        "deferred": 0,
+        "rateLimited": 0,
+        "failures": 0
+      },
+      "revision": "d37c866e2692aeb5"
+    }
+  },
+  "changes": {
+    "SheetsWrites": 0,
+    "networkMarketFetches": 0,
+    "codeChanges": 0,
+    "scheduleChanges": 0,
+    "privateNAVWrites": 0
+  },
+  "limitation": "Private publication checksum, actual TW holdings, durable NAV last date and missing dates require owner-authorized read API/session. Raw release filingVerified flags are historical availability guards; current bank live observation uses shared/candidates.py.",
+  "priceAgreement": {
+    "validated": 80,
+    "failed": 0,
+    "rawNumericExact": 63,
+    "centRoundingAccepted": 17,
+    "maxDifference": 0.000003051757815342171,
+    "originalModule": "engine/close-agreement.mjs",
+    "tolerance": "Original cent-precision 0.005 + 1e-6; otherwise original relative 0.001"
+  }
+}
