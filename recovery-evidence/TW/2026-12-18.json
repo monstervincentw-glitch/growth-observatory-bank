@@ -1,0 +1,1348 @@
+{
+  "schema": 1,
+  "market": "TW",
+  "day": "2026-12-18",
+  "kind": "validated_saved_envelope_sync",
+  "status": "VALIDATED_PENDING_PUBLICATION",
+  "at": "2026-12-18T11:14:32.433044+00:00",
+  "before": {
+    "githubBatch": "v29-1199d9397b9606e4",
+    "githubDate": "2026-12-17",
+    "sheetsBatch": "v29-119fb950e878cb22"
+  },
+  "after": {
+    "batch": "v29-119fb950e878cb22",
+    "day": "2026-12-18",
+    "checksum": "2e8843b6acc3928f6fc57f63602b5e467f4dba09c5dc55cdc6ee20eb7bb2bfc9",
+    "parts": 14
+  },
+  "sourceUrls": [
+    "https://docs.google.com/spreadsheets/d/1I9Alvyhg4UZXi-AdylJN0pjiLHSMzZUleFK0vsXG1K0/edit#gid=729112601",
+    "https://growth-observatory-bank.streamlit.app/",
+    "https://growth-portfolio-private-v1.onrender.com/"
+  ],
+  "originalEngineAt": "2026-12-18T10:31:47.624Z",
+  "pipeline": [
+    "TW",
+    "2026-12-18",
+    "COMPLETE",
+    "published",
+    "80",
+    "80",
+    "3",
+    "2026-12-18T10:32:10.433630+00:00",
+    "",
+    "0",
+    "80",
+    "0",
+    "v29-119fb950e878cb22"
+  ],
+  "referenceCapture": [
+    "TW",
+    "2026-12-18",
+    "16:30",
+    "COMPLETE",
+    "80",
+    "80",
+    "",
+    "2026-12-18T16:35:30.801423+08:00"
+  ],
+  "prices": [
+    {
+      "symbol": "2330",
+      "tradeDate": "2026-12-18",
+      "close": 2125,
+      "source": "Google Finance／交易所行情；既有歷史行情來源",
+      "observedAt": "2026-12-18T10:31:48.121Z",
+      "validation": {
+        "cutoff": "2026-12-18",
+        "validatedAt": "2026-12-18T10:31:48.121Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 2125,
+        "googleClose": 2125
+      },
+      "financialReleaseKey": "2026-09-30|0.36167409639781933|0.5797820507788438|0.6325057655642712",
+      "financialObservedAt": "2026-12-03T10:31:37.078Z"
+    },
+    {
+      "symbol": "2303",
+      "tradeDate": "2026-12-18",
+      "close": 86,
+      "source": "Google Finance／交易所行情；既有歷史行情來源",
+      "observedAt": "2026-12-18T10:31:48.200Z",
+      "validation": {
+        "cutoff": "2026-12-18",
+        "validatedAt": "2026-12-18T10:31:48.200Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 86,
+        "googleClose": 86
+      },
+      "financialReleaseKey": "2026-09-30|0.1257336707455481|0.21478646920746056|0.4465332804783654",
+      "financialObservedAt": "2026-12-03T10:31:37.075Z"
+    },
+    {
+      "symbol": "2454",
+      "tradeDate": "2026-12-18",
+      "close": 3630,
+      "source": "Google Finance／交易所行情；既有歷史行情來源",
+      "observedAt": "2026-12-18T10:31:48.098Z",
+      "validation": {
+        "cutoff": "2026-12-18",
+        "validatedAt": "2026-12-18T10:31:48.098Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 3630,
+        "googleClose": 3630
+      },
+      "financialReleaseKey": "2026-09-30|0.06124845713786464|0.1528631173456694|0.10790962208318776",
+      "financialObservedAt": "2026-12-03T10:31:36.982Z"
+    },
+    {
+      "symbol": "2379",
+      "tradeDate": "2026-12-18",
+      "close": 703,
+      "source": "Google Finance／交易所行情；既有歷史行情來源",
+      "observedAt": "2026-12-18T10:31:48.704Z",
+      "validation": {
+        "cutoff": "2026-12-18",
+        "validatedAt": "2026-12-18T10:31:48.704Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 703,
+        "googleClose": 703
+      },
+      "financialReleaseKey": "2026-09-30|0.12391644319103334|0.10534375452174319|0.1168373073412187",
+      "financialObservedAt": "2026-12-03T10:31:37.576Z"
+    },
+    {
+      "symbol": "3034",
+      "tradeDate": "2026-12-18",
+      "close": 439,
+      "source": "Google Finance／交易所行情；既有歷史行情來源",
+      "observedAt": "2026-12-18T10:31:48.698Z",
+      "validation": {
+        "cutoff": "2026-12-18",
+        "validatedAt": "2026-12-18T10:31:48.698Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 439,
+        "googleClose": 439
+      },
+      "financialReleaseKey": "2026-09-30|0.024103474580270623|0.20303876766314696|0.152647090036391",
+      "financialObservedAt": "2026-12-03T10:31:37.380Z"
+    },
+    {
+      "symbol": "2458",
+      "tradeDate": "2026-12-18",
+      "close": 108,
+      "source": "Google Finance／交易所行情；既有歷史行情來源",
+      "observedAt": "2026-12-18T10:31:48.503Z",
+      "validation": {
+        "cutoff": "2026-12-18",
+        "validatedAt": "2026-12-18T10:31:48.503Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 108,
+        "googleClose": 108
+      },
+      "financialReleaseKey": "2026-09-30|-0.07936015840789701|0.21135888524748542|0.22913900645113983",
+      "financialObservedAt": "2026-12-03T10:31:37.489Z"
+    },
+    {
+      "symbol": "3035",
+      "tradeDate": "2026-12-18",
+      "close": 193,
+      "source": "Google Finance／交易所行情；既有歷史行情來源",
+      "observedAt": "2026-12-18T10:31:48.901Z",
+      "validation": {
+        "cutoff": "2026-12-18",
+        "validatedAt": "2026-12-18T10:31:48.901Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 193,
+        "googleClose": 193
+      },
+      "financialReleaseKey": "2026-09-30|-0.3177800138638316|0.053439231730986886|0.1648086443194314",
+      "financialObservedAt": "2026-12-03T10:31:37.987Z"
+    },
+    {
+      "symbol": "3443",
+      "tradeDate": "2026-12-18",
+      "close": 6760,
+      "source": "Google Finance／交易所行情；既有歷史行情來源",
+      "observedAt": "2026-12-18T10:31:48.905Z",
+      "validation": {
+        "cutoff": "2026-12-18",
+        "validatedAt": "2026-12-18T10:31:48.905Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 6760,
+        "googleClose": 6760
+      },
+      "financialReleaseKey": "2026-09-30|1.0349580384247612|0.1293521362808136|0.06961959603966957",
+      "financialObservedAt": "2026-12-03T10:31:37.978Z"
+    },
+    {
+      "symbol": "5269",
+      "tradeDate": "2026-12-18",
+      "close": 1210,
+      "source": "Google Finance／交易所行情；既有歷史行情來源",
+      "observedAt": "2026-12-18T10:31:48.806Z",
+      "validation": {
+        "cutoff": "2026-12-18",
+        "validatedAt": "2026-12-18T10:31:48.806Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 1210,
+        "googleClose": 1210
+      },
+      "financialReleaseKey": "2026-09-30|0.05150092903470438|0.2290945946098501|0.4102749359304244",
+      "financialObservedAt": "2026-12-03T10:31:38.081Z"
+    },
+    {
+      "symbol": "6415",
+      "tradeDate": "2026-12-18",
+      "close": 330.5,
+      "source": "Google Finance／交易所行情；既有歷史行情來源",
+      "observedAt": "2026-12-18T10:31:49.099Z",
+      "validation": {
+        "cutoff": "2026-12-18",
+        "validatedAt": "2026-12-18T10:31:49.099Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 330.5,
+        "googleClose": 330.5
+      },
+      "financialReleaseKey": "2026-09-30|0.26903552532401354|0.12167068930731761|-0.01206928286875633",
+      "financialObservedAt": "2026-12-03T10:31:38.385Z"
+    },
+    {
+      "symbol": "3661",
+      "tradeDate": "2026-12-18",
+      "close": 4585,
+      "source": "Google Finance／交易所行情；既有歷史行情來源",
+      "observedAt": "2026-12-18T10:31:49.107Z",
+      "validation": {
+        "cutoff": "2026-12-18",
+        "validatedAt": "2026-12-18T10:31:49.107Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 4585,
+        "googleClose": 4585
+      },
+      "financialReleaseKey": "2026-09-30|0.0849238164975108|0.18445404760790426|-0.41981437270821775",
+      "financialObservedAt": "2026-12-03T10:31:38.487Z"
+    },
+    {
+      "symbol": "3529",
+      "tradeDate": "2026-12-18",
+      "close": 3470,
+      "source": "Google Finance／交易所行情；既有歷史行情來源",
+      "observedAt": "2026-12-18T10:31:49.104Z",
+      "validation": {
+        "cutoff": "2026-12-18",
+        "validatedAt": "2026-12-18T10:31:49.104Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 3470,
+        "googleClose": 3470
+      },
+      "financialReleaseKey": "2026-09-30|0.16733028843933795|0.6133343462558876|0.5970830078045982",
+      "financialObservedAt": "2026-12-03T09:33:46.181Z"
+    },
+    {
+      "symbol": "5274",
+      "tradeDate": "2026-12-18",
+      "close": 12440,
+      "source": "Google Finance／交易所行情；既有歷史行情來源",
+      "observedAt": "2026-12-18T10:31:49.205Z",
+      "validation": {
+        "cutoff": "2026-12-18",
+        "validatedAt": "2026-12-18T10:31:49.205Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 12440,
+        "googleClose": 12440
+      },
+      "financialReleaseKey": "2026-09-30|0.6291389751622041|0.5235371666458561|0.47525673319940176",
+      "financialObservedAt": "2026-12-03T09:33:46.553Z"
+    },
+    {
+      "symbol": "2344",
+      "tradeDate": "2026-12-18",
+      "close": 101.5,
+      "source": "Google Finance／交易所行情；既有歷史行情來源",
+      "observedAt": "2026-12-18T10:31:49.298Z",
+      "validation": {
+        "cutoff": "2026-12-18",
+        "validatedAt": "2026-12-18T10:31:49.298Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 101.5,
+        "googleClose": 101.5
+      },
+      "financialReleaseKey": "2026-09-30|1.5413566931907585|0.4318010412137213|0.420457250086413",
+      "financialObservedAt": "2026-12-03T10:31:38.879Z"
+    },
+    {
+      "symbol": "2408",
+      "tradeDate": "2026-12-18",
+      "close": 289,
+      "source": "Google Finance／交易所行情；既有歷史行情來源",
+      "observedAt": "2026-12-18T10:31:49.304Z",
+      "validation": {
+        "cutoff": "2026-12-18",
+        "validatedAt": "2026-12-18T10:31:49.304Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 289,
+        "googleClose": 289
+      },
+      "financialReleaseKey": "2026-09-30|5.858424269380911|0.7096392115272783|0.6782403987988446",
+      "financialObservedAt": "2026-12-03T10:31:39.181Z"
+    },
+    {
+      "symbol": "2337",
+      "tradeDate": "2026-12-18",
+      "close": 62.400001525878906,
+      "source": "Google Finance／交易所行情；既有歷史行情來源",
+      "observedAt": "2026-12-18T10:31:49.405Z",
+      "validation": {
+        "cutoff": "2026-12-18",
+        "validatedAt": "2026-12-18T10:31:49.405Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 62.400001525878906,
+        "googleClose": 62.4
+      },
+      "financialReleaseKey": "2026-09-30|1.2746183275211371|0.3807718742288998|0.4220818888699552",
+      "financialObservedAt": "2026-12-03T10:31:39.381Z"
+    },
+    {
+      "symbol": "8299",
+      "tradeDate": "2026-12-18",
+      "close": 1505,
+      "source": "Google Finance／交易所行情；既有歷史行情來源",
+      "observedAt": "2026-12-18T10:31:49.498Z",
+      "validation": {
+        "cutoff": "2026-12-18",
+        "validatedAt": "2026-12-18T10:31:49.498Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 1505,
+        "googleClose": 1505
+      },
+      "financialReleaseKey": "2026-09-30|2.487156838567288|0.3556862638057847|-0.03648669792471002",
+      "financialObservedAt": "2026-12-03T09:33:47.085Z"
+    },
+    {
+      "symbol": "3260",
+      "tradeDate": "2026-12-18",
+      "close": 318,
+      "source": "Google Finance／交易所行情；既有歷史行情來源",
+      "observedAt": "2026-12-18T10:31:49.599Z",
+      "validation": {
+        "cutoff": "2026-12-18",
+        "validatedAt": "2026-12-18T10:31:49.599Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 318,
+        "googleClose": 318
+      },
+      "financialReleaseKey": "2026-09-30|1.8259669585288334|0.3453591345810214|-0.03917660604961068",
+      "financialObservedAt": "2026-12-03T09:33:47.187Z"
+    },
+    {
+      "symbol": "4967",
+      "tradeDate": "2026-12-18",
+      "close": 208,
+      "source": "Google Finance／交易所行情；既有歷史行情來源",
+      "observedAt": "2026-12-18T10:31:49.800Z",
+      "validation": {
+        "cutoff": "2026-12-18",
+        "validatedAt": "2026-12-18T10:31:49.800Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 208,
+        "googleClose": 208
+      },
+      "financialReleaseKey": "2026-09-30|0.9094280234765653|0.34804720224250174|-0.15212379083948682",
+      "financialObservedAt": "2026-12-03T10:31:39.877Z"
+    },
+    {
+      "symbol": "3711",
+      "tradeDate": "2026-12-18",
+      "close": 526,
+      "source": "Google Finance／交易所行情；既有歷史行情來源",
+      "observedAt": "2026-12-18T10:31:49.803Z",
+      "validation": {
+        "cutoff": "2026-12-18",
+        "validatedAt": "2026-12-18T10:31:49.803Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 526,
+        "googleClose": 526
+      },
+      "financialReleaseKey": "2026-09-30|0.2494156718368763|0.1136947974730163|0.26012666311363414",
+      "financialObservedAt": "2026-12-03T10:31:39.881Z"
+    },
+    {
+      "symbol": "2449",
+      "tradeDate": "2026-12-18",
+      "close": 171,
+      "source": "Google Finance／交易所行情；既有歷史行情來源",
+      "observedAt": "2026-12-18T10:31:49.806Z",
+      "validation": {
+        "cutoff": "2026-12-18",
+        "validatedAt": "2026-12-18T10:31:49.806Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 171,
+        "googleClose": 171
+      },
+      "financialReleaseKey": "2026-09-30|0.3464042738334936|0.2657370940716325|0.4262482369956634",
+      "financialObservedAt": "2026-12-03T10:31:39.977Z"
+    },
+    {
+      "symbol": "6239",
+      "tradeDate": "2026-12-18",
+      "close": 192.5,
+      "source": "Google Finance／交易所行情；既有歷史行情來源",
+      "observedAt": "2026-12-18T10:31:49.905Z",
+      "validation": {
+        "cutoff": "2026-12-18",
+        "validatedAt": "2026-12-18T10:31:49.905Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 192.5,
+        "googleClose": 192.5
+      },
+      "financialReleaseKey": "2026-09-30|0.29101716554671975|0.14763167205438407|0.2559330564500351",
+      "financialObservedAt": "2026-12-03T10:31:40.168Z"
+    },
+    {
+      "symbol": "3374",
+      "tradeDate": "2026-12-18",
+      "close": 272.5,
+      "source": "Google Finance／交易所行情；既有歷史行情來源",
+      "observedAt": "2026-12-18T10:31:50.001Z",
+      "validation": {
+        "cutoff": "2026-12-18",
+        "validatedAt": "2026-12-18T10:31:50.001Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 272.5,
+        "googleClose": 272.5
+      },
+      "financialReleaseKey": "2026-09-30|0.27008042483750017|0.2547733337544015|0.35492142191704806",
+      "financialObservedAt": "2026-12-03T09:33:47.391Z"
+    },
+    {
+      "symbol": "6223",
+      "tradeDate": "2026-12-18",
+      "close": 3745,
+      "source": "Google Finance／交易所行情；既有歷史行情來源",
+      "observedAt": "2026-12-18T10:31:49.998Z",
+      "validation": {
+        "cutoff": "2026-12-18",
+        "validatedAt": "2026-12-18T10:31:49.998Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 3745,
+        "googleClose": 3745
+      },
+      "financialReleaseKey": "2026-09-30|0.5079199070926996|0.33377103265480945|0.16649913992242005",
+      "financialObservedAt": "2026-12-03T09:33:47.486Z"
+    },
+    {
+      "symbol": "6510",
+      "tradeDate": "2026-12-18",
+      "close": 2015,
+      "source": "Google Finance／交易所行情；既有歷史行情來源",
+      "observedAt": "2026-12-18T10:31:50.099Z",
+      "validation": {
+        "cutoff": "2026-12-18",
+        "validatedAt": "2026-12-18T10:31:50.099Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 2015,
+        "googleClose": 2015
+      },
+      "financialReleaseKey": "2026-09-30|0.24454876126441016|0.32095876183327315|0.20748069997512109",
+      "financialObservedAt": "2026-12-03T09:33:47.784Z"
+    },
+    {
+      "symbol": "6488",
+      "tradeDate": "2026-12-18",
+      "close": 529,
+      "source": "Google Finance／交易所行情；既有歷史行情來源",
+      "observedAt": "2026-12-18T10:31:50.106Z",
+      "validation": {
+        "cutoff": "2026-12-18",
+        "validatedAt": "2026-12-18T10:31:50.106Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 529,
+        "googleClose": 529
+      },
+      "financialReleaseKey": "2026-09-30|-0.061936492811190624|0.11491744493190202|0.1928590577186678",
+      "financialObservedAt": "2026-12-03T09:33:47.930Z"
+    },
+    {
+      "symbol": "3532",
+      "tradeDate": "2026-12-18",
+      "close": 188,
+      "source": "Google Finance／交易所行情；既有歷史行情來源",
+      "observedAt": "2026-12-18T10:31:50.198Z",
+      "validation": {
+        "cutoff": "2026-12-18",
+        "validatedAt": "2026-12-18T10:31:50.198Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 188,
+        "googleClose": 188
+      },
+      "financialReleaseKey": "2026-09-30|0.1632966538298255|0.03789076355968507|0.17672543571566215",
+      "financialObservedAt": "2026-12-03T10:31:40.321Z"
+    },
+    {
+      "symbol": "2317",
+      "tradeDate": "2026-12-18",
+      "close": 222.5,
+      "source": "Google Finance／交易所行情；既有歷史行情來源",
+      "observedAt": "2026-12-18T10:31:50.505Z",
+      "validation": {
+        "cutoff": "2026-12-18",
+        "validatedAt": "2026-12-18T10:31:50.505Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 222.5,
+        "googleClose": 222.5
+      },
+      "financialReleaseKey": "2026-09-30|0.34615383625006757|0.0361719163195233|0.014674082778008154",
+      "financialObservedAt": "2026-12-03T10:31:40.593Z"
+    },
+    {
+      "symbol": "2382",
+      "tradeDate": "2026-12-18",
+      "close": 281,
+      "source": "Google Finance／交易所行情；既有歷史行情來源",
+      "observedAt": "2026-12-18T10:31:50.603Z",
+      "validation": {
+        "cutoff": "2026-12-18",
+        "validatedAt": "2026-12-18T10:31:50.603Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 281,
+        "googleClose": 281
+      },
+      "financialReleaseKey": "2026-09-30|0.8923791389569202|0.031525135883272964|-0.005253665702144037",
+      "financialObservedAt": "2026-12-03T10:31:40.574Z"
+    },
+    {
+      "symbol": "2357",
+      "tradeDate": "2026-12-18",
+      "close": 768,
+      "source": "Google Finance／交易所行情；既有歷史行情來源",
+      "observedAt": "2026-12-18T10:31:50.599Z",
+      "validation": {
+        "cutoff": "2026-12-18",
+        "validatedAt": "2026-12-18T10:31:50.599Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 768,
+        "googleClose": 768
+      },
+      "financialReleaseKey": "2026-09-30|0.3702713784469549|0.06934240972404003|-0.12263993634054297",
+      "financialObservedAt": "2026-12-03T10:31:40.678Z"
+    },
+    {
+      "symbol": "2376",
+      "tradeDate": "2026-12-18",
+      "close": 238,
+      "source": "Google Finance／交易所行情；既有歷史行情來源",
+      "observedAt": "2026-12-18T10:31:50.800Z",
+      "validation": {
+        "cutoff": "2026-12-18",
+        "validatedAt": "2026-12-18T10:31:50.800Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 238,
+        "googleClose": 238
+      },
+      "financialReleaseKey": "2026-09-30|0.5751251767288916|0.06521966708600982|-0.1638877570573593",
+      "financialObservedAt": "2026-12-03T10:31:41.083Z"
+    },
+    {
+      "symbol": "3231",
+      "tradeDate": "2026-12-18",
+      "close": 148.5,
+      "source": "Google Finance／交易所行情；既有歷史行情來源",
+      "observedAt": "2026-12-18T10:31:50.705Z",
+      "validation": {
+        "cutoff": "2026-12-18",
+        "validatedAt": "2026-12-18T10:31:50.705Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 148.5,
+        "googleClose": 148.5
+      },
+      "financialReleaseKey": "2026-09-30|1.048928726325773|0.037856769295072715|-0.024270361190614667",
+      "financialObservedAt": "2026-12-03T10:31:40.973Z"
+    },
+    {
+      "symbol": "2356",
+      "tradeDate": "2026-12-18",
+      "close": 41.29999923706055,
+      "source": "Google Finance／交易所行情；既有歷史行情來源",
+      "observedAt": "2026-12-18T10:31:50.803Z",
+      "validation": {
+        "cutoff": "2026-12-18",
+        "validatedAt": "2026-12-18T10:31:50.803Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 41.29999923706055,
+        "googleClose": 41.3
+      },
+      "financialReleaseKey": "2026-09-30|0.27292897988313847|0.016712133377672817|-0.008027916575408196",
+      "financialObservedAt": "2026-12-03T10:31:41.079Z"
+    },
+    {
+      "symbol": "4938",
+      "tradeDate": "2026-12-18",
+      "close": 82.5999984741211,
+      "source": "Google Finance／交易所行情；既有歷史行情來源",
+      "observedAt": "2026-12-18T10:31:50.898Z",
+      "validation": {
+        "cutoff": "2026-12-18",
+        "validatedAt": "2026-12-18T10:31:50.898Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 82.5999984741211,
+        "googleClose": 82.6
+      },
+      "financialReleaseKey": "2026-09-30|0.09115647781233127|0.01589073123262129|-0.10790073055380679",
+      "financialObservedAt": "2026-12-03T10:31:41.700Z"
+    },
+    {
+      "symbol": "2324",
+      "tradeDate": "2026-12-18",
+      "close": 25.100000381469727,
+      "source": "Google Finance／交易所行情；既有歷史行情來源",
+      "observedAt": "2026-12-18T10:31:51.000Z",
+      "validation": {
+        "cutoff": "2026-12-18",
+        "validatedAt": "2026-12-18T10:31:51.000Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 25.100000381469727,
+        "googleClose": 25.1
+      },
+      "financialReleaseKey": "2026-09-30|0.09727320389603289|0.011888445565336145|-0.09643634839627056",
+      "financialObservedAt": "2026-12-03T10:31:41.783Z"
+    },
+    {
+      "symbol": "2353",
+      "tradeDate": "2026-12-18",
+      "close": 28.25,
+      "source": "Google Finance／交易所行情；既有歷史行情來源",
+      "observedAt": "2026-12-18T10:31:51.003Z",
+      "validation": {
+        "cutoff": "2026-12-18",
+        "validatedAt": "2026-12-18T10:31:51.003Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 28.25,
+        "googleClose": 28.25
+      },
+      "financialReleaseKey": "2026-09-30|0.2118195173164783|0.02307141891500743|-0.07757277055617723",
+      "financialObservedAt": "2026-12-03T10:31:41.802Z"
+    },
+    {
+      "symbol": "2377",
+      "tradeDate": "2026-12-18",
+      "close": 128,
+      "source": "Google Finance／交易所行情；既有歷史行情來源",
+      "observedAt": "2026-12-18T10:31:51.104Z",
+      "validation": {
+        "cutoff": "2026-12-18",
+        "validatedAt": "2026-12-18T10:31:51.104Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 128,
+        "googleClose": 128
+      },
+      "financialReleaseKey": "2026-09-30|-0.01495584094532354|0.06057217236860665|-0.012068858955587049",
+      "financialObservedAt": "2026-12-03T10:31:42.272Z"
+    },
+    {
+      "symbol": "3706",
+      "tradeDate": "2026-12-18",
+      "close": 65.30000305175781,
+      "source": "Google Finance／交易所行情；既有歷史行情來源",
+      "observedAt": "2026-12-18T10:31:51.200Z",
+      "validation": {
+        "cutoff": "2026-12-18",
+        "validatedAt": "2026-12-18T10:31:51.200Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 65.30000305175781,
+        "googleClose": 65.3
+      },
+      "financialReleaseKey": "2026-09-30|0.5091195288639023|0.039656683775062505|-0.2100378304594988",
+      "financialObservedAt": "2026-12-03T10:31:42.275Z"
+    },
+    {
+      "symbol": "6669",
+      "tradeDate": "2026-12-18",
+      "close": 1600,
+      "source": "Google Finance／交易所行情；既有歷史行情來源",
+      "observedAt": "2026-12-18T10:31:51.036Z",
+      "validation": {
+        "cutoff": "2026-12-18",
+        "validatedAt": "2026-12-18T10:31:51.036Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 1600,
+        "googleClose": 1600
+      },
+      "financialReleaseKey": "2026-09-30|0.6563170404499776|0.06755970691121266|-0.034702637204743404",
+      "financialObservedAt": "2026-12-03T10:31:42.175Z"
+    },
+    {
+      "symbol": "2308",
+      "tradeDate": "2026-12-18",
+      "close": 1050,
+      "source": "Google Finance／交易所行情；既有歷史行情來源",
+      "observedAt": "2026-12-18T10:31:51.307Z",
+      "validation": {
+        "cutoff": "2026-12-18",
+        "validatedAt": "2026-12-18T10:31:51.307Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 1050,
+        "googleClose": 1050
+      },
+      "financialReleaseKey": "2026-09-30|0.3819030574758753|0.1683005834033903|0.18297095855213513",
+      "financialObservedAt": "2026-12-03T10:31:42.645Z"
+    },
+    {
+      "symbol": "2301",
+      "tradeDate": "2026-12-18",
+      "close": 211,
+      "source": "Google Finance／交易所行情；既有歷史行情來源",
+      "observedAt": "2026-12-18T10:31:51.298Z",
+      "validation": {
+        "cutoff": "2026-12-18",
+        "validatedAt": "2026-12-18T10:31:51.298Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 211,
+        "googleClose": 211
+      },
+      "financialReleaseKey": "2026-09-30|0.236473345784582|0.12943035110479836|0.03690603082836418",
+      "financialObservedAt": "2026-12-03T10:31:42.585Z"
+    },
+    {
+      "symbol": "3044",
+      "tradeDate": "2026-12-18",
+      "close": 524,
+      "source": "Google Finance／交易所行情；既有歷史行情來源",
+      "observedAt": "2026-12-18T10:31:51.301Z",
+      "validation": {
+        "cutoff": "2026-12-18",
+        "validatedAt": "2026-12-18T10:31:51.301Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 524,
+        "googleClose": 524
+      },
+      "financialReleaseKey": "2026-09-30|0.3362329823491865|0.22145394268187227|0.11671325540476869",
+      "financialObservedAt": "2026-12-03T10:31:42.482Z"
+    },
+    {
+      "symbol": "3037",
+      "tradeDate": "2026-12-18",
+      "close": 633,
+      "source": "Google Finance／交易所行情；既有歷史行情來源",
+      "observedAt": "2026-12-18T10:31:51.441Z",
+      "validation": {
+        "cutoff": "2026-12-18",
+        "validatedAt": "2026-12-18T10:31:51.441Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 633,
+        "googleClose": 633
+      },
+      "financialReleaseKey": "2026-09-30|0.33149992057549516|0.13300080391469804|0.17372017654371832",
+      "financialObservedAt": "2026-12-03T10:31:42.974Z"
+    },
+    {
+      "symbol": "8046",
+      "tradeDate": "2026-12-18",
+      "close": 505,
+      "source": "Google Finance／交易所行情；既有歷史行情來源",
+      "observedAt": "2026-12-18T10:31:51.498Z",
+      "validation": {
+        "cutoff": "2026-12-18",
+        "validatedAt": "2026-12-18T10:31:51.498Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 505,
+        "googleClose": 505
+      },
+      "financialReleaseKey": "2026-09-30|0.41804337210198095|0.18237117666482355|0.16268891752441297",
+      "financialObservedAt": "2026-12-03T10:31:42.879Z"
+    },
+    {
+      "symbol": "2313",
+      "tradeDate": "2026-12-18",
+      "close": 187,
+      "source": "Google Finance／交易所行情；既有歷史行情來源",
+      "observedAt": "2026-12-18T10:31:51.504Z",
+      "validation": {
+        "cutoff": "2026-12-18",
+        "validatedAt": "2026-12-18T10:31:51.504Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 187,
+        "googleClose": 187
+      },
+      "financialReleaseKey": "2026-09-30|0.11132979697690071|0.10819834541718651|0.021519112202346483",
+      "financialObservedAt": "2026-12-03T10:31:42.978Z"
+    },
+    {
+      "symbol": "3189",
+      "tradeDate": "2026-12-18",
+      "close": 411,
+      "source": "Google Finance／交易所行情；既有歷史行情來源",
+      "observedAt": "2026-12-18T10:31:51.701Z",
+      "validation": {
+        "cutoff": "2026-12-18",
+        "validatedAt": "2026-12-18T10:31:51.701Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 411,
+        "googleClose": 411
+      },
+      "financialReleaseKey": "2026-09-30|0.3381315093867856|0.13698918283839742|0.22685648617254664",
+      "financialObservedAt": "2026-12-03T10:31:43.679Z"
+    },
+    {
+      "symbol": "2383",
+      "tradeDate": "2026-12-18",
+      "close": 3780,
+      "source": "Google Finance／交易所行情；既有歷史行情來源",
+      "observedAt": "2026-12-18T10:31:51.704Z",
+      "validation": {
+        "cutoff": "2026-12-18",
+        "validatedAt": "2026-12-18T10:31:51.704Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 3780,
+        "googleClose": 3780
+      },
+      "financialReleaseKey": "2026-09-30|0.8903603078491933|0.261706537227365|0.11214661525321194",
+      "financialObservedAt": "2026-12-03T10:31:43.676Z"
+    },
+    {
+      "symbol": "4958",
+      "tradeDate": "2026-12-18",
+      "close": 294,
+      "source": "Google Finance／交易所行情；既有歷史行情來源",
+      "observedAt": "2026-12-18T10:31:51.605Z",
+      "validation": {
+        "cutoff": "2026-12-18",
+        "validatedAt": "2026-12-18T10:31:51.605Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 294,
+        "googleClose": 294
+      },
+      "financialReleaseKey": "2026-09-30|0.15880655109211728|0.09922803187588909|0.10828350459895525",
+      "financialObservedAt": "2026-12-03T10:31:43.579Z"
+    },
+    {
+      "symbol": "6274",
+      "tradeDate": "2026-12-18",
+      "close": 576,
+      "source": "Google Finance／交易所行情；既有歷史行情來源",
+      "observedAt": "2026-12-18T10:31:51.797Z",
+      "validation": {
+        "cutoff": "2026-12-18",
+        "validatedAt": "2026-12-18T10:31:51.797Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 576,
+        "googleClose": 576
+      },
+      "financialReleaseKey": "2026-09-30|0.8683854246705531|0.23418118456194353|-0.02329705740763145",
+      "financialObservedAt": "2026-12-03T09:33:48.095Z"
+    },
+    {
+      "symbol": "2368",
+      "tradeDate": "2026-12-18",
+      "close": 680,
+      "source": "Google Finance／交易所行情；既有歷史行情來源",
+      "observedAt": "2026-12-18T10:31:51.803Z",
+      "validation": {
+        "cutoff": "2026-12-18",
+        "validatedAt": "2026-12-18T10:31:51.803Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 680,
+        "googleClose": 680
+      },
+      "financialReleaseKey": "2026-09-30|0.6756821149679897|0.2717712457373655|0.15284361619561904",
+      "financialObservedAt": "2026-12-03T10:31:43.973Z"
+    },
+    {
+      "symbol": "2492",
+      "tradeDate": "2026-12-18",
+      "close": 225.5,
+      "source": "Google Finance／交易所行情；既有歷史行情來源",
+      "observedAt": "2026-12-18T10:31:51.808Z",
+      "validation": {
+        "cutoff": "2026-12-18",
+        "validatedAt": "2026-12-18T10:31:51.808Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 225.5,
+        "googleClose": 225.5
+      },
+      "financialReleaseKey": "2026-09-30|0.20389688859730493|0.11682281676662912|0.12320532702814566",
+      "financialObservedAt": "2026-12-03T10:31:44.008Z"
+    },
+    {
+      "symbol": "2327",
+      "tradeDate": "2026-12-18",
+      "close": 346.5,
+      "source": "Google Finance／交易所行情；既有歷史行情來源",
+      "observedAt": "2026-12-18T10:31:52.197Z",
+      "validation": {
+        "cutoff": "2026-12-18",
+        "validatedAt": "2026-12-18T10:31:52.197Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 346.5,
+        "googleClose": 346.5
+      },
+      "financialReleaseKey": "2026-09-30|0.32412938740437514|0.26585693117974224|0.2273347313163849",
+      "financialObservedAt": "2026-12-03T10:31:44.282Z"
+    },
+    {
+      "symbol": "3008",
+      "tradeDate": "2026-12-18",
+      "close": 4030,
+      "source": "Google Finance／交易所行情；既有歷史行情來源",
+      "observedAt": "2026-12-18T10:31:52.098Z",
+      "validation": {
+        "cutoff": "2026-12-18",
+        "validatedAt": "2026-12-18T10:31:52.098Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 4030,
+        "googleClose": 4030
+      },
+      "financialReleaseKey": "2026-09-30|-0.0009806525619441286|0.3547745139533304|0.49545042294812913",
+      "financialObservedAt": "2026-12-03T10:31:44.374Z"
+    },
+    {
+      "symbol": "3019",
+      "tradeDate": "2026-12-18",
+      "close": 119.5,
+      "source": "Google Finance／交易所行情；既有歷史行情來源",
+      "observedAt": "2026-12-18T10:31:51.939Z",
+      "validation": {
+        "cutoff": "2026-12-18",
+        "validatedAt": "2026-12-18T10:31:51.939Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 119.5,
+        "googleClose": 119.5
+      },
+      "financialReleaseKey": "2026-09-30|0.12694216628509625|0.09578116431998229|0.11846669943817567",
+      "financialObservedAt": "2026-12-03T10:31:44.380Z"
+    },
+    {
+      "symbol": "3406",
+      "tradeDate": "2026-12-18",
+      "close": 676,
+      "source": "Google Finance／交易所行情；既有歷史行情來源",
+      "observedAt": "2026-12-18T10:31:52.439Z",
+      "validation": {
+        "cutoff": "2026-12-18",
+        "validatedAt": "2026-12-18T10:31:52.439Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 676,
+        "googleClose": 676
+      },
+      "financialReleaseKey": "2026-09-30|0.14929579434797424|0.1930990297544|0.2510327331662394",
+      "financialObservedAt": "2026-12-03T10:31:44.776Z"
+    },
+    {
+      "symbol": "2409",
+      "tradeDate": "2026-12-18",
+      "close": 22.200000762939453,
+      "source": "Google Finance／交易所行情；既有歷史行情來源",
+      "observedAt": "2026-12-18T10:31:52.504Z",
+      "validation": {
+        "cutoff": "2026-12-18",
+        "validatedAt": "2026-12-18T10:31:52.504Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 22.200000762939453,
+        "googleClose": 22.2
+      },
+      "financialReleaseKey": "2026-09-30|-0.010711761241146811|-0.01691416748652668|0.0495234494383565",
+      "financialObservedAt": "2026-12-03T10:31:44.682Z"
+    },
+    {
+      "symbol": "3481",
+      "tradeDate": "2026-12-18",
+      "close": 31.149999618530273,
+      "source": "Google Finance／交易所行情；既有歷史行情來源",
+      "observedAt": "2026-12-18T10:31:52.500Z",
+      "validation": {
+        "cutoff": "2026-12-18",
+        "validatedAt": "2026-12-18T10:31:52.500Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 31.149999618530273,
+        "googleClose": 31.15
+      },
+      "financialReleaseKey": "2026-09-30|0.09388248144055189|0.012030299408024017|0.10784232541829004",
+      "financialObservedAt": "2026-12-03T10:31:44.778Z"
+    },
+    {
+      "symbol": "2474",
+      "tradeDate": "2026-12-18",
+      "close": 192,
+      "source": "Google Finance／交易所行情；既有歷史行情來源",
+      "observedAt": "2026-12-18T10:31:52.602Z",
+      "validation": {
+        "cutoff": "2026-12-18",
+        "validatedAt": "2026-12-18T10:31:52.602Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 192,
+        "googleClose": 192
+      },
+      "financialReleaseKey": "2026-09-30|-0.265466220699606|0.05062374496656265|-0.03453321313585125",
+      "financialObservedAt": "2026-12-03T10:31:45.076Z"
+    },
+    {
+      "symbol": "2498",
+      "tradeDate": "2026-12-18",
+      "close": 31.549999237060547,
+      "source": "Google Finance／交易所行情；既有歷史行情來源",
+      "observedAt": "2026-12-18T10:31:52.700Z",
+      "validation": {
+        "cutoff": "2026-12-18",
+        "validatedAt": "2026-12-18T10:31:52.700Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 31.549999237060547,
+        "googleClose": 31.55
+      },
+      "financialReleaseKey": "2026-09-30|-0.08282800207221708|-0.8039710865177835|-0.8775100287327907",
+      "financialObservedAt": "2026-12-03T10:31:44.983Z"
+    },
+    {
+      "symbol": "2371",
+      "tradeDate": "2026-12-18",
+      "close": 25.100000381469727,
+      "source": "Google Finance／交易所行情；既有歷史行情來源",
+      "observedAt": "2026-12-18T10:31:52.697Z",
+      "validation": {
+        "cutoff": "2026-12-18",
+        "validatedAt": "2026-12-18T10:31:52.697Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 25.100000381469727,
+        "googleClose": 25.1
+      },
+      "financialReleaseKey": "2026-09-30|0.014045473908454564|0.04121540170924246|-0.00022100222006408984",
+      "financialObservedAt": "2026-12-03T10:31:45.083Z"
+    },
+    {
+      "symbol": "2347",
+      "tradeDate": "2026-12-18",
+      "close": 73.9000015258789,
+      "source": "Google Finance／交易所行情；既有歷史行情來源",
+      "observedAt": "2026-12-18T10:31:52.805Z",
+      "validation": {
+        "cutoff": "2026-12-18",
+        "validatedAt": "2026-12-18T10:31:52.805Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 73.9000015258789,
+        "googleClose": 73.9
+      },
+      "financialReleaseKey": "2026-09-30|0.7333116123218548|0.025352484790741567|-0.11961381995024283",
+      "financialObservedAt": "2026-12-03T10:31:45.778Z"
+    },
+    {
+      "symbol": "3702",
+      "tradeDate": "2026-12-18",
+      "close": 85.19999694824219,
+      "source": "Google Finance／交易所行情；既有歷史行情來源",
+      "observedAt": "2026-12-18T10:31:52.802Z",
+      "validation": {
+        "cutoff": "2026-12-18",
+        "validatedAt": "2026-12-18T10:31:52.802Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 85.19999694824219,
+        "googleClose": 85.2
+      },
+      "financialReleaseKey": "2026-09-30|0.5769188149453635|0.02623485389805669|-0.06630810514269724",
+      "financialObservedAt": "2026-12-03T10:31:45.877Z"
+    },
+    {
+      "symbol": "5434",
+      "tradeDate": "2026-12-18",
+      "close": 412,
+      "source": "Google Finance／交易所行情；既有歷史行情來源",
+      "observedAt": "2026-12-18T10:31:52.797Z",
+      "validation": {
+        "cutoff": "2026-12-18",
+        "validatedAt": "2026-12-18T10:31:52.797Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 412,
+        "googleClose": 412
+      },
+      "financialReleaseKey": "2026-09-30|0.213550975349468|0.07009318214544996|0.05827400631711329",
+      "financialObservedAt": "2026-12-03T10:31:45.874Z"
+    },
+    {
+      "symbol": "3017",
+      "tradeDate": "2026-12-18",
+      "close": 2505,
+      "source": "Google Finance／交易所行情；既有歷史行情來源",
+      "observedAt": "2026-12-18T10:31:52.908Z",
+      "validation": {
+        "cutoff": "2026-12-18",
+        "validatedAt": "2026-12-18T10:31:52.908Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 2505,
+        "googleClose": 2505
+      },
+      "financialReleaseKey": "2026-09-30|0.8180909320099605|0.25542028743470374|0.2595911215147003",
+      "financialObservedAt": "2026-12-03T10:31:46.077Z"
+    },
+    {
+      "symbol": "3324",
+      "tradeDate": "2026-12-18",
+      "close": 886,
+      "source": "Google Finance／交易所行情；既有歷史行情來源",
+      "observedAt": "2026-12-18T10:31:52.906Z",
+      "validation": {
+        "cutoff": "2026-12-18",
+        "validatedAt": "2026-12-18T10:31:52.906Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 886,
+        "googleClose": 886
+      },
+      "financialReleaseKey": "2026-09-30|0.7489351828825388|0.15420756427052287|0.010592764265349074",
+      "financialObservedAt": "2026-12-03T09:33:48.291Z"
+    },
+    {
+      "symbol": "2421",
+      "tradeDate": "2026-12-18",
+      "close": 121.5,
+      "source": "Google Finance／交易所行情；既有歷史行情來源",
+      "observedAt": "2026-12-18T10:31:52.903Z",
+      "validation": {
+        "cutoff": "2026-12-18",
+        "validatedAt": "2026-12-18T10:31:52.903Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 121.5,
+        "googleClose": 121.5
+      },
+      "financialReleaseKey": "2026-09-30|0.2203929830664264|0.16591216013657448|0.12837571415700158",
+      "financialObservedAt": "2026-12-03T10:31:46.176Z"
+    },
+    {
+      "symbol": "3013",
+      "tradeDate": "2026-12-18",
+      "close": 63.900001525878906,
+      "source": "Google Finance／交易所行情；既有歷史行情來源",
+      "observedAt": "2026-12-18T10:31:53.102Z",
+      "validation": {
+        "cutoff": "2026-12-18",
+        "validatedAt": "2026-12-18T10:31:53.102Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 63.900001525878906,
+        "googleClose": 63.9
+      },
+      "financialReleaseKey": "2026-09-30|0.18564254235543598|0.13837097638220672|0.09706268000659701",
+      "financialObservedAt": "2026-12-03T10:31:46.576Z"
+    },
+    {
+      "symbol": "6121",
+      "tradeDate": "2026-12-18",
+      "close": 304,
+      "source": "Google Finance／交易所行情；既有歷史行情來源",
+      "observedAt": "2026-12-18T10:31:53.097Z",
+      "validation": {
+        "cutoff": "2026-12-18",
+        "validatedAt": "2026-12-18T10:31:53.097Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 304,
+        "googleClose": 304
+      },
+      "financialReleaseKey": "2026-09-30|0.04042467686899598|0.10813791613901899|0.06719136045760911",
+      "financialObservedAt": "2026-12-03T09:33:48.488Z"
+    },
+    {
+      "symbol": "3533",
+      "tradeDate": "2026-12-18",
+      "close": 1770,
+      "source": "Google Finance／交易所行情；既有歷史行情來源",
+      "observedAt": "2026-12-18T10:31:53.044Z",
+      "validation": {
+        "cutoff": "2026-12-18",
+        "validatedAt": "2026-12-18T10:31:53.044Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 1770,
+        "googleClose": 1770
+      },
+      "financialReleaseKey": "2026-09-30|0.16117163164706083|0.25883386283388865|0.2571736550524974",
+      "financialObservedAt": "2026-12-03T10:31:46.477Z"
+    },
+    {
+      "symbol": "3105",
+      "tradeDate": "2026-12-18",
+      "close": 586,
+      "source": "Google Finance／交易所行情；既有歷史行情來源",
+      "observedAt": "2026-12-18T10:31:53.300Z",
+      "validation": {
+        "cutoff": "2026-12-18",
+        "validatedAt": "2026-12-18T10:31:53.300Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 586,
+        "googleClose": 586
+      },
+      "financialReleaseKey": "2026-09-30|0.3183650699077083|0.15869737172773235|0.13609187714333434",
+      "financialObservedAt": "2026-12-03T09:33:49.019Z"
+    },
+    {
+      "symbol": "3081",
+      "tradeDate": "2026-12-18",
+      "close": 1495,
+      "source": "Google Finance／交易所行情；既有歷史行情來源",
+      "observedAt": "2026-12-18T10:31:53.398Z",
+      "validation": {
+        "cutoff": "2026-12-18",
+        "validatedAt": "2026-12-18T10:31:53.398Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 1495,
+        "googleClose": 1495
+      },
+      "financialReleaseKey": "2026-09-30|1.341626780286295|0.44523022464286555|0.33069247755626696",
+      "financialObservedAt": "2026-12-03T09:33:49.152Z"
+    },
+    {
+      "symbol": "3363",
+      "tradeDate": "2026-12-18",
+      "close": 236,
+      "source": "Google Finance／交易所行情；既有歷史行情來源",
+      "observedAt": "2026-12-18T10:31:53.303Z",
+      "validation": {
+        "cutoff": "2026-12-18",
+        "validatedAt": "2026-12-18T10:31:53.303Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 236,
+        "googleClose": 236
+      },
+      "financialReleaseKey": "2026-09-30|-0.03201500621139375|-0.1717944860792012|-0.10575888156233122",
+      "financialObservedAt": "2026-12-03T09:33:48.786Z"
+    },
+    {
+      "symbol": "3023",
+      "tradeDate": "2026-12-18",
+      "close": 284,
+      "source": "Google Finance／交易所行情；既有歷史行情來源",
+      "observedAt": "2026-12-18T10:31:53.503Z",
+      "validation": {
+        "cutoff": "2026-12-18",
+        "validatedAt": "2026-12-18T10:31:53.503Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 284,
+        "googleClose": 284
+      },
+      "financialReleaseKey": "2026-09-30|0.08886739964474|0.10215908047705205|0.010961325359816627",
+      "financialObservedAt": "2026-12-03T10:31:46.974Z"
+    },
+    {
+      "symbol": "2385",
+      "tradeDate": "2026-12-18",
+      "close": 94.5999984741211,
+      "source": "Google Finance／交易所行情；既有歷史行情來源",
+      "observedAt": "2026-12-18T10:31:53.446Z",
+      "validation": {
+        "cutoff": "2026-12-18",
+        "validatedAt": "2026-12-18T10:31:53.446Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 94.5999984741211,
+        "googleClose": 94.6
+      },
+      "financialReleaseKey": "2026-09-30|-0.1082003259319061|0.057706199734132206|0.041872197843058345",
+      "financialObservedAt": "2026-12-03T10:31:46.978Z"
+    },
+    {
+      "symbol": "6117",
+      "tradeDate": "2026-12-18",
+      "close": 56.900001525878906,
+      "source": "Google Finance／交易所行情；既有歷史行情來源",
+      "observedAt": "2026-12-18T10:31:53.498Z",
+      "validation": {
+        "cutoff": "2026-12-18",
+        "validatedAt": "2026-12-18T10:31:53.498Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 56.900001525878906,
+        "googleClose": 56.9
+      },
+      "financialReleaseKey": "2026-09-30|0.09534617167931247|0.16294022520714588|0.3020336628866908",
+      "financialObservedAt": "2026-12-03T10:31:46.882Z"
+    },
+    {
+      "symbol": "6116",
+      "tradeDate": "2026-12-18",
+      "close": 11,
+      "source": "Google Finance／交易所行情；既有歷史行情來源",
+      "observedAt": "2026-12-18T10:31:53.600Z",
+      "validation": {
+        "cutoff": "2026-12-18",
+        "validatedAt": "2026-12-18T10:31:53.600Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 11,
+        "googleClose": 11
+      },
+      "financialReleaseKey": "2026-09-30|-0.009391618757458087|-0.285116378240336|-0.13038714815409921",
+      "financialObservedAt": "2026-12-03T10:31:47.280Z"
+    },
+    {
+      "symbol": "2402",
+      "tradeDate": "2026-12-18",
+      "close": 39.099998474121094,
+      "source": "Google Finance／交易所行情；既有歷史行情來源",
+      "observedAt": "2026-12-18T10:31:54.001Z",
+      "validation": {
+        "cutoff": "2026-12-18",
+        "validatedAt": "2026-12-18T10:31:54.001Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 39.099998474121094,
+        "googleClose": 39.1
+      },
+      "financialReleaseKey": "2026-09-30|0.148788346501866|0.05524669818691743|0.041328399396866354",
+      "financialObservedAt": "2026-12-03T10:31:47.212Z"
+    },
+    {
+      "symbol": "2481",
+      "tradeDate": "2026-12-18",
+      "close": 87,
+      "source": "Google Finance／交易所行情；既有歷史行情來源",
+      "observedAt": "2026-12-18T10:31:53.897Z",
+      "validation": {
+        "cutoff": "2026-12-18",
+        "validatedAt": "2026-12-18T10:31:53.897Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 87,
+        "googleClose": 87
+      },
+      "financialReleaseKey": "2026-09-30|0.18238292921953758|0.10915088837723745|0.10171735999355919",
+      "financialObservedAt": "2026-12-03T10:31:47.375Z"
+    },
+    {
+      "symbol": "5425",
+      "tradeDate": "2026-12-18",
+      "close": 66.4000015258789,
+      "source": "Google Finance／交易所行情；既有歷史行情來源",
+      "observedAt": "2026-12-18T10:31:54.107Z",
+      "validation": {
+        "cutoff": "2026-12-18",
+        "validatedAt": "2026-12-18T10:31:54.107Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 66.4000015258789,
+        "googleClose": 66.4
+      },
+      "financialReleaseKey": "2026-09-30|0.07276395152109782|0.09406148218486533|0.050509332883850115",
+      "financialObservedAt": "2026-12-03T09:33:49.793Z"
+    },
+    {
+      "symbol": "8086",
+      "tradeDate": "2026-12-18",
+      "close": 81.80000305175781,
+      "source": "Google Finance／交易所行情；既有歷史行情來源",
+      "observedAt": "2026-12-18T10:31:54.104Z",
+      "validation": {
+        "cutoff": "2026-12-18",
+        "validatedAt": "2026-12-18T10:31:54.104Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 81.80000305175781,
+        "googleClose": 81.8
+      },
+      "financialReleaseKey": "2026-09-30|0.38984614637318216|0.22078521417143365|0.25976235586094815",
+      "financialObservedAt": "2026-12-03T09:33:49.800Z"
+    }
+  ],
+  "validation": {
+    "envelopeSHA256": true,
+    "pythonOriginalPublication": true,
+    "originalResearchValidator": true,
+    "USUnchanged": true,
+    "TWFinancialMetricsUnchangedFromPrior": true
+  },
+  "untouched": [
+    "US",
+    "private ledger",
+    "NAV amounts",
+    "schedules",
+    "strategy",
+    "pool"
+  ],
+  "privateAccess": "NO_OWNER_SESSION"
+}
