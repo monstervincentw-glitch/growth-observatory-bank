@@ -25,6 +25,10 @@ from performance.publication import decode as decode_performance
 from performance.backtest_window import available_end_year, cohort_window
 from performance.three_report_view import render as render_three_report_backtest
 
+if 'revision' not in (render_three_report_backtest.__kwdefaults__ or {}):
+    import performance.three_report_view as three_report_view
+    render_three_report_backtest = reload(three_report_view).render
+
 # Streamlit can reload this entry point while Python still holds old helpers.
 if "fallback" not in (SnapshotReader.read.__kwdefaults__ or {}):
     import sheets_data
@@ -428,7 +432,7 @@ def primary_performance(market):
 def backtest(research, nav):
     market = market_picker(st)
     if market == "US":
-        render_three_report_backtest(st, trend_chart, table, legacy_backtest)
+        render_three_report_backtest(st, trend_chart, table, legacy_backtest, revision=performance_revision())
         return
     with st.container(horizontal=True, gap="small", vertical_alignment="bottom"):
         rows = research[market.lower()]
@@ -899,6 +903,8 @@ def current_update_state(loaded=None):
 
 
 def clear_research_caches():
+    from performance.three_report_view import load as load_three_report
+    load_three_report.clear()
     performance_revision.clear()
     advisor_performance.clear()
     performance_status.clear()

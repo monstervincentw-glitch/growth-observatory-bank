@@ -29,10 +29,10 @@ def load_archive():
 
 
 @st.cache_data(ttl=90, show_spinner=False)
-def load():
+def load(revision='performance-data'):
     archived = load_archive()
     url = ("https://raw.githubusercontent.com/monstervincentw-glitch/"
-           "growth-observatory-bank/performance-data/three-report/US/release.json.gz")
+           f"growth-observatory-bank/{revision}/three-report/US/release.json.gz")
     try:
         with urlopen(Request(url, headers={"Cache-Control": "no-cache"}), timeout=15) as response:
             payload = response.read(8_000_001)
@@ -75,8 +75,8 @@ def statistics(frame, plan):
     }
 
 
-def render(st, chart, table, legacy):
-    data = load()
+def render(st, chart, table, legacy, *, revision='performance-data'):
+    data = load(revision)
     controls = st.columns(2)
     year = controls[0].selectbox("歷史淨值起始年", list(range(2026, 2005, -1)), key="three-start-US")
     end_year = controls[1].selectbox("歷史淨值結束年", list(range(2026, year - 1, -1)), key=f"three-end-US-{year}")
