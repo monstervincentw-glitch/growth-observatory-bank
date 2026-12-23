@@ -256,7 +256,7 @@ def evaluate_market(inputs, release, output, market, *, through=None):
     from equity_ab import grouped_macro
     from etf import PartialData
     try:
-        weekly=weekly_history(inputs,pd.Timestamp(max_us))[0]
+        weekly,macro_evidence=weekly_history(inputs,pd.Timestamp(max_us),use_cpi_estimate=True)
     except PartialData as exc:
         raise ResearchGap(str(exc)) from exc
     grouped=grouped_macro(weekly,'base').set_index('macro_vintage_date')
@@ -304,6 +304,14 @@ def evaluate_market(inputs, release, output, market, *, through=None):
             return kernel(exchange,start,end,'primary',extras=variant=='B',checkpoint=state)
     try:
         result=publish_primary(run,accounts,cutoff,market,directory,charts,panel)
+        from market_inputs import continuation_macro_basis
+        from production import save
+        basis=continuation_macro_basis(macro_evidence,panel.loc[panel.signal_date>pd.Timestamp(anchor),'macro_vintage_date'])
+        published=json.loads((directory/'release.json').read_text())
+        if basis['researchEstimates'] or not published.get('macroBasis'):
+            published['macroBasis']=basis
+        save(directory/'release.json',published)
+        result['macroBasis']=published['macroBasis']
         if recovery is not None:result['input_recovery']=recovery
         return result
     except (AssertionError, KeyError, ValueError) as exc:

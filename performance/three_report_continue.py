@@ -13,6 +13,7 @@ import pandas as pd
 from primary import adapt_factory, restore, risk
 from primary_live import load_archive, sealed_engine, prices_and_rows, replay_funding
 from live_etf import weekly_history
+from market_inputs import continuation_macro_basis
 from equity_ab import grouped_macro
 from run import js
 import three_report_kernel
@@ -74,16 +75,19 @@ def run(inputs, output, through=None):
         return dict(status="WAITING_FOR_CONTINUITY",through=anchor,requested=cutoff,missing_sessions=missing,strategy=VERSION)
     engine,_,cfg = sealed_engine("US")
     _,kernel = adapt_factory(three_report_kernel,"US",engine)
-    weekly,_ = weekly_history(inputs,pd.Timestamp(cutoff))
+    weekly,macro_evidence = weekly_history(inputs,pd.Timestamp(cutoff),use_cpi_estimate=True)
     macro = grouped_macro(weekly,"base").set_index("macro_vintage_date")
     frames = []
     charts = {}
+    used_vintages = set()
     for day, archive in sorted(archives.items()):
         if day < pd.Timestamp(anchor):
             continue
         funding = replay_funding(macro.loc[:day].iloc[-1],cfg)
         if funding is None:
             raise ValueError(f"{day.date()} has no decisive macro vintage")
+        if day > pd.Timestamp(anchor):
+            used_vintages.add(funding['date'])
         scales = {}
         for symbol,stock in archive["stocks"].items():
             if stock.get("marketEvent"):
@@ -171,13 +175,17 @@ def run(inputs, output, through=None):
     web["summary"]=summaries
     web["through"]=cutoff
     web["updatedAt"]=datetime.now(timezone.utc).isoformat()
+    basis = continuation_macro_basis(macro_evidence, used_vintages)
+    # Keep the estimate disclosure after later releases no longer need October.
+    if basis['researchEstimates'] or not web.get('macroBasis'):
+        web['macroBasis'] = basis
     assert all(p[1] is not None and p[2] is not None for c in web["cohorts"].values() for p in c["nav"])
     saved.update(accounts=new_accounts,through=cutoff,
                  prices={s:float(p.iloc[-1].adj_close) for s,p in charts.items() if s!="QQQ"})
     write(webpath,web)
     write(checkpoint,saved)
     status=dict(status="VERIFIED",through=cutoff,requested=cutoff,strategy=VERSION,cohorts=42,
-                added_sessions=len(sessions),updatedAt=web["updatedAt"])
+                added_sessions=len(sessions),updatedAt=web["updatedAt"],macroBasis=web['macroBasis'])
     (destination/"status.json").write_text(json.dumps(status))
     return status
 

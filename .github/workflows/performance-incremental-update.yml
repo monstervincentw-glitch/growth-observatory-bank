@@ -29,6 +29,9 @@ on:
       - performance/tw_daily_inputs.py
       - performance/production.py
       - performance/live_etf.py
+      - performance/market_inputs.py
+      - data/cpi-research-2025-10.json
+      - tests/test_cpi_continuation.py
       - performance/etf_vintages.py
       - performance/vgt_exports.py
       - performance/quality.py
@@ -68,7 +71,9 @@ jobs:
       - name: Verify three-report continuation rules
         env:
           PYTHONPATH: performance:.
-        run: python -m unittest discover -s tests -p test_three_report_continue.py -v
+        run: |
+          python -m unittest discover -s tests -p test_three_report_continue.py -v
+          python -m unittest discover -s tests -p test_cpi_continuation.py -v
       - name: Verify Sheets continuation and valuation regression guards
         env:
           PYTHONPATH: performance:.

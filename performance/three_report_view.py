@@ -81,6 +81,8 @@ def render(st, chart, table, legacy):
     year = controls[0].selectbox("歷史淨值起始年", list(range(2026, 2005, -1)), key="three-start-US")
     end_year = controls[1].selectbox("歷史淨值結束年", list(range(2026, year - 1, -1)), key=f"three-end-US-{year}")
     st.caption(f"三份財報門檻 · 財報公布後首個正常開盤成交 · 回測截至 {data['through']}")
+    if data.get('macroBasis', {}).get('dataBasis') == 'RESEARCH_ESTIMATED':
+        st.caption('2025/10 CPI 採既定幾何插值估算。')
     if data.get("updateIssue"):
         st.warning("每日續算資料暫時無法讀取，顯示最後可核對的封存結果。")
     section = st.segmented_control(

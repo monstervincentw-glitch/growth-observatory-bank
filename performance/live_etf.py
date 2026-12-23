@@ -44,7 +44,7 @@ def archive_state(folder, view, state, overlap):
         state_sha256=sha256(raw).hexdigest(), overlap_sha256=sha256(prices).hexdigest()), sort_keys=True)+'\n')
 
 
-def weekly_history(data_root, cutoff, *, for_etf=False):
+def weekly_history(data_root, cutoff, *, for_etf=False, use_cpi_estimate=False):
     weekly = pd.read_csv(SOURCE/'weekly.csv', parse_dates=['macro_vintage_date'])
     with TemporaryDirectory() as temporary:
         folder = Path(temporary)
@@ -65,7 +65,11 @@ def weekly_history(data_root, cutoff, *, for_etf=False):
                 raise PartialData(f'Incomplete ALFRED vintage: {name}')
             for series, csv in vintage['series'].items():
                 (folder/f'{series}_{day:%Y%m%d}.csv').write_text(csv)
-        weekly, evidence = weekly_macro(folder, weekly)
+        accepted_at = None
+        if use_cpi_estimate:
+            policy = json.loads((SOURCE.parents[1]/'data/cpi-research-2025-10.json').read_text())
+            accepted_at = policy['acquiredAt']
+        weekly, evidence = weekly_macro(folder, weekly, cpi_estimate_available_at=accepted_at)
     return weekly, evidence
 
 

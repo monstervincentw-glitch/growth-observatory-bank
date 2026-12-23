@@ -20,7 +20,36 @@ def alfred(folder, name, day, through):
     assert len(values) and values.index.is_unique and values.index.is_monotonic_increasing
     return values
 
-def weekly_macro(folder, weekly):
+def cpi_reference(values, date, vintage, estimate_available_at=None):
+    """Apply the accepted October overlay only after it was available to this project."""
+    official = values.get(date, np.nan)
+    if pd.notna(official) or date != pd.Timestamp('2025-10-01') or not estimate_available_at:
+        return official, None
+    # Weekly inputs use observations available before the vintage date.
+    available = pd.Timestamp(estimate_available_at)
+    if pd.Timestamp(vintage).tz_localize('UTC') <= available:
+        return official, None
+    left, right = pd.Timestamp('2025-09-01'), pd.Timestamp('2025-11-01')
+    a, b = values.get(left, np.nan), values.get(right, np.nan)
+    if not (pd.notna(a) and pd.notna(b) and np.isfinite(a) and np.isfinite(b) and a > 0 and b > 0):
+        return official, None
+    value = float(np.sqrt(a*b))
+    return value, dict(series='CPIAUCSL', date='2025-10-01', value=value,
+        dataStatus='ESTIMATED_INTERPOLATED', method='geometric_interpolation', seasonalAdjustment='SA',
+        vintageDate=str(vintage.date()), availableAt=estimate_available_at,
+        neighbours=[dict(date=str(left.date()), value=float(a)), dict(date=str(right.date()), value=float(b))],
+        officialValue=None, usage='ACCEPTED_PRIMARY_CONTINUATION_OVERLAY')
+
+
+def continuation_macro_basis(evidence, vintages):
+    used = {str(pd.Timestamp(day).date()) for day in vintages}
+    estimates = [entry['referenceEstimate'] for entry in evidence
+                 if entry['vintage_date'] in used and entry.get('referenceEstimate')]
+    return dict(dataBasis='RESEARCH_ESTIMATED' if estimates else 'OFFICIAL_VINTAGES',
+                researchEstimates=estimates)
+
+
+def weekly_macro(folder, weekly, *, cpi_estimate_available_at=None):
     evidence = []
     additions = []
     candidates = sorted(folder.glob('NFCI_*.csv'))
@@ -38,7 +67,12 @@ def weekly_macro(folder, weekly):
                      'reference_3m_date':None, 'reference_3m_value':None}
             if name == 'CPIAUCSL':
                 year, quarter = obs-pd.DateOffset(months=12), obs-pd.DateOffset(months=3)
-                year_value,quarter_value=values.get(year,np.nan),values.get(quarter,np.nan)
+                year_value, year_estimate = cpi_reference(values, year, day, cpi_estimate_available_at)
+                quarter_value, quarter_estimate = cpi_reference(values, quarter, day, cpi_estimate_available_at)
+                estimate = year_estimate or quarter_estimate
+                if estimate:
+                    row['cpi_data_status'] = 'ESTIMATED_INTERPOLATED'
+                    entry['referenceEstimate'] = estimate
                 row.update(cpi_yoy=last/year_value-1, cpi_3m_annualized=(last/quarter_value)**4-1,
                            cpi_observation=obs)
                 entry.update(reference_date=str(year.date()), reference_value=float(year_value) if pd.notna(year_value) else None,
