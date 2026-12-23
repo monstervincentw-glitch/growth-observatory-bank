@@ -2,11 +2,11 @@
   "schema": 1,
   "market": "US",
   "day": "2026-12-23",
-  "at": "2026-12-23 23:05:46 UTC",
+  "at": "2026-12-23 23:13:14 UTC",
   "status": "PARTIAL",
   "beforeBatch": "v29-c835a43eaea51b69",
-  "afterBatch": "v29-c835a43eaea51b69",
-  "sourceChecksum": "cab17f1136ad9a1c7038404d1eeeb0153bc51e35d1471e401f70b5feb4e32602",
+  "afterBatch": "v29-063b37c8d07d1b66",
+  "sourceChecksum": "bc011895cf12e35002c3c4a6c45178ac21bb9a6c73e30798089bdf8413177624",
   "envelope": {
     "parts": 14,
     "countVerified": true,
@@ -157,12 +157,12 @@
     "liveMacroPolicy": "post-release-20261121",
     "marketAsOf": "2026-12-23",
     "macro_vintage_date": "2026-12-23",
-    "observedAt": "2026-12-23T22:24:08.691Z",
-    "calculatedAt": "2026-12-23T22:24:08.691Z",
+    "observedAt": "2026-12-23T23:09:06.956Z",
+    "calculatedAt": "2026-12-23T23:09:06.956Z",
     "macro_stress": 0,
     "legacyStress": 0,
     "decision": "non_red",
-    "lastMarketPublishedAt": "2026-12-23T22:24:08.790Z",
+    "lastMarketPublishedAt": "2026-12-23T23:09:07.078Z",
     "marketComplete": false,
     "cpi_yoy": 0.03732507237058669,
     "cpi_3m_annualized": 0.037200159070821304,
@@ -227,8 +227,8 @@
           }
         ],
         "neighboursAvailableAt": "2025-12-18T13:30:00Z",
-        "firstObservedAt": "2026-12-23T22:24:08.691Z",
-        "availableAt": "2026-12-23T22:24:08.691Z",
+        "firstObservedAt": "2026-12-23T23:09:06.956Z",
+        "availableAt": "2026-12-23T23:09:06.956Z",
         "usage": "LIVE_RESEARCH_ONLY_NOT_HISTORICAL_PIT"
       }
     ],
@@ -246,42 +246,43 @@
         "observationDate": "2026-11-01",
         "vintageDate": "2026-12-23",
         "publicationAt": null,
-        "availableBy": "2026-12-23T22:24:08.691Z",
-        "acquiredAt": "2026-12-23T22:24:08.691Z"
+        "availableBy": "2026-12-23T23:09:06.956Z",
+        "acquiredAt": "2026-12-23T23:09:06.956Z"
       },
       "FEDFUNDS": {
         "observationDate": "2026-11-01",
         "vintageDate": "2026-12-23",
         "publicationAt": null,
-        "availableBy": "2026-12-23T22:24:08.691Z",
-        "acquiredAt": "2026-12-23T22:24:08.691Z"
+        "availableBy": "2026-12-23T23:09:06.956Z",
+        "acquiredAt": "2026-12-23T23:09:06.956Z"
       },
       "DFII10": {
         "observationDate": "2026-12-22",
         "vintageDate": "2026-12-23",
         "publicationAt": null,
-        "availableBy": "2026-12-23T22:24:08.691Z",
-        "acquiredAt": "2026-12-23T22:24:08.691Z"
+        "availableBy": "2026-12-23T23:09:06.956Z",
+        "acquiredAt": "2026-12-23T23:09:06.956Z"
       },
       "NFCI": {
         "observationDate": "2026-12-18",
         "vintageDate": "2026-12-23",
         "publicationAt": null,
-        "availableBy": "2026-12-23T22:24:08.691Z",
-        "acquiredAt": "2026-12-23T22:24:08.691Z"
+        "availableBy": "2026-12-23T23:09:06.956Z",
+        "acquiredAt": "2026-12-23T23:09:06.956Z"
       }
     },
     "warning": null
   },
   "private": {
-    "revision": "1c172c0daad2ca90",
+    "revision": "7d96458298b9c61f",
     "priceDate": "2026-12-23",
     "navLastDate": "2026-12-23",
     "navMissingDays": 0,
     "financialVersionChecksComplete": 11,
     "newExitSignals": 0,
     "uniquePositions": 11,
-    "checksumVerified": true
+    "checksumVerified": true,
+    "generatedAt": "2026-12-23T23:08:25.266989+00:00"
   },
   "performance": {
     "run": "51421368153-1",
@@ -300,11 +301,11 @@
       "navThrough": "2026-12-07",
       "allThreeFormulaBatch": "etf-4bce1843442ad5cc",
       "syncStatus": "WAITING_FOR_PERFORMANCE",
-      "syncAt": "2026-12-23T22:26:21.3865Z"
+      "syncAt": "2026-12-23T23:11:18.273710Z"
     }
   },
   "recovery": {
-    "synchronizedGitBatches": 1,
+    "synchronizedGitBatches": 2,
     "recoveredStockQuotes": 0,
     "retained": [
       "ETSY",
@@ -321,14 +322,14 @@
     "otherMarket": 0
   },
   "ui": {
-    "checkedAt": "2026-12-23 23:08:41 UTC",
+    "checkedAt": "2026-12-23 23:13:14 UTC",
     "bank": {
       "url": "https://growth-observatory-bank.streamlit.app/",
       "market": "US",
       "date": "2026-12-23",
       "source": "Google Sheets",
-      "batch": "v29-c835a43eaea51b69",
-      "githubSheets": "MATCHED",
+      "batch": "v29-063b37c8d07d1b66",
+      "githubSheets": "MATCHED_AFTER_SAVED_RESULT_READ",
       "coverageText": "86 successful, 2 retained ETSY/SITM",
       "funding": "non_red",
       "candidateCount": 43,
@@ -393,5 +394,13 @@
       "existingPositionExitTriggered": false
     },
     "reductionReason": "ETSY missing target-session validated bar; quarantine is not a strategy sell"
+  },
+  "retry": {
+    "slot": "2026-12-24-us-06:40",
+    "actualStartedAt": "2026-12-23T23:08:46.452295Z",
+    "actualPublishedAt": "2026-12-23T23:11:16.671018Z",
+    "attempts": 2,
+    "status": "PARTIAL",
+    "latestETSYFailureAt": "2026-12-23T23:09:07.078Z"
   }
 }

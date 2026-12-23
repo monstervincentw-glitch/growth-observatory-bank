@@ -12,10 +12,10 @@
   "after": {
     "targetGitBatch": "v29-c835a43eaea51b69",
     "quotesRecovered": 0,
-    "publicationSynchronizationBatches": 1,
-    "gitBatch": "v29-c835a43eaea51b69",
-    "gitCommit": "98d520d038d967bde831d431dc53473de9ac0b22",
-    "sheetBatch": "v29-c835a43eaea51b69"
+    "publicationSynchronizationBatches": 2,
+    "gitBatch": "v29-063b37c8d07d1b66",
+    "gitCommit": "240b8840984b2db65131bc301e4a76cb75dedb1a",
+    "sheetBatch": "v29-063b37c8d07d1b66"
   },
   "coverage": {
     "status": "PARTIAL",
@@ -34,14 +34,14 @@
     "originalEngineCommit": "b5c4fbf90752233fa9f2b8d344c6af1125006ff9",
     "originalReadEnvelope": true,
     "researchValidator": true,
-    "sha256": "cab17f1136ad9a1c7038404d1eeeb0153bc51e35d1471e401f70b5feb4e32602",
+    "sha256": "bc011895cf12e35002c3c4a6c45178ac21bb9a6c73e30798089bdf8413177624",
     "parts": 14,
     "unchangedOtherMarket": true
   },
   "sourceRecovery": {
     "ETSY": {
       "lastAttemptAt": "2026-12-23T22:24:08.790Z",
-      "originalAttempts": 1,
+      "originalAttempts": 2,
       "assistantValidationAttempts": 1,
       "day": "2026-12-23",
       "google": {
@@ -82,7 +82,10 @@
         "close": 74.91999816894531,
         "sourceBatch": "v29-1d29fd8678d32698"
       },
-      "result": "UNCHANGED_QUARANTINE_NO_VALID_TARGET_SESSION_SOURCE"
+      "result": "Two automatic attempts and one assistant validation observed; same quarantine retained. No further source probe.",
+      "latestAutomaticFailureAt": "2026-12-23T23:09:07.078Z",
+      "sameSourceValidationAttemptsKnown": 3,
+      "manualProbePrecedesRetry2": true
     },
     "SITM": {
       "status": "UNCHANGED_SPLIT_BASIS_QUARANTINE",
@@ -117,19 +120,21 @@
       "navThrough": "2026-12-07",
       "allThreeFormulaBatch": "etf-4bce1843442ad5cc",
       "syncStatus": "WAITING_FOR_PERFORMANCE",
-      "syncAt": "2026-12-23T22:26:21.3865Z"
+      "syncAt": "2026-12-23T23:11:18.273710Z"
     }
   },
   "privateAnonymized": {
     "savedPublicationChecksumVerified": true,
-    "revision": "1c172c0daad2ca90",
-    "generatedAt": "2026-12-23T22:23:42.765506+00:00",
+    "revision": "7d96458298b9c61f",
+    "generatedAt": "2026-12-23T23:08:25.266989+00:00",
     "valuationDate": "2026-12-23",
     "uniqueUSPositions": 11,
     "priceStage": "COMPLETE",
     "financialVersionStage": "COMPLETE",
     "fundingStage": "COMPLETE",
-    "writes": 0
+    "writes": 0,
+    "navSource": "Original Google-only Apps Script; Google Finance post-close reference valuation, not independently official-close certified",
+    "navMissingDays": 0
   },
   "writes": {
     "sheets": 0,
@@ -143,37 +148,32 @@
     "files": [
       {
         "path": "release.json",
-        "sha": "c25ad05c435b6be8e6183553f7f5a1b4e4a7f7db",
+        "sha": "3bd5ac08a6ab113357d5699506d5c8c6ee24396a",
         "matched": true
       },
       {
         "path": "attempt.json",
-        "sha": "0fee47c866cc4857e85c1274f62566ded9419341",
+        "sha": "a44472b0f1a254bd7d9cf61d875dc0f94868b868",
         "matched": true
       },
       {
         "path": "attempts.json",
-        "sha": "76567dbae3805f174e7cd130bc5af40fddcb44f2",
-        "matched": true
-      },
-      {
-        "path": "recovery-evidence/US/2026-12-23.json",
-        "sha": "20a0cfe356769e7434fee494d5730d1559d5a482",
+        "sha": "e217c545317291e59b2d8355d70df05e2a40f5c8",
         "matched": true
       }
     ],
     "allSheetPartsUnchanged": true,
     "marketDate": "2026-12-23",
-    "verifiedAt": "2026-12-23 23:05:46 UTC",
-    "websiteSourceState": "Bank live UI confirms current exact batch and GitHub/Sheets match; private public login page reachable"
+    "verifiedAt": "2026-12-23 23:13:14 UTC",
+    "websiteSourceState": "Live bank page confirms exact retry-2 batch and GitHub/Sheets match; private login page reachable; owner-authorized saved US positions verified"
   },
   "retryEvidence": {
-    "pipelineLastExecutedAt": "2026-12-23T22:26:19.474731Z",
-    "pipelineAttempts": 1,
-    "renderFurtherExecutionsThrough": "2026-12-23T23:04:17.833751Z",
-    "additionalExecutedRetriesFound": false,
-    "githubLatestPerformanceRun": "51421368153-1",
-    "githubCompletedAt": "2026-12-23T19:40:38.935830Z"
+    "slot": "2026-12-24-us-06:40",
+    "actualStartedAt": "2026-12-23T23:08:46.452295Z",
+    "actualPublishedAt": "2026-12-23T23:11:16.671018Z",
+    "attempts": 2,
+    "status": "PARTIAL",
+    "latestETSYFailureAt": "2026-12-23T23:09:07.078Z"
   },
   "strategyA": {
     "source": "shared/candidates.py + shared/three_report_entry.py current main; buy_ready stock gate, not account orders",
@@ -219,14 +219,14 @@
     "reductionReason": "ETSY missing target-session validated bar; quarantine is not a strategy sell"
   },
   "ui": {
-    "checkedAt": "2026-12-23 23:08:41 UTC",
+    "checkedAt": "2026-12-23 23:13:14 UTC",
     "bank": {
       "url": "https://growth-observatory-bank.streamlit.app/",
       "market": "US",
       "date": "2026-12-23",
       "source": "Google Sheets",
-      "batch": "v29-c835a43eaea51b69",
-      "githubSheets": "MATCHED",
+      "batch": "v29-063b37c8d07d1b66",
+      "githubSheets": "MATCHED_AFTER_SAVED_RESULT_READ",
       "coverageText": "86 successful, 2 retained ETSY/SITM",
       "funding": "non_red",
       "candidateCount": 43,
