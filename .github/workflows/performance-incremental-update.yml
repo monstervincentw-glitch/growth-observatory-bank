@@ -19,6 +19,8 @@ on:
       - performance/primary_valuation.py
       - performance/continuation_sync.py
       - engine/continuation-quotes.mjs
+      - engine/tw-official-close.mjs
+      - tests/tw-official-close.test.mjs
       - engine/partial-quotes.mjs
       - shared/validation.py
       - tests/test_continuation_sync.py
@@ -64,6 +66,7 @@ jobs:
         run: |
           node tests/test_research_wake.cjs
           node tests/test_private_nav_dates.cjs
+          node --test tests/tw-official-close.test.mjs
       - name: Verify Taiwan close-time input recovery safeguards
         env:
           PYTHONPATH: performance:.
@@ -117,7 +120,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git -C /tmp/research-data add release.json attempts.json observed-primary-inputs etf-inputs etf-bindings weekly-vintages financial-versions continuation-runtime.json.gz
+          git -C /tmp/research-data add release.json attempts.json observed-primary-inputs etf-inputs etf-bindings weekly-vintages financial-versions continuation-runtime.json.gz market-prices
           if ! git -C /tmp/research-data diff --cached --quiet; then
             git -C /tmp/research-data commit -m "Archive Sheets continuation inputs $GITHUB_RUN_ID"
             git -C /tmp/research-data pull --rebase origin research-data

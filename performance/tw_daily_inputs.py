@@ -1,8 +1,8 @@
 """Recover Taiwan continuation inputs only from versioned, close-eligible archives.
 
-No network access, new fiscal estimates, CPI overlays, or trading-rule changes.
-The original A/B engine uses the original weekly ALFRED model, independently of
-live daily macro diagnostics. Preserve both sources and the actual recovery time.
+No network access, new fiscal estimates, or trading-rule changes.
+The original weekly ALFRED model includes the accepted CPI interpolation after
+its recorded availability, independently of live daily macro diagnostics.
 """
 from datetime import datetime, timezone
 from hashlib import sha256
@@ -136,7 +136,7 @@ def recover_sessions(inputs, output, release, sessions, anchor, *, cfg):
     if any(not already_archived(str(date.date())) for date in sessions.insert(0,anchor)):
         try:
             us_cutoff=release['snapshot']['markets'].get('US',{}).get('macro',{}).get('marketAsOf',str(sessions[-1].date()))
-            weekly_rows = weekly_history(inputs,pd.Timestamp(us_cutoff))[0]
+            weekly_rows = weekly_history(inputs,pd.Timestamp(us_cutoff),use_cpi_estimate=True)[0]
             grouped = grouped_macro(weekly_rows,'base').set_index('macro_vintage_date')
         except (PartialData,ValueError,KeyError,OSError) as error:
             report['gaps']['macro'] = str(error)

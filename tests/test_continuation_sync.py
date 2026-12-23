@@ -69,6 +69,23 @@ class ContinuationTests(unittest.TestCase):
    self.assertEqual(json.loads(feed.read_text())['batch'],'old')
    self.assertEqual(json.loads((root/'etf-bindings/2026-11-25.json').read_text())['batch'],'new')
 
+ def test_taiwan_recovery_does_not_refetch_completed_us_accounts(self):
+  import json,tempfile
+  from unittest.mock import patch
+  from continuation_sync import main
+  with tempfile.TemporaryDirectory() as tmp:
+   root=Path(tmp)
+   for market,day in [('US','2026-12-22'),('TW','2026-12-04')]:
+    folder=root/'primary'/market;folder.mkdir(parents=True);(folder/'release.json').write_text(json.dumps({'through':day}))
+   (root/'etf').mkdir();(root/'etf/manifest.json').write_text('{"through":"2026-12-07"}')
+   (root/'continuation-quotes.json').write_text('{}')
+   entry={'batch':'same','snapshot':{'generatedAt':'2026-12-23T00:00:00Z','markets':{
+     m:{'macro':{'marketAsOf':'2026-12-22'}} for m in ['US','TW']}}}
+   with patch('sys.argv',['continuation_sync',str(root),str(root)]),patch('continuation_sync.fetch_snapshot',return_value=([],entry)),patch('continuation_sync.subprocess.run') as sources,patch('continuation_sync.build') as build:
+    main()
+    self.assertEqual(json.loads(sources.call_args.args[0][-1]),['TW'])
+    self.assertEqual(build.call_args.args[-1],['TW'])
+
 
 class EtfPublicationBindingTests(unittest.TestCase):
  def test_lagging_etf_accepts_bound_same_close_and_rejects_changed_input(self):

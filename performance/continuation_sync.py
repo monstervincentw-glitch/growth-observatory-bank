@@ -37,14 +37,14 @@ def features(bars,benchmark,financial,market):
         result['price_sales']=result['market_cap_estimate']/financial['revenue_ttm'] if cap and financial.get('revenue_ttm') else None
     return result
 
-def build(inputs,output,rows,entry,quotes):
+def build(inputs,output,rows,entry,quotes,markets=('US','TW')):
     snapshot=entry['snapshot'];now=datetime.now(timezone.utc).isoformat();batch=entry['batch']
     attempt=dict(status='published',batch=batch,at=now,detail='Completed shared Sheets batch',runId='sheets-continuation')
     save(inputs/'release.json',dict(snapshot=snapshot,rows=rows,attempt=attempt))
     save(inputs/'attempts.json',{m:dict(attempt,market=m) for m in ['US','TW']})
     bind_completed_etf_batch(inputs,output,entry)
     errors={}
-    for market in ['US','TW']:
+    for market in markets:
       try:
         build_market(inputs,output,entry,quotes,market,now,batch)
       except Exception as exc:
@@ -103,6 +103,9 @@ def build_market(inputs,output,entry,quotes,market,now,batch):
                          observedAt=now,recoveredAt=now,stocks=stocks,
                          recoveryBasis='SAVED_ELIGIBLE_FINANCIAL_VERSIONS_AND_SESSION_PRICES',
                          sourceSnapshotSHA256=entry['checksum'])
+            if quotes.get('quoteEvidence'):
+                payload['quoteEvidence']={s:proof for s,proof in quotes['quoteEvidence'].items()
+                                          if proof.get('date')==day and s in stocks}
             from primary_live import point_in_time
             gaps=point_in_time(payload,market)
             if gaps:raise ValueError(f'{market} {day}: saved financial availability gaps {gaps}')
@@ -126,7 +129,8 @@ def bind_completed_etf_batch(inputs,output,entry):
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('inputs',type=Path);p.add_argument('output',type=Path)
-    p.add_argument('--runtime');p.add_argument('--snapshot',type=Path);p.add_argument('--node',default='node');a=p.parse_args()
+    p.add_argument('--runtime');p.add_argument('--snapshot',type=Path);p.add_argument('--node',default='node')
+    p.add_argument('--market',choices=['US','TW']);a=p.parse_args()
     rows,entry=fetch_snapshot()
     attempt=dict(status='published',batch=entry['batch'],at=entry['snapshot']['generatedAt'],detail='Completed shared Sheets batch',runId='sheets-continuation')
     save(a.inputs/'release.json',dict(snapshot=entry['snapshot'],rows=rows,attempt=attempt))
@@ -134,12 +138,16 @@ def main():
     bind_completed_etf_batch(a.inputs,a.output,entry)
     # Same successful close is metadata-only: no quote, financial or FRED requests.
     if all((a.output/'primary'/m/'release.json').exists() and json.loads((a.output/'primary'/m/'release.json').read_text())['through']>=b['macro']['marketAsOf'] for m,b in entry['snapshot']['markets'].items()) and json.loads((a.output/'etf/manifest.json').read_text())['through']>=entry['snapshot']['markets']['US']['macro']['marketAsOf']:return
+    markets=[a.market] if a.market else [m for m,b in entry['snapshot']['markets'].items()
+        if not (a.output/'primary'/m/'release.json').exists() or
+        json.loads((a.output/'primary'/m/'release.json').read_text())['through']<b['macro']['marketAsOf']]
+    if not markets:markets=['US']  # ETF-only recovery needs no Taiwan source requests.
     import tempfile
     with tempfile.TemporaryDirectory() as temp:
         snap=Path(temp)/'snapshot.json';save(snap,entry['snapshot'])
         command=[a.node,str(ROOT/'engine/continuation-quotes.mjs'),str(snap),str(a.inputs)]
-        if a.runtime:command.append(a.runtime)
-        elif (a.inputs/'continuation-runtime.json.gz').exists():command.append(str((a.inputs/'continuation-runtime.json.gz').resolve()))
+        runtime=a.runtime or (str((a.inputs/'continuation-runtime.json.gz').resolve()) if (a.inputs/'continuation-runtime.json.gz').exists() else '')
+        command.extend([runtime,json.dumps(markets)])
         subprocess.run(command,cwd=ROOT,check=True,timeout=1200)
-    print(build(a.inputs,a.output,rows,entry,json.loads((a.inputs/'continuation-quotes.json').read_text())))
+    print(build(a.inputs,a.output,rows,entry,json.loads((a.inputs/'continuation-quotes.json').read_text()),markets))
 if __name__=='__main__':main()
