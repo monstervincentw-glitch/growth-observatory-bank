@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "market": "TW",
-  "at": "2026-12-23T01:59:08.044993+00:00",
+  "at": "2026-12-23T02:18:44.359340+00:00",
   "anchor": "2026-12-04",
   "requested": "2026-12-22",
   "recovered": [],
@@ -17,10 +17,9 @@
     "2026-12-16",
     "2026-12-17",
     "2026-12-18",
-    "2026-12-21"
+    "2026-12-21",
+    "2026-12-22"
   ],
-  "gaps": {
-    "2026-12-22": "FileNotFoundError: [Errno 2] No such file or directory: '/tmp/research-data/market-observations/TW/2026-12-22.json'"
-  },
-  "status": "WAITING_FOR_VERIFIABLE_INPUTS"
+  "gaps": {},
+  "status": "COMPLETE"
 }
