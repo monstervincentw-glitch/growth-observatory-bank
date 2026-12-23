@@ -1,0 +1,132 @@
+{
+  "schema": 1,
+  "market": "US",
+  "session": "2026-12-23",
+  "checkedAt": "2026-12-23T23:03:30Z",
+  "status": "PARTIAL",
+  "stage": "validated_before_publication",
+  "before": {
+    "sheetBatch": "v29-c835a43eaea51b69",
+    "gitBatch": "v29-1d29fd8678d32698"
+  },
+  "after": {
+    "targetGitBatch": "v29-c835a43eaea51b69",
+    "quotesRecovered": 0,
+    "publicationSynchronizationBatches": 1
+  },
+  "coverage": {
+    "status": "PARTIAL",
+    "day": "2026-12-23",
+    "expected": 89,
+    "updated": 86,
+    "inactive": 1,
+    "retained": 2,
+    "affected": [
+      "ETSY",
+      "SITM"
+    ],
+    "lastCompleteDate": "2026-12-04"
+  },
+  "validation": {
+    "originalEngineCommit": "b5c4fbf90752233fa9f2b8d344c6af1125006ff9",
+    "originalReadEnvelope": true,
+    "researchValidator": true,
+    "sha256": "cab17f1136ad9a1c7038404d1eeeb0153bc51e35d1471e401f70b5feb4e32602",
+    "parts": 14,
+    "unchangedOtherMarket": true
+  },
+  "sourceRecovery": {
+    "ETSY": {
+      "lastAttemptAt": "2026-12-23T22:24:08.790Z",
+      "originalAttempts": 1,
+      "assistantValidationAttempts": 1,
+      "day": "2026-12-23",
+      "google": {
+        "close": 74.41,
+        "at": "2026-12-23T22:04:28.918Z"
+      },
+      "yahooDaily": {
+        "url": "https://query1.finance.yahoo.com/v8/finance/chart/ETSY?range=5d&interval=1d",
+        "open": 75.37000274658203,
+        "close": 74.41000366210938,
+        "high": 75.25,
+        "low": 73.48999786376953,
+        "acquisitionWindowUTC": [
+          "2026-12-23T23:00:22Z",
+          "2026-12-23T23:01:04Z"
+        ]
+      },
+      "yahoo5m": {
+        "url": "https://query1.finance.yahoo.com/v8/finance/chart/ETSY?period1=1797984000&period2=1798070400&interval=5m&includePrePost=false",
+        "bars": 78,
+        "firstOpen": 75.37000274658203,
+        "lastClose": 74.38999938964844,
+        "acquiredAt": "2026-12-23T23:01:04.684269Z"
+      },
+      "closeDifference": 0.0200042724609375,
+      "tolerance": 0.0007441000366210938,
+      "backup": {
+        "url": "https://api.finmindtrade.com/api/v4/data?dataset=USStockPrice&start_date=2026-12-22&end_date=2026-12-23&data_id=ETSY",
+        "http": 200,
+        "applicationStatus": 200,
+        "lastDate": "2026-12-22",
+        "lastClose": 74.92,
+        "acquiredAt": "2026-12-23T23:01:10.413852Z",
+        "retryAfter": null
+      },
+      "retained": {
+        "priceDate": "2026-12-22",
+        "close": 74.91999816894531,
+        "sourceBatch": "v29-1d29fd8678d32698"
+      },
+      "result": "UNCHANGED_QUARANTINE_NO_VALID_TARGET_SESSION_SOURCE"
+    },
+    "SITM": {
+      "status": "UNCHANGED_SPLIT_BASIS_QUARANTINE",
+      "closeRetainedForValuation": 161.5399932861328,
+      "day": "2026-12-23",
+      "rawSharesDate": "2026-11-01",
+      "split": "3:1 effective 2026-12-07 trading",
+      "source": "https://www.sec.gov/Archives/edgar/data/1451809/000119312526488538/d271157d8k.htm"
+    }
+  },
+  "financial": {
+    "releaseKeysChanged": 0,
+    "missing": [
+      "KLAC"
+    ],
+    "note": "Version checks from persisted original engine; no new financial release substituted/backfilled."
+  },
+  "performance": {
+    "run": "51421368153-1",
+    "at": "2026-12-23T19:40:38.935830Z",
+    "strategyThrough": "2026-12-22",
+    "etfThrough": "2026-12-07",
+    "etfBatch": "etf-4bce1843442ad5cc",
+    "etfStatus": "VALIDATION_FAILED",
+    "error": "ETF research batch mismatch",
+    "archivedInputThrough": "2026-12-22",
+    "archivedInputStatus": "PARTIAL_DATA",
+    "archivedInputMissingLatestPrices": 14,
+    "targetSessionInputExists": false
+  },
+  "privateAnonymized": {
+    "savedPublicationChecksumVerified": true,
+    "revision": "1c172c0daad2ca90",
+    "generatedAt": "2026-12-23T22:23:42.765506+00:00",
+    "valuationDate": "2026-12-23",
+    "uniqueUSPositions": 11,
+    "priceStage": "COMPLETE",
+    "financialVersionStage": "COMPLETE",
+    "fundingStage": "COMPLETE",
+    "writes": 0
+  },
+  "writes": {
+    "sheets": 0,
+    "private": 0,
+    "nav": 0,
+    "program": 0,
+    "schedules": 0,
+    "otherMarket": 0
+  }
+}
