@@ -321,8 +321,77 @@
     "otherMarket": 0
   },
   "ui": {
-    "bank": "unverified_live_display",
-    "private": "unverified_signed_in_display",
-    "sourcePublicationVerified": true
+    "checkedAt": "2026-12-23 23:08:41 UTC",
+    "bank": {
+      "url": "https://growth-observatory-bank.streamlit.app/",
+      "market": "US",
+      "date": "2026-12-23",
+      "source": "Google Sheets",
+      "batch": "v29-c835a43eaea51b69",
+      "githubSheets": "MATCHED",
+      "coverageText": "86 successful, 2 retained ETSY/SITM",
+      "funding": "non_red",
+      "candidateCount": 43,
+      "visibleTop10": [
+        "MU",
+        "WDC",
+        "NVDA",
+        "STX",
+        "AVGO",
+        "APP",
+        "VIAV",
+        "LITE",
+        "ADI",
+        "MKSI"
+      ]
+    },
+    "private": {
+      "url": "https://growth-portfolio-private-v1.onrender.com/",
+      "pageTitle": "我的投資組合｜私人版",
+      "state": "Google sign-in required; signed-in UI not read. Authorized persisted Sheets US holdings and NAV verified separately."
+    }
+  },
+  "strategyA": {
+    "source": "shared/candidates.py + shared/three_report_entry.py current main; buy_ready stock gate, not account orders",
+    "eligibleCount": 43,
+    "previousEligibleCount": 44,
+    "currentTop10": [
+      "MU",
+      "WDC",
+      "NVDA",
+      "STX",
+      "AVGO",
+      "APP",
+      "VIAV",
+      "LITE",
+      "ADI",
+      "MKSI"
+    ],
+    "previousTop10": [
+      "MU",
+      "WDC",
+      "NVDA",
+      "STX",
+      "AVGO",
+      "APP",
+      "LITE",
+      "VIAV",
+      "ADI",
+      "NTAP"
+    ],
+    "enteredTop10": [
+      "MKSI"
+    ],
+    "leftTop10": [
+      "NTAP"
+    ],
+    "GEN": {
+      "researchRank": 10,
+      "newEntry": "blocked",
+      "reason": "TTM revenue growth 27.0648% -> 20.1561% -> 16.8791%; successive declines >=10 percentage points",
+      "isNewFinancialVersion": false,
+      "existingPositionExitTriggered": false
+    },
+    "reductionReason": "ETSY missing target-session validated bar; quarantine is not a strategy sell"
   }
 }

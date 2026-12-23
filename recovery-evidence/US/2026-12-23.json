@@ -165,7 +165,7 @@
     "allSheetPartsUnchanged": true,
     "marketDate": "2026-12-23",
     "verifiedAt": "2026-12-23 23:05:46 UTC",
-    "websiteSourceState": "Configured sources verified; live signed-in UI not rendered"
+    "websiteSourceState": "Bank live UI confirms current exact batch and GitHub/Sheets match; private public login page reachable"
   },
   "retryEvidence": {
     "pipelineLastExecutedAt": "2026-12-23T22:26:19.474731Z",
@@ -174,5 +174,79 @@
     "additionalExecutedRetriesFound": false,
     "githubLatestPerformanceRun": "51421368153-1",
     "githubCompletedAt": "2026-12-23T19:40:38.935830Z"
+  },
+  "strategyA": {
+    "source": "shared/candidates.py + shared/three_report_entry.py current main; buy_ready stock gate, not account orders",
+    "eligibleCount": 43,
+    "previousEligibleCount": 44,
+    "currentTop10": [
+      "MU",
+      "WDC",
+      "NVDA",
+      "STX",
+      "AVGO",
+      "APP",
+      "VIAV",
+      "LITE",
+      "ADI",
+      "MKSI"
+    ],
+    "previousTop10": [
+      "MU",
+      "WDC",
+      "NVDA",
+      "STX",
+      "AVGO",
+      "APP",
+      "LITE",
+      "VIAV",
+      "ADI",
+      "NTAP"
+    ],
+    "enteredTop10": [
+      "MKSI"
+    ],
+    "leftTop10": [
+      "NTAP"
+    ],
+    "GEN": {
+      "researchRank": 10,
+      "newEntry": "blocked",
+      "reason": "TTM revenue growth 27.0648% -> 20.1561% -> 16.8791%; successive declines >=10 percentage points",
+      "isNewFinancialVersion": false,
+      "existingPositionExitTriggered": false
+    },
+    "reductionReason": "ETSY missing target-session validated bar; quarantine is not a strategy sell"
+  },
+  "ui": {
+    "checkedAt": "2026-12-23 23:08:41 UTC",
+    "bank": {
+      "url": "https://growth-observatory-bank.streamlit.app/",
+      "market": "US",
+      "date": "2026-12-23",
+      "source": "Google Sheets",
+      "batch": "v29-c835a43eaea51b69",
+      "githubSheets": "MATCHED",
+      "coverageText": "86 successful, 2 retained ETSY/SITM",
+      "funding": "non_red",
+      "candidateCount": 43,
+      "visibleTop10": [
+        "MU",
+        "WDC",
+        "NVDA",
+        "STX",
+        "AVGO",
+        "APP",
+        "VIAV",
+        "LITE",
+        "ADI",
+        "MKSI"
+      ]
+    },
+    "private": {
+      "url": "https://growth-portfolio-private-v1.onrender.com/",
+      "pageTitle": "我的投資組合｜私人版",
+      "state": "Google sign-in required; signed-in UI not read. Authorized persisted Sheets US holdings and NAV verified separately."
+    }
   }
 }
