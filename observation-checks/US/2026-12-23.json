@@ -1,0 +1,328 @@
+{
+  "schema": 1,
+  "market": "US",
+  "day": "2026-12-23",
+  "at": "2026-12-23 23:05:46 UTC",
+  "status": "PARTIAL",
+  "beforeBatch": "v29-c835a43eaea51b69",
+  "afterBatch": "v29-c835a43eaea51b69",
+  "sourceChecksum": "cab17f1136ad9a1c7038404d1eeeb0153bc51e35d1471e401f70b5feb4e32602",
+  "envelope": {
+    "parts": 14,
+    "countVerified": true,
+    "sha256Verified": true
+  },
+  "coverage": {
+    "status": "PARTIAL",
+    "day": "2026-12-23",
+    "expected": 89,
+    "updated": 86,
+    "inactive": 1,
+    "retained": 2,
+    "affected": [
+      "ETSY",
+      "SITM"
+    ],
+    "lastCompleteDate": "2026-12-04"
+  },
+  "sourceVersions": {
+    "bankCodeBlob": "e4268809af3e5b6d98f6553291573b64c1fd430f",
+    "privateSourceBlob": "caa9b32905a0d1ef22c0772c1608b60b7d0de62d",
+    "privateLiveCommit": "b5c4fbf90752233fa9f2b8d344c6af1125006ff9"
+  },
+  "financialVersionsChanged": [],
+  "top": [
+    {
+      "symbol": "MU",
+      "rank": 1,
+      "industry": "semiconductor",
+      "date": "2026-12-23"
+    },
+    {
+      "symbol": "WDC",
+      "rank": 2,
+      "industry": "hardware",
+      "date": "2026-12-23"
+    },
+    {
+      "symbol": "NVDA",
+      "rank": 3,
+      "industry": "semiconductor",
+      "date": "2026-12-23"
+    },
+    {
+      "symbol": "STX",
+      "rank": 4,
+      "industry": "hardware",
+      "date": "2026-12-23"
+    },
+    {
+      "symbol": "AVGO",
+      "rank": 5,
+      "industry": "semiconductor",
+      "date": "2026-12-23"
+    },
+    {
+      "symbol": "APP",
+      "rank": 6,
+      "industry": "internet",
+      "date": "2026-12-23"
+    },
+    {
+      "symbol": "VIAV",
+      "rank": 7,
+      "industry": "network",
+      "date": "2026-12-23"
+    },
+    {
+      "symbol": "LITE",
+      "rank": 8,
+      "industry": "network",
+      "date": "2026-12-23"
+    },
+    {
+      "symbol": "ADI",
+      "rank": 9,
+      "industry": "semiconductor",
+      "date": "2026-12-23"
+    },
+    {
+      "symbol": "GEN",
+      "rank": 10,
+      "industry": "security",
+      "date": "2026-12-23"
+    }
+  ],
+  "strategyChanges": [
+    {
+      "symbol": "EBAY",
+      "before": {
+        "fundamental": true,
+        "filingVerified": true,
+        "funding": true,
+        "tradable": true,
+        "divergence": false,
+        "fresh": true,
+        "primary": true,
+        "buy_hold": false,
+        "reasons": [],
+        "fundamentalReasons": []
+      },
+      "after": {
+        "fundamental": true,
+        "filingVerified": true,
+        "funding": true,
+        "tradable": true,
+        "divergence": true,
+        "fresh": true,
+        "primary": true,
+        "buy_hold": true,
+        "reasons": [],
+        "fundamentalReasons": []
+      }
+    },
+    {
+      "symbol": "ETSY",
+      "before": {
+        "fundamental": true,
+        "filingVerified": true,
+        "funding": true,
+        "tradable": true,
+        "divergence": false,
+        "fresh": true,
+        "primary": true,
+        "buy_hold": false,
+        "reasons": [],
+        "fundamentalReasons": []
+      },
+      "after": {
+        "fundamental": true,
+        "filingVerified": true,
+        "funding": true,
+        "tradable": true,
+        "divergence": false,
+        "fresh": false,
+        "primary": false,
+        "buy_hold": false,
+        "reasons": [
+          "資料待更新或來源異常"
+        ],
+        "fundamentalReasons": []
+      }
+    }
+  ],
+  "macro": {
+    "status": "vintage_verified",
+    "ruleVersion": "grouped-2of3-20261111-tristate",
+    "liveMacroPolicy": "post-release-20261121",
+    "marketAsOf": "2026-12-23",
+    "macro_vintage_date": "2026-12-23",
+    "observedAt": "2026-12-23T22:24:08.691Z",
+    "calculatedAt": "2026-12-23T22:24:08.691Z",
+    "macro_stress": 0,
+    "legacyStress": 0,
+    "decision": "non_red",
+    "lastMarketPublishedAt": "2026-12-23T22:24:08.790Z",
+    "marketComplete": false,
+    "cpi_yoy": 0.03732507237058669,
+    "cpi_3m_annualized": 0.037200159070821304,
+    "real_yield": 2.86,
+    "real_yield_90d_change": 0.10000000000000009,
+    "fed_funds": 3.88,
+    "fed_funds_90d_change": 0.25,
+    "financial_conditions": -0.438,
+    "financial_conditions_90d_change": 0.08200000000000002,
+    "poolCheck": {
+      "schema": 1,
+      "status": "MATCHED_BASELINE",
+      "checkedAt": "2026-12-23T17:30:47.188055+00:00",
+      "verifiedAt": "2026-12-23T17:30:47.188055+00:00",
+      "attempts": 1,
+      "source": "https://raw.githubusercontent.com/monstervincentw-glitch/growth-observatory-bank/main/data/snapshot.json.gz",
+      "sourceHash": "ad05455a4dd43c04ddb49e567e9a5331198b1c96e2022006b65dc248df982a59",
+      "sourceAsOf": "2026-11-11T23:56:25.288Z",
+      "ruleReference": "performance/primary_engine/us/config.json:universe_type",
+      "scope": "原保存人工研究名單；非指數即時成分檢核",
+      "automaticMembershipEnabled": false,
+      "applied": false,
+      "currentCount": 89,
+      "sourceCount": 89,
+      "comparisonId": "e7faf69e79accac9e9c9e2b442850ac10daef179b73a1c1c91c3fc02b1fd4817",
+      "changes": [],
+      "error": null,
+      "limitation": "原回測未保存動態股票池篩選來源及移出出場規則；尚未啟用自動增刪、接入新標的或移出出場。"
+    },
+    "quoteCoverage": {
+      "status": "PARTIAL",
+      "day": "2026-12-23",
+      "expected": 89,
+      "updated": 86,
+      "inactive": 1,
+      "retained": 2,
+      "affected": [
+        "ETSY",
+        "SITM"
+      ],
+      "lastCompleteDate": "2026-12-04"
+    },
+    "dataBasis": "RESEARCH_ESTIMATED",
+    "researchEstimates": [
+      {
+        "series": "CPIAUCSL",
+        "date": "2025-10-01",
+        "value": 324.65374237023667,
+        "dataStatus": "ESTIMATED_INTERPOLATED",
+        "method": "geometric_interpolation",
+        "seasonalAdjustment": "SA",
+        "source": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=CPIAUCSL&vintage_date=2026-12-23",
+        "vintageDate": "2026-12-23",
+        "neighbours": [
+          {
+            "date": "2025-09-01",
+            "value": 324.245
+          },
+          {
+            "date": "2025-11-01",
+            "value": 325.063
+          }
+        ],
+        "neighboursAvailableAt": "2025-12-18T13:30:00Z",
+        "firstObservedAt": "2026-12-23T22:24:08.691Z",
+        "availableAt": "2026-12-23T22:24:08.691Z",
+        "usage": "LIVE_RESEARCH_ONLY_NOT_HISTORICAL_PIT"
+      }
+    ],
+    "categoryStates": {
+      "rates": 0,
+      "conditions": 0,
+      "inflation": 0
+    },
+    "scoreRange": [
+      0,
+      0
+    ],
+    "seriesMeta": {
+      "CPIAUCSL": {
+        "observationDate": "2026-11-01",
+        "vintageDate": "2026-12-23",
+        "publicationAt": null,
+        "availableBy": "2026-12-23T22:24:08.691Z",
+        "acquiredAt": "2026-12-23T22:24:08.691Z"
+      },
+      "FEDFUNDS": {
+        "observationDate": "2026-11-01",
+        "vintageDate": "2026-12-23",
+        "publicationAt": null,
+        "availableBy": "2026-12-23T22:24:08.691Z",
+        "acquiredAt": "2026-12-23T22:24:08.691Z"
+      },
+      "DFII10": {
+        "observationDate": "2026-12-22",
+        "vintageDate": "2026-12-23",
+        "publicationAt": null,
+        "availableBy": "2026-12-23T22:24:08.691Z",
+        "acquiredAt": "2026-12-23T22:24:08.691Z"
+      },
+      "NFCI": {
+        "observationDate": "2026-12-18",
+        "vintageDate": "2026-12-23",
+        "publicationAt": null,
+        "availableBy": "2026-12-23T22:24:08.691Z",
+        "acquiredAt": "2026-12-23T22:24:08.691Z"
+      }
+    },
+    "warning": null
+  },
+  "private": {
+    "revision": "1c172c0daad2ca90",
+    "priceDate": "2026-12-23",
+    "navLastDate": "2026-12-23",
+    "navMissingDays": 0,
+    "financialVersionChecksComplete": 11,
+    "newExitSignals": 0,
+    "uniquePositions": 11,
+    "checksumVerified": true
+  },
+  "performance": {
+    "run": "51421368153-1",
+    "at": "2026-12-23T19:40:38.935830Z",
+    "strategyThrough": "2026-12-22",
+    "etfThrough": "2026-12-07",
+    "etfBatch": "etf-4bce1843442ad5cc",
+    "etfStatus": "VALIDATION_FAILED",
+    "error": "ETF research batch mismatch",
+    "archivedInputThrough": "2026-12-22",
+    "archivedInputStatus": "PARTIAL_DATA",
+    "archivedInputMissingLatestPrices": 14,
+    "targetSessionInputExists": false,
+    "vgtSheets": {
+      "performanceThrough": "2026-12-07",
+      "navThrough": "2026-12-07",
+      "allThreeFormulaBatch": "etf-4bce1843442ad5cc",
+      "syncStatus": "WAITING_FOR_PERFORMANCE",
+      "syncAt": "2026-12-23T22:26:21.3865Z"
+    }
+  },
+  "recovery": {
+    "synchronizedGitBatches": 1,
+    "recoveredStockQuotes": 0,
+    "retained": [
+      "ETSY",
+      "SITM"
+    ],
+    "evidence": "recovery-evidence/US/2026-12-23.json"
+  },
+  "writes": {
+    "sheets": 0,
+    "private": 0,
+    "nav": 0,
+    "program": 0,
+    "schedules": 0,
+    "otherMarket": 0
+  },
+  "ui": {
+    "bank": "unverified_live_display",
+    "private": "unverified_signed_in_display",
+    "sourcePublicationVerified": true
+  }
+}

@@ -4,7 +4,7 @@
   "session": "2026-12-23",
   "checkedAt": "2026-12-23T23:03:30Z",
   "status": "PARTIAL",
-  "stage": "validated_before_publication",
+  "stage": "publication_readback_complete",
   "before": {
     "sheetBatch": "v29-c835a43eaea51b69",
     "gitBatch": "v29-1d29fd8678d32698"
@@ -12,7 +12,10 @@
   "after": {
     "targetGitBatch": "v29-c835a43eaea51b69",
     "quotesRecovered": 0,
-    "publicationSynchronizationBatches": 1
+    "publicationSynchronizationBatches": 1,
+    "gitBatch": "v29-c835a43eaea51b69",
+    "gitCommit": "98d520d038d967bde831d431dc53473de9ac0b22",
+    "sheetBatch": "v29-c835a43eaea51b69"
   },
   "coverage": {
     "status": "PARTIAL",
@@ -108,7 +111,14 @@
     "archivedInputThrough": "2026-12-22",
     "archivedInputStatus": "PARTIAL_DATA",
     "archivedInputMissingLatestPrices": 14,
-    "targetSessionInputExists": false
+    "targetSessionInputExists": false,
+    "vgtSheets": {
+      "performanceThrough": "2026-12-07",
+      "navThrough": "2026-12-07",
+      "allThreeFormulaBatch": "etf-4bce1843442ad5cc",
+      "syncStatus": "WAITING_FOR_PERFORMANCE",
+      "syncAt": "2026-12-23T22:26:21.3865Z"
+    }
   },
   "privateAnonymized": {
     "savedPublicationChecksumVerified": true,
@@ -128,5 +138,41 @@
     "program": 0,
     "schedules": 0,
     "otherMarket": 0
+  },
+  "readback": {
+    "files": [
+      {
+        "path": "release.json",
+        "sha": "c25ad05c435b6be8e6183553f7f5a1b4e4a7f7db",
+        "matched": true
+      },
+      {
+        "path": "attempt.json",
+        "sha": "0fee47c866cc4857e85c1274f62566ded9419341",
+        "matched": true
+      },
+      {
+        "path": "attempts.json",
+        "sha": "76567dbae3805f174e7cd130bc5af40fddcb44f2",
+        "matched": true
+      },
+      {
+        "path": "recovery-evidence/US/2026-12-23.json",
+        "sha": "20a0cfe356769e7434fee494d5730d1559d5a482",
+        "matched": true
+      }
+    ],
+    "allSheetPartsUnchanged": true,
+    "marketDate": "2026-12-23",
+    "verifiedAt": "2026-12-23 23:05:46 UTC",
+    "websiteSourceState": "Configured sources verified; live signed-in UI not rendered"
+  },
+  "retryEvidence": {
+    "pipelineLastExecutedAt": "2026-12-23T22:26:19.474731Z",
+    "pipelineAttempts": 1,
+    "renderFurtherExecutionsThrough": "2026-12-23T23:04:17.833751Z",
+    "additionalExecutedRetriesFound": false,
+    "githubLatestPerformanceRun": "51421368153-1",
+    "githubCompletedAt": "2026-12-23T19:40:38.935830Z"
   }
 }
