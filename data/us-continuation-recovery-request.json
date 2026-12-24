@@ -1,0 +1,1 @@
+{"schema":1,"market":"US","as_of_close":"2026-12-23","requests_per_phase":8,"max_phases":12,"reason":"Retained earlier-session ETSY quote incorrectly compared with current daily close; recover only original US continuation, keep corrected QQQ historical backtest separate"}

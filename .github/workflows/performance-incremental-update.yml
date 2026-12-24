@@ -67,6 +67,7 @@ jobs:
           node tests/test_research_wake.cjs
           node tests/test_private_nav_dates.cjs
           node --test tests/tw-official-close.test.mjs
+          node --test tests/us-retained-close.test.mjs tests/continuation-retained-integration.test.mjs tests/close-agreement.test.mjs tests/partial-quotes.test.mjs
       - name: Verify Taiwan close-time input recovery safeguards
         env:
           PYTHONPATH: performance:.

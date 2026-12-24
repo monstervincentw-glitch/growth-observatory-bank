@@ -7,6 +7,7 @@ import {archiveEtf} from './replay-export.mjs';
 import {envelope} from './project.mjs';
 import {reconcileClose} from './close-agreement.mjs';
 import {officialTwseQuote,confirmTaiwanBar} from './tw-official-close.mjs';
+import {staleRetainedUSQuote,confirmRetainedUSClose} from './us-retained-close.mjs';
 const [input,root,runtimePath,selectedMarkets]=process.argv.slice(2);
 const markets=selectedMarkets?JSON.parse(selectedMarkets):['US','TW'];
 if(!Array.isArray(markets)||markets.some(m=>!['US','TW'].includes(m)))throw Error('Invalid continuation market selection');
@@ -56,6 +57,12 @@ for(const market of markets){
      const result=confirmTaiwanBar(previous,s,await officialTwseQuote(root,day,s.symbol),day);
      bars=result.bars;quoteEvidence[s.symbol]={...result.audit,priorInputPath};
     }else bars=await yahoo(s.ticker,market,day);
+   }
+   if(market==='US'&&staleRetainedUSQuote(s,block.macro,day)){
+    const prices=await finmind('USStockPrice',s.symbol,s.priceDate,day);
+    const result=confirmRetainedUSClose(bars,s,prices,day,block.macro);
+    all[market][s.symbol]=result.bars;quoteEvidence[s.symbol]=result.audit;
+    return;
    }
    if((bars.at(-1)?.date!==day||Math.abs(bars.at(-1).close-s.close)/s.close>.001)&&market==='US'){
     const anchor=bars.filter(b=>b.date<day).at(-1);

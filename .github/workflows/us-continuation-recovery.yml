@@ -1,0 +1,82 @@
+name: 美股分階段續算修復
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [data/us-continuation-recovery-request.json]
+permissions:
+  contents: write
+concurrency:
+  group: verified-bank-performance
+  cancel-in-progress: false
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: pip install -r performance/requirements.txt
+      - name: Verify same-session guards and US-only recovery
+        env:
+          PYTHONPATH: performance:.
+        run: |
+          node --test tests/us-retained-close.test.mjs tests/continuation-retained-integration.test.mjs tests/close-agreement.test.mjs tests/partial-quotes.test.mjs
+          python -m unittest discover -s tests -p test_us_continuation_recovery.py -v
+          python -m unittest discover -s tests -p test_continuation_sync.py -v
+      - name: Load current source and performance checkpoints
+        run: |
+          git fetch --depth=1 origin refs/heads/research-data:refs/remotes/origin/research-data refs/heads/performance-data:refs/remotes/origin/performance-data
+          git worktree add --detach /tmp/research-data origin/research-data
+          git worktree add --detach /tmp/performance-data origin/performance-data
+      - name: Recover US in bounded phases and preserve checkpoints
+        id: recover
+        continue-on-error: true
+        env:
+          PYTHONPATH: performance:.
+        run: python performance/us_continuation_recovery.py /tmp/research-data /tmp/performance-data --run "us-recovery-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+      - name: Verify Taiwan bytes and publish saved US progress
+        if: always() && (steps.recover.outcome == 'success' || steps.recover.outcome == 'failure')
+        env:
+          PYTHONPATH: performance:.
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from us_continuation_recovery import taiwan_files
+          guard=json.loads(Path('/tmp/research-data/us-continuation-recovery/tw-guard.json').read_text())
+          assert taiwan_files(Path('/tmp/research-data'))==guard['inputs']
+          assert taiwan_files(Path('/tmp/performance-data'))==guard['outputs']
+          PY
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C /tmp/research-data add financial-versions/US.json continuation-runtime.json.gz continuation-quotes.json observed-primary-inputs/US us-continuation-recovery
+          if ! git -C /tmp/research-data diff --cached --quiet; then
+            git -C /tmp/research-data commit -m "Save bounded US recovery ${GITHUB_RUN_ID}"
+            git -C /tmp/research-data pull --rebase origin research-data
+            git -C /tmp/research-data push origin HEAD:refs/heads/research-data
+          fi
+          git -C /tmp/performance-data add --all
+          if ! git -C /tmp/performance-data diff --cached --quiet; then
+            git -C /tmp/performance-data commit -m "Publish verified US recovery ${GITHUB_RUN_ID}"
+            git -C /tmp/performance-data pull --rebase origin performance-data
+            git -C /tmp/performance-data push origin HEAD:refs/heads/performance-data
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: us-recovery-status
+          path: |
+            /tmp/research-data/us-continuation-recovery/result.json
+            /tmp/research-data/us-continuation-recovery/request-log.json
+          retention-days: 30
+      - name: Surface incomplete recovery after saving progress
+        if: steps.recover.outcome == 'failure'
+        run: exit 1
