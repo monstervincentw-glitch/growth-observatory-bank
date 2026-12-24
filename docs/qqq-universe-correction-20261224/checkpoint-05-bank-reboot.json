@@ -1,0 +1,73 @@
+{
+  "status": "VERIFIED_US_SELECTION",
+  "sheet_batch": "v29-dcd350d162b7d73f",
+  "sheet_checksum": "24b73184ca2c14227426ebe0d5d88594ece59b3ebe996d9b1a894c1acc46483d",
+  "github_batch": "v29-cf8bb079edc7b724",
+  "github_checksum": "cf8bb079edc7b7244a35ed0e8539834cb5cd7ac6d2fa7be8a1adceb883a43578",
+  "github_commit": "dcd2dcc6ae17874e5e768898063d5e80e5784e92",
+  "us_blocks_identical": true,
+  "full_bundles_identical": false,
+  "difference_note": "Sheets has a newer TW publication; the US research block is identical. No TW data changed by this verification.",
+  "qqq_equities": 101,
+  "observed_qqq": 38,
+  "outside_tracking": 51,
+  "ranked": 29,
+  "ranked_outside": [],
+  "buy_ready": 28,
+  "buy_ready_outside": [],
+  "main_rows": 64,
+  "exit_watch": 36,
+  "partial_quotes": {
+    "status": "PARTIAL",
+    "day": "2026-12-23",
+    "expected": 89,
+    "updated": 86,
+    "inactive": 1,
+    "retained": 2,
+    "affected": [
+      "ETSY",
+      "SITM"
+    ],
+    "lastCompleteDate": "2026-12-04"
+  },
+  "partial_quotes_all_outside_qqq": true,
+  "us_health": {
+    "date": "2026-12-23",
+    "stale": false,
+    "reason": "部分更新，待補行情：ETSY、SITM",
+    "lastSuccessAt": "2026-12-24T02:44:40.338Z",
+    "expected": 89,
+    "succeeded": null,
+    "failed": null,
+    "notAttempted": null,
+    "attemptStatus": "published",
+    "affected": [],
+    "marketWide": false,
+    "errors": [],
+    "usable": true,
+    "financialIncomplete": 1,
+    "filingPending": 0,
+    "macro": "vintage_verified"
+  },
+  "qqq_history_validated": false,
+  "bank_owner_login_confirmed": true,
+  "bank_reboot_confirmed": true,
+  "verified_at": "2026-12-24T18:13:34.645698+08:00",
+  "ui_pool_counts_verified": true,
+  "ui_historical_disclaimer_verified": true,
+  "source_calls_for_quotes_or_financials": 0,
+  "presentation_changes": [
+    "Usable partial publication shows its actual partial-price reason, not unverified-market wording",
+    "Displayed-batch versus Sheets check is no longer labelled as a GitHub comparison",
+    "Missing macro data keeps an explicit visible warning"
+  ],
+  "tests": {
+    "passed": 24,
+    "suite": [
+      "test_bank_funding_visibility",
+      "test_market_observation",
+      "test_qqq_selection",
+      "test_qqq_pool"
+    ]
+  }
+}

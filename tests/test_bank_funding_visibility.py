@@ -19,7 +19,7 @@ class FundingVisibilityTests(unittest.TestCase):
         self.assertNotIn("funding_dashboard(", shell)
         market_page = self.app.split("def market_page():", 1)[1].split("def advisor_page():", 1)[0]
         self.assertLess(market_page.index('funding_dashboard(data["markets"][market]["macro"])'),
-                        market_page.index("update_status(state,quote)"))
+                        market_page.index("update_status("))
         self.assertLess(market_page.index('funding_dashboard(data["markets"][market]["macro"])'),
                         market_page.index("markets(market, block,"))
         self.assertEqual(self.app.count("funding_dashboard("), 1)
