@@ -82,7 +82,7 @@ def audit_qqq(snapshot,instant,loader=None,ticker_loader=None):
     block['macro']['researchPool']=pool
     block['macro']['poolCheck']={'schema':1,'status':'SOURCE_FAILED' if pool['sourceError'] else 'QQQ_SYNCED',
         'checkedAt':instant,'verifiedAt':pool.get('verifiedAt'),'source':SOURCE,'sourceAsOf':pool.get('sourceAsOf'),
-        'scope':'原研究池＋QQQ 股票；保留既有名單','automaticMembershipEnabled':True,'applied':not bool(pool['sourceError']),
+        'ruleReference':'shared/qqq_pool.py:baseline-plus-qqq-v1','scope':'原研究池＋QQQ 股票；保留既有名單','automaticMembershipEnabled':True,'applied':not bool(pool['sourceError']),
         'currentCount':len(base)+len(pool['members']),'sourceCount':len(pool.get('latestQQQSymbols',[])),
         'changes':[],'limitation':'新標的依首次觀測後的交易日參與選股；資料不足不產生買入訊號。'}
     result['generatedAt']=instant
