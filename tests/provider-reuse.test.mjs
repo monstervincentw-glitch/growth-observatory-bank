@@ -34,3 +34,13 @@ test('HTTP 402 opens the FinMind host circuit before another instrument request'
     assert.equal(calls,1);
   }finally{globalThis.fetch=original;}
 });
+
+test('verified same-close US live financials reuse the completed observation without reacquiring sources',async()=>{
+ const original=globalThis.fetch;let calls=0;
+ globalThis.fetch=async()=>{calls++;throw Error('unnecessary repeated source request');};
+ try{
+  const us={...stock,market:'US',symbol:'AAPL',ticker:'AAPL',benchmark:'QQQ',financial:{...stock.financial,date_basis:'LIVE_OBSERVED_SEC'}};
+  const result=await refreshInstrument(us,{market:'US',cutoff:day,benchmarks:{QQQ:bars},liveFinancial:true});
+  assert.equal(calls,0);assert.equal(result.close,us.close);assert.equal(result.financialObservedAt,us.financialObservedAt);
+ }finally{globalThis.fetch=original;}
+});
