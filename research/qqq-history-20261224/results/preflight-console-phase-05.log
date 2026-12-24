@@ -1,0 +1,72 @@
+{
+  "status": "BLOCKED_INPUT_GAPS",
+  "performance_emitted": false,
+  "candidate_basis": "NDX reconstruction; QQQ ETF implementation dates unverified",
+  "start": "2006-01-01",
+  "requested_through": "2026-12-23",
+  "audited_sessions": 5277,
+  "last_audited_session": "2026-12-23",
+  "membership_intervals": 156,
+  "change_events": 135,
+  "unique_historical_symbols": 300,
+  "membership_errors": [],
+  "official_event_checks_passed": 7,
+  "official_event_checks_total": 7,
+  "current_qqq_comparison": {
+    "date": "2026-12-22",
+    "candidate_lines": 101,
+    "qqq_equity_lines": 101,
+    "candidate_only": [],
+    "qqq_only": []
+  },
+  "symbols_without_any_price_file": 180,
+  "symbols_without_complete_financial_events": 203,
+  "member_sessions_missing_quotes": 257934,
+  "total_member_sessions": 536129,
+  "audit_external_requests": 0,
+  "session_calendar": {
+    "source": "exchange_calendars installed XNYS",
+    "version": "4.13.2"
+  },
+  "blockers": [
+    "Exact historical QQQ holdings and implementation dates remain unverified",
+    "Price and financial coverage gaps cannot be treated as disqualification",
+    "Historical ticker-to-security lineage is not verified",
+    "No current constituents may be backfilled into past membership",
+    "Unstructured early filing extractions outside the 17 flagged rows need separate validation",
+    "Archived +2-day filing clock is not yet reconciled to current announcement-time three-report rules"
+  ],
+  "next_steps": [
+    "Resolve missing symbols by issuer/security ID, including delisted companies",
+    "Acquire only missing input periods with a request ledger"
+  ],
+  "stage_public_data_requests": {
+    "price": 71,
+    "financial": 62,
+    "macro": 0,
+    "identity": 1
+  },
+  "offline_financial_rebuild": {
+    "status": "OFFLINE_REBUILD_COMPLETE",
+    "symbols": 89,
+    "event_rows": 5785,
+    "complete_event_rows": 3810,
+    "validation_status": "REBUILT_WITH_17_SOURCE_CONFLICTS_REQUIRING_REVIEW",
+    "conflict_rows": 17
+  },
+  "early_financial_conflict_resolution": {
+    "status": "PASS",
+    "symbols": 89,
+    "remaining_cross_check_conflicts": 0,
+    "event_files_byte_identical": false,
+    "changed_event_files": [
+      "TSLA.csv",
+      "TTWO.csv"
+    ],
+    "network_requests": 0,
+    "original_parsed_preserved": true,
+    "explanation": "The 17 parser conflicts are resolved by same-filing official facts. Two CSV files differed in serialization bytes; parsed numeric and text fields are identical to independently regenerated original inputs.",
+    "changed_event_files_numerically_and_textually_equivalent": true,
+    "roundtrip_check": "early-rebuild-roundtrip-check.json"
+  }
+}

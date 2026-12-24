@@ -1,0 +1,33 @@
+{
+  "file_name": "QQQ_Historical_Inputs_Batch04_20261224.zip",
+  "file_size_bytes": 12743,
+  "sha256": "295ff284fa32f40bbdef6641b452adc1f1d3e92f1213ef8175b485cad767b536",
+  "phase": "05_MISSING_CLOSE_QUOTE_DELTAS",
+  "requires_overlay_in_order": [
+    "QQQ_Historical_Inputs_Batch01_20261224.zip",
+    "QQQ_Historical_Inputs_Batch02_20261224.zip",
+    "QQQ_Historical_Inputs_Batch03_20261224.zip"
+  ],
+  "new_or_changed_files": 16,
+  "full_cache_files": 332,
+  "files": {
+    "quote-deltas/2026-12-23/MRNA_chart.json.meta.json": "b8f38c76f7fcec97d2a95e4a6626146e6c05393e7113bfd2bcab206570f27aff",
+    "quote-deltas/2026-12-23/PDD_chart.json.meta.json": "864daa5f199827f77090677d858f724c449005f3e1a0fca1215be6fa5d703cc4",
+    "quote-deltas/2026-12-23/CEG_chart.json": "deed0e9653bbe7f7adee75448ad94002e41c710d01839e00c34e1379f034d285",
+    "quote-deltas/2026-12-23/DASH_chart.json.meta.json": "99ee656795db21b05aa845d501e7d84f1d5f471050209fc5eba852f09defa549",
+    "quote-deltas/2026-12-23/GEHC_chart.json.meta.json": "7984d0da153a3a0a188d921d194b30d2d7528cd8d8dc23996ebbd626515c0e3e",
+    "quote-deltas/2026-12-23/FANG_chart.json": "93f4436608f3555995d509d89395650d61cf96d7f3e04f269f14d0191cc2cc5c",
+    "quote-deltas/2026-12-23/MRNA_chart.json": "f9010338bbac05608b3935f052ff7ded9871b463d695d1f641027220830df026",
+    "quote-deltas/2026-12-23/CEG_chart.json.meta.json": "d3e5560659306fad82b42ff7bb83cccdfacea3e6e3f46b008253e89a87ac7d27",
+    "quote-deltas/2026-12-23/ABNB_chart.json.meta.json": "b289b913230329bcc95218d0589fc016750f5f945d017eeaeee447f74070bb5b",
+    "quote-deltas/2026-12-23/FANG_chart.json.meta.json": "a4d2fea422693a4ace75a43c945495b9ed54ce1ae8f447652d3f583caae2815d",
+    "quote-deltas/2026-12-23/GEHC_chart.json": "6a4371692287759aeecd9caff3ed94030352b29ba50e20b5bd50bb38a7e27e10",
+    "quote-deltas/2026-12-23/DASH_chart.json": "801fca42b58b1db2c567c83c4155ef677262414f2c6122e1aebf9192f51d5997",
+    "quote-deltas/2026-12-23/ABNB_chart.json": "4140a60843c211c2f0967b1f790af65e19de1ea05f3ae680e2558e4791b6d68e",
+    "quote-deltas/2026-12-23/PDD_chart.json": "5838a9efcc3d66617a765230c11a8fbff6564108d5cdc1a9a00e050bce4d1615",
+    "quote-deltas/2026-12-23/PYPL_chart.json": "dfc17b654aa1273145a268caefa2c7d0d392c96c410871d9c47b9be6476938e8",
+    "quote-deltas/2026-12-23/PYPL_chart.json.meta.json": "43279a4a1af9d349eb07c7a0c3ee09a88b5717972adcff793e6d8d52a9370b94"
+  },
+  "session": "2026-12-23",
+  "scope": "SINGLE_SESSION_RAW_RESEARCH_QUOTES_NOT_FORMAL_ADMISSION_OR_ADJUSTED_HISTORY_STITCH"
+}

@@ -133,6 +133,7 @@ def prices(inputs,asof,symbols,windows):
 
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('inputs',type=Path);parser.add_argument('release',type=Path)
+    parser.add_argument('--phase',choices=['04','05'],default='04')
     args=parser.parse_args();inputs=args.inputs.resolve();release=json.loads(args.release.read_bytes())
     sys.addaudithook(offline)
     block=release['snapshot']['markets']['US'];asof=block['macro']['marketAsOf']
@@ -245,7 +246,7 @@ def main():
     with (out/(name+'.csv')).open('w',encoding='utf-8-sig',newline='') as stream:
         writer=csv.DictWriter(stream,fieldnames=list(report[0]));writer.writeheader();writer.writerows(report)
     states={s:details[s]['audit'] for s in current}
-    summary={'phase':'04_OFFLINE_FINANCIAL_AUDIT_COMPLETE','as_of_close':asof,
+    summary={'phase':args.phase+'_OFFLINE_FINANCIAL_AUDIT_COMPLETE','as_of_close':asof,
              'membership_as_of':official['effectiveBusinessDate'],'rows':len(report),
              'matched_issuer_facts':sum(v is not None for v in states.values()),
              'fields_complete_at_close':sum(bool(v and v['fields_complete']) for v in states.values()),
@@ -270,11 +271,12 @@ def main():
                               'ifrs_adapter':hashlib.sha256((ROOT/'ifrs_adapter.py').read_bytes()).hexdigest(),
                               'freshness_rule_reference':hashlib.sha256((ROOT.parents[1]/'engine/rules.ts').read_bytes()).hexdigest()}}
     (out/(name+'.json')).write_text(json.dumps(clean({'summary':summary,'securities':details}),ensure_ascii=False,indent=2,allow_nan=False)+'\n')
-    with (out/'phase-04-followup-queue.csv').open('w',encoding='utf-8-sig',newline='') as stream:
+    with (out/f'phase-{args.phase}-followup-queue.csv').open('w',encoding='utf-8-sig',newline='') as stream:
         writer=csv.DictWriter(stream,fieldnames=['symbol','category','target_period','source_to_check','reason',
                                                'requests_executed','formal_admission_approved'])
         writer.writeheader();writer.writerows(followup)
-    (out/'phase-04-summary.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2)+'\n')
+    summary_name='phase-04-summary.json' if args.phase=='04' else f'phase-{args.phase}-audit-summary.json'
+    (out/summary_name).write_text(json.dumps(summary,ensure_ascii=False,indent=2)+'\n')
     print(json.dumps(summary,ensure_ascii=False,indent=2))
 
 if __name__=='__main__':main()

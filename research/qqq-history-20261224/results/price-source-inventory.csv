@@ -483,4 +483,12 @@ TRI,public-missing-prices/TRI_chart.json,2003-01-02,2026-12-23,6033
 VRTX,public-missing-prices/VRTX_chart.json,2003-01-02,2026-12-23,6033
 WMT,public-missing-prices/WMT_chart.json,2003-01-02,2026-12-23,6033
 XEL,public-missing-prices/XEL_chart.json,2003-01-02,2026-12-23,6033
+ABNB,public-missing-prices/quote-deltas/2026-12-23/ABNB_chart.json,2026-12-23,2026-12-23,1
+CEG,public-missing-prices/quote-deltas/2026-12-23/CEG_chart.json,2026-12-23,2026-12-23,1
+DASH,public-missing-prices/quote-deltas/2026-12-23/DASH_chart.json,2026-12-23,2026-12-23,1
+FANG,public-missing-prices/quote-deltas/2026-12-23/FANG_chart.json,2026-12-23,2026-12-23,1
+GEHC,public-missing-prices/quote-deltas/2026-12-23/GEHC_chart.json,2026-12-23,2026-12-23,1
+MRNA,public-missing-prices/quote-deltas/2026-12-23/MRNA_chart.json,2026-12-23,2026-12-23,1
+PDD,public-missing-prices/quote-deltas/2026-12-23/PDD_chart.json,2026-12-23,2026-12-23,1
+PYPL,public-missing-prices/quote-deltas/2026-12-23/PYPL_chart.json,2026-12-23,2026-12-23,1
 QQQ,roundtrip-baseline-check/data/raw/QQQ_chart.json,2003-01-02,2026-11-04,5999

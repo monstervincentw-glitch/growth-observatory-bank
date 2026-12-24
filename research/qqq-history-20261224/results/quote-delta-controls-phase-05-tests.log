@@ -1,0 +1,12 @@
+test_complete_audit_causes_no_queries (test_quote_deltas.QuoteDeltaTests.test_complete_audit_causes_no_queries) ... ok
+test_hard_budget_defers_other_symbols (test_quote_deltas.QuoteDeltaTests.test_hard_budget_defers_other_symbols) ... ok
+test_over_eight_missing_members_fails_before_network (test_quote_deltas.QuoteDeltaTests.test_over_eight_missing_members_fails_before_network) ... ok
+test_rate_limit_stops_provider_and_is_not_retried (test_quote_deltas.QuoteDeltaTests.test_rate_limit_stops_provider_and_is_not_retried) ... ok
+test_rejected_body_is_preserved_and_not_added_to_history (test_quote_deltas.QuoteDeltaTests.test_rejected_body_is_preserved_and_not_added_to_history) ... ok
+test_success_is_one_session_and_rerun_is_zero_requests (test_quote_deltas.QuoteDeltaTests.test_success_is_one_session_and_rerun_is_zero_requests) ... ok
+test_wrong_session_currency_symbol_and_incomplete_ohlcv_rejected (test_quote_deltas.QuoteDeltaTests.test_wrong_session_currency_symbol_and_incomplete_ohlcv_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 2.353s
+
+OK

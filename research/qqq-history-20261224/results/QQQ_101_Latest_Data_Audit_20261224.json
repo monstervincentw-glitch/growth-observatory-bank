@@ -1,18 +1,18 @@
 {
   "summary": {
-    "phase": "04_OFFLINE_FINANCIAL_AUDIT_COMPLETE",
+    "phase": "05_OFFLINE_FINANCIAL_AUDIT_COMPLETE",
     "as_of_close": "2026-12-23",
     "membership_as_of": "2026-12-22",
     "rows": 101,
     "matched_issuer_facts": 101,
     "fields_complete_at_close": 76,
     "fields_and_age_ok_at_close": 74,
-    "price_cache_at_close": 55,
-    "price_cache_behind_close": 46,
+    "price_cache_at_close": 63,
+    "price_cache_behind_close": 38,
     "saved_formal_quote_reusable": 38,
-    "saved_close_quote_available": 93,
-    "saved_close_quote_missing": 8,
-    "fields_age_and_price_cache_ok": 36,
+    "saved_close_quote_available": 101,
+    "saved_close_quote_missing": 0,
+    "fields_age_and_price_cache_ok": 40,
     "formally_observed": 38,
     "pending_formal_onboarding": 63,
     "formal_entries_changed": 0,
@@ -163,13 +163,13 @@
         "fields_and_age_ok": false
       },
       "price_cache": {
-        "latest": "2026-12-22",
-        "sessions": 1515
+        "latest": "2026-12-23",
+        "sessions": 1516
       },
       "formal_admission_changed": false,
       "pending_formal": true,
       "saved_formal_quote_available": false,
-      "saved_close_quote_available": false
+      "saved_close_quote_available": true
     },
     "ADBE": {
       "selection": "US_Primary_PIT_Study_2006_2026/engine_verified/data/raw/ADBE_facts.json",
@@ -1565,13 +1565,13 @@
         "fields_and_age_ok": true
       },
       "price_cache": {
-        "latest": "2026-12-22",
-        "sessions": 1237
+        "latest": "2026-12-23",
+        "sessions": 1238
       },
       "formal_admission_changed": false,
       "pending_formal": true,
       "saved_formal_quote_available": false,
-      "saved_close_quote_available": false
+      "saved_close_quote_available": true
     },
     "CMCSA": {
       "selection": "public-missing-prices/CMCSA_facts.json",
@@ -2109,13 +2109,13 @@
         "fields_and_age_ok": false
       },
       "price_cache": {
-        "latest": "2026-12-22",
-        "sessions": 1516
+        "latest": "2026-12-23",
+        "sessions": 1517
       },
       "formal_admission_changed": false,
       "pending_formal": true,
       "saved_formal_quote_available": false,
-      "saved_close_quote_available": false
+      "saved_close_quote_available": true
     },
     "DDOG": {
       "selection": "Growth_Backtest_2016_2026_Reproducible/growth_backtest_2016_2026/us/data/raw/DDOG_facts.json",
@@ -2312,13 +2312,13 @@
         "fields_and_age_ok": true
       },
       "price_cache": {
-        "latest": "2026-12-22",
-        "sessions": 3568
+        "latest": "2026-12-23",
+        "sessions": 3569
       },
       "formal_admission_changed": false,
       "pending_formal": true,
       "saved_formal_quote_available": false,
-      "saved_close_quote_available": false
+      "saved_close_quote_available": true
     },
     "FAST": {
       "selection": "public-missing-prices/FAST_facts.json",
@@ -2584,13 +2584,13 @@
         "fields_and_age_ok": false
       },
       "price_cache": {
-        "latest": "2026-12-22",
-        "sessions": 1008
+        "latest": "2026-12-23",
+        "sessions": 1009
       },
       "formal_admission_changed": false,
       "pending_formal": true,
       "saved_formal_quote_available": false,
-      "saved_close_quote_available": false
+      "saved_close_quote_available": true
     },
     "GILD": {
       "selection": "public-missing-prices/GILD_facts.json",
@@ -4263,13 +4263,13 @@
         "fields_and_age_ok": true
       },
       "price_cache": {
-        "latest": "2026-12-22",
-        "sessions": 2021
+        "latest": "2026-12-23",
+        "sessions": 2022
       },
       "formal_admission_changed": false,
       "pending_formal": true,
       "saved_formal_quote_available": false,
-      "saved_close_quote_available": false
+      "saved_close_quote_available": true
     },
     "MRVL": {
       "selection": "Growth_Backtest_2016_2026_Reproducible/growth_backtest_2016_2026/us/data/raw/MRVL_facts.json",
@@ -5128,13 +5128,13 @@
         "fields_and_age_ok": false
       },
       "price_cache": {
-        "latest": "2026-12-22",
-        "sessions": 2114
+        "latest": "2026-12-23",
+        "sessions": 2115
       },
       "formal_admission_changed": false,
       "pending_formal": true,
       "saved_formal_quote_available": false,
-      "saved_close_quote_available": false
+      "saved_close_quote_available": true
     },
     "PEP": {
       "selection": "public-missing-prices/PEP_facts.json",
@@ -5332,13 +5332,13 @@
         "fields_and_age_ok": true
       },
       "price_cache": {
-        "latest": "2026-12-22",
-        "sessions": 2885
+        "latest": "2026-12-23",
+        "sessions": 2886
       },
       "formal_admission_changed": false,
       "pending_formal": true,
       "saved_formal_quote_available": false,
-      "saved_close_quote_available": false
+      "saved_close_quote_available": true
     },
     "QCOM": {
       "selection": "US_Primary_PIT_Study_2006_2026/engine_verified/data/raw/QCOM_facts.json",

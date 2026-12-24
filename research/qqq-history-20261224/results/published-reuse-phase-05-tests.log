@@ -1,0 +1,10 @@
+test_equal_or_older_period_does_not_replace_raw_data (test_published_financials.PublishedReuseTests.test_equal_or_older_period_does_not_replace_raw_data) ... ok
+test_future_period_and_event_day_are_rejected (test_published_financials.PublishedReuseTests.test_future_period_and_event_day_are_rejected) ... ok
+test_new_report_cannot_be_used_before_its_filing_clock (test_published_financials.PublishedReuseTests.test_new_report_cannot_be_used_before_its_filing_clock) ... ok
+test_reuse_is_whole_object_and_does_not_fill_missing_shares (test_published_financials.PublishedReuseTests.test_reuse_is_whole_object_and_does_not_fill_missing_shares) ... ok
+test_wrong_issuer_market_currency_and_symbol_never_reused (test_published_financials.PublishedReuseTests.test_wrong_issuer_market_currency_and_symbol_never_reused) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+OK

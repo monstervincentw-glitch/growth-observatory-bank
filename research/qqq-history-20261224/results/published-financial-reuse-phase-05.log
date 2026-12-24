@@ -1,0 +1,21 @@
+{
+  "phase": "05_PUBLISHED_FINANCIAL_REUSE_REVIEW",
+  "as_of_close": "2026-12-23",
+  "rows": 101,
+  "formal_objects_reviewed": 38,
+  "newer_whole_objects_reused": 18,
+  "selected_current_fields_complete": 76,
+  "selected_current_fields_and_age_ok": 74,
+  "all_selected_filing_dates_before_pinned_clock": true,
+  "financial_provider_requests": 0,
+  "partial_field_merges": 0,
+  "source_release_sha256": "df15cec0facaaeaa9d723a818bec7b346f6e10890bd934e7627d458d2498a97a",
+  "source_audit_sha256": "efe386fc1b69fda2910733638ba963f6edc245ff8318ae18cca54a3ac989e03a",
+  "formal_admission_changed": false,
+  "historical_events_changed": false,
+  "limitations": [
+    "Published objects preserve existing missing values; no share inference",
+    "Filing+2-day review is not original announcement-time verification",
+    "Newer financial period does not mean fundamental or entry conditions passed"
+  ]
+}

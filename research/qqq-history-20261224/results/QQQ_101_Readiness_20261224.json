@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-24T19:20:05.046275+08:00",
+  "as_of": "2026-12-24T23:34:12.440816+08:00",
   "input_sha256": "df15cec0facaaeaa9d723a818bec7b346f6e10890bd934e7627d458d2498a97a",
   "official_close": "2026-12-23",
   "membership_as_of": "2026-12-22",
@@ -17,8 +17,8 @@
     "as_of_close": "2026-12-23",
     "fields_complete": 76,
     "fields_and_age_ok": 74,
-    "research_price_cache_current": 55,
-    "same_close_quote_available_from_saved_sources": 93,
+    "research_price_cache_current": 63,
+    "same_close_quote_available_from_saved_sources": 101,
     "not_entry_approval": true
   }
 }

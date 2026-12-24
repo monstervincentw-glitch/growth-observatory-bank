@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "original_cache_files_unchanged": 316,
+  "added_quote_cache_files": 16,
+  "full_cache_files": 332,
+  "candidate_financial_event_files_unchanged": 63,
+  "current_quotes_persisted": 101,
+  "provider_requests": 8,
+  "financial_provider_requests": 0,
+  "retries": 0,
+  "rate_limits": 0,
+  "test_cases_passed": 39,
+  "formal_admission_changed": false,
+  "historical_performance_emitted": false,
+  "current_view_rows": 101,
+  "newer_whole_financial_objects_reused": 18,
+  "current_data_csv_sha256": "33cc29d4e2c26c7ef5f8dfd4d071e25e7bae265e9e378712828ddbb30575e5a9",
+  "latest_financial_queue_periods_verified": true
+}

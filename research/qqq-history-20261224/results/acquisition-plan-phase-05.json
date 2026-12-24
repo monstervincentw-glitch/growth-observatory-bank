@@ -1,0 +1,58 @@
+{
+  "phase": "05_MISSING_CLOSE_QUOTES_ONLY",
+  "session": "2026-12-23",
+  "hard_request_limit": 8,
+  "audit_sha256": "1df371fc26461622ec451a890f9d9ea7c7cb7439d3141359eda16be082b2c805",
+  "holdings_sha256": "7dff2f083e1ba4f0cb9491554a1146ecf7aab2d8b91069643f9811c40088ab52",
+  "members": [
+    {
+      "symbol": "ABNB",
+      "cik": 1559720,
+      "cusip": "009066101",
+      "previous_cached_close": "2026-12-22"
+    },
+    {
+      "symbol": "CEG",
+      "cik": 1868275,
+      "cusip": "21037T109",
+      "previous_cached_close": "2026-12-22"
+    },
+    {
+      "symbol": "DASH",
+      "cik": 1792789,
+      "cusip": "25809K105",
+      "previous_cached_close": "2026-12-22"
+    },
+    {
+      "symbol": "FANG",
+      "cik": 1539838,
+      "cusip": "25278X109",
+      "previous_cached_close": "2026-12-22"
+    },
+    {
+      "symbol": "GEHC",
+      "cik": 1932393,
+      "cusip": "36266G107",
+      "previous_cached_close": "2026-12-22"
+    },
+    {
+      "symbol": "MRNA",
+      "cik": 1682852,
+      "cusip": "60770K107",
+      "previous_cached_close": "2026-12-22"
+    },
+    {
+      "symbol": "PDD",
+      "cik": 1737806,
+      "cusip": "722304102",
+      "previous_cached_close": "2026-12-22"
+    },
+    {
+      "symbol": "PYPL",
+      "cik": 1633917,
+      "cusip": "70450Y103",
+      "previous_cached_close": "2026-12-22"
+    }
+  ],
+  "production_admission_approved": false
+}

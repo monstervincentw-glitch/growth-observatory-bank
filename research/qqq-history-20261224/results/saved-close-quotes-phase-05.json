@@ -1,0 +1,1412 @@
+{
+  "as_of_close": "2026-12-23",
+  "qqq_lines": 101,
+  "saved_quotes": 101,
+  "missing": [],
+  "quotes": {
+    "AAPL": {
+      "symbol": "AAPL",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 342.42999267578125,
+      "source_kind": "SAVED_FORMAL_SNAPSHOT",
+      "source_sha256": "df15cec0facaaeaa9d723a818bec7b346f6e10890bd934e7627d458d2498a97a",
+      "source_validation": {
+        "cutoff": "2026-12-23",
+        "validatedAt": "2026-12-24T02:38:45.193Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 342.42999267578125,
+        "googleClose": 342.43
+      },
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    },
+    "ABNB": {
+      "symbol": "ABNB",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 183.60000610351562,
+      "source_kind": "SAVED_SINGLE_VENDOR_RESEARCH_QUOTE",
+      "source_path": "public-missing-prices/quote-deltas/2026-12-23/ABNB_chart.json",
+      "source_sha256": "4140a60843c211c2f0967b1f790af65e19de1ea05f3ae680e2558e4791b6d68e",
+      "source_validation": "RESEARCH_ONLY_NOT_FORMAL_CROSS_SOURCE_VALIDATION",
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    },
+    "ADBE": {
+      "symbol": "ADBE",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 205.05999755859375,
+      "source_kind": "SAVED_FORMAL_SNAPSHOT",
+      "source_sha256": "df15cec0facaaeaa9d723a818bec7b346f6e10890bd934e7627d458d2498a97a",
+      "source_validation": {
+        "cutoff": "2026-12-23",
+        "validatedAt": "2026-12-24T02:38:49.487Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 205.05999755859375,
+        "googleClose": 205.06
+      },
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    },
+    "ADI": {
+      "symbol": "ADI",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 362.6199951171875,
+      "source_kind": "SAVED_FORMAL_SNAPSHOT",
+      "source_sha256": "df15cec0facaaeaa9d723a818bec7b346f6e10890bd934e7627d458d2498a97a",
+      "source_validation": {
+        "cutoff": "2026-12-23",
+        "validatedAt": "2026-12-24T02:38:51.186Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 362.6199951171875,
+        "googleClose": 362.62
+      },
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    },
+    "ADP": {
+      "symbol": "ADP",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 312.5,
+      "source_kind": "SAVED_SINGLE_VENDOR_RESEARCH_QUOTE",
+      "source_path": "public-missing-prices/ADP_chart.json",
+      "source_sha256": "83ca0ccfdb67bb9a12189afab56a2da18e63ae3718fa3b6f311a9831264b0334",
+      "source_validation": "RESEARCH_ONLY_NOT_FORMAL_CROSS_SOURCE_VALIDATION",
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    },
+    "ADSK": {
+      "symbol": "ADSK",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 215.8000030517578,
+      "source_kind": "SAVED_FORMAL_SNAPSHOT",
+      "source_sha256": "df15cec0facaaeaa9d723a818bec7b346f6e10890bd934e7627d458d2498a97a",
+      "source_validation": {
+        "cutoff": "2026-12-23",
+        "validatedAt": "2026-12-24T02:38:52.987Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 215.8000030517578,
+        "googleClose": 215.8
+      },
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    },
+    "AEP": {
+      "symbol": "AEP",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 125.45999908447266,
+      "source_kind": "SAVED_SINGLE_VENDOR_RESEARCH_QUOTE",
+      "source_path": "public-missing-prices/AEP_chart.json",
+      "source_sha256": "c01897d59f47559dc19071288490a770c8b638b7b9993290db46a21f071a3205",
+      "source_validation": "RESEARCH_ONLY_NOT_FORMAL_CROSS_SOURCE_VALIDATION",
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    },
+    "ALAB": {
+      "symbol": "ALAB",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 211.97000122070312,
+      "source_kind": "SAVED_SINGLE_VENDOR_RESEARCH_QUOTE",
+      "source_path": "public-missing-prices/ALAB_chart.json",
+      "source_sha256": "af34ed2c5ced1dd4cca55f5bbc587bc964ca01387bcb7b506a5277b1773dccb0",
+      "source_validation": "RESEARCH_ONLY_NOT_FORMAL_CROSS_SOURCE_VALIDATION",
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    },
+    "AMAT": {
+      "symbol": "AMAT",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 302.1199951171875,
+      "source_kind": "SAVED_FORMAL_SNAPSHOT",
+      "source_sha256": "df15cec0facaaeaa9d723a818bec7b346f6e10890bd934e7627d458d2498a97a",
+      "source_validation": {
+        "cutoff": "2026-12-23",
+        "validatedAt": "2026-12-24T02:38:59.184Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 302.1199951171875,
+        "googleClose": 302.12
+      },
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    },
+    "AMD": {
+      "symbol": "AMD",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 487.6199951171875,
+      "source_kind": "SAVED_FORMAL_SNAPSHOT",
+      "source_sha256": "df15cec0facaaeaa9d723a818bec7b346f6e10890bd934e7627d458d2498a97a",
+      "source_validation": {
+        "cutoff": "2026-12-23",
+        "validatedAt": "2026-12-24T02:39:01.189Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 487.6199951171875,
+        "googleClose": 487.62
+      },
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    },
+    "AMGN": {
+      "symbol": "AMGN",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 473.8800048828125,
+      "source_kind": "SAVED_SINGLE_VENDOR_RESEARCH_QUOTE",
+      "source_path": "public-missing-prices/AMGN_chart.json",
+      "source_sha256": "28c4c03e85e84e201b1190fbc5c6e34a91084c11effd313a84f57587e55dd6e0",
+      "source_validation": "RESEARCH_ONLY_NOT_FORMAL_CROSS_SOURCE_VALIDATION",
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    },
+    "AMZN": {
+      "symbol": "AMZN",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 273.239990234375,
+      "source_kind": "SAVED_FORMAL_SNAPSHOT",
+      "source_sha256": "df15cec0facaaeaa9d723a818bec7b346f6e10890bd934e7627d458d2498a97a",
+      "source_validation": {
+        "cutoff": "2026-12-23",
+        "validatedAt": "2026-12-24T02:39:05.383Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 273.239990234375,
+        "googleClose": 273.24
+      },
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    },
+    "ANT": {
+      "symbol": "ANT",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 152.91000366210938,
+      "source_kind": "SAVED_SINGLE_VENDOR_RESEARCH_QUOTE",
+      "source_path": "public-missing-prices/ANT_chart.json",
+      "source_sha256": "91be2b777600703d524bd91e2c4fd69627b7d4fb26025587d9192a895b72b3b4",
+      "source_validation": "RESEARCH_ONLY_NOT_FORMAL_CROSS_SOURCE_VALIDATION",
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    },
+    "APP": {
+      "symbol": "APP",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 496.489990234375,
+      "source_kind": "SAVED_FORMAL_SNAPSHOT",
+      "source_sha256": "df15cec0facaaeaa9d723a818bec7b346f6e10890bd934e7627d458d2498a97a",
+      "source_validation": {
+        "cutoff": "2026-12-23",
+        "validatedAt": "2026-12-23T23:09:28.981Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 496.489990234375,
+        "googleClose": 496.49
+      },
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    },
+    "ARM": {
+      "symbol": "ARM",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 187.60000610351562,
+      "source_kind": "SAVED_SINGLE_VENDOR_RESEARCH_QUOTE",
+      "source_path": "public-missing-prices/ARM_chart.json",
+      "source_sha256": "30092b87ec3e60209eeb6e027bc08963154f3a647560496ea8d85677ff7b2465",
+      "source_validation": "RESEARCH_ONLY_NOT_FORMAL_CROSS_SOURCE_VALIDATION",
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    },
+    "ASML": {
+      "symbol": "ASML",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 1365.010009765625,
+      "source_kind": "SAVED_SINGLE_VENDOR_RESEARCH_QUOTE",
+      "source_path": "public-missing-prices/ASML_chart.json",
+      "source_sha256": "f624c949eee3b2ad6f857223ebc0ce128f9f1d15341fb1e126b0d110e0964348",
+      "source_validation": "RESEARCH_ONLY_NOT_FORMAL_CROSS_SOURCE_VALIDATION",
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    },
+    "AVGO": {
+      "symbol": "AVGO",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 399.6499938964844,
+      "source_kind": "SAVED_FORMAL_SNAPSHOT",
+      "source_sha256": "df15cec0facaaeaa9d723a818bec7b346f6e10890bd934e7627d458d2498a97a",
+      "source_validation": {
+        "cutoff": "2026-12-23",
+        "validatedAt": "2026-12-24T02:39:06.984Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 399.6499938964844,
+        "googleClose": 399.65
+      },
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    },
+    "AXON": {
+      "symbol": "AXON",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 423.92999267578125,
+      "source_kind": "SAVED_SINGLE_VENDOR_RESEARCH_QUOTE",
+      "source_path": "public-missing-prices/AXON_chart.json",
+      "source_sha256": "0448061b843af3da0eac9d581ff6c67520ae8180cba81f7b843a488838a3c714",
+      "source_validation": "RESEARCH_ONLY_NOT_FORMAL_CROSS_SOURCE_VALIDATION",
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    },
+    "BKNG": {
+      "symbol": "BKNG",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 151.22000122070312,
+      "source_kind": "SAVED_FORMAL_SNAPSHOT",
+      "source_sha256": "df15cec0facaaeaa9d723a818bec7b346f6e10890bd934e7627d458d2498a97a",
+      "source_validation": {
+        "cutoff": "2026-12-23",
+        "validatedAt": "2026-12-24T02:39:08.094Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 151.22000122070312,
+        "googleClose": 151.22
+      },
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    },
+    "BKR": {
+      "symbol": "BKR",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 48.279998779296875,
+      "source_kind": "SAVED_SINGLE_VENDOR_RESEARCH_QUOTE",
+      "source_path": "public-missing-prices/BKR_chart.json",
+      "source_sha256": "5e73a4ca950d0cac023e49bb65321e617411201a578bfd008911d4ffeb6b68d2",
+      "source_validation": "RESEARCH_ONLY_NOT_FORMAL_CROSS_SOURCE_VALIDATION",
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    },
+    "CCEP": {
+      "symbol": "CCEP",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 115.81999969482422,
+      "source_kind": "SAVED_SINGLE_VENDOR_RESEARCH_QUOTE",
+      "source_path": "public-missing-prices/CCEP_chart.json",
+      "source_sha256": "b1767d54cdcff17f0398cb75caf26a2b28c03a3d76e4bf2207f79a74d93d58cb",
+      "source_validation": "RESEARCH_ONLY_NOT_FORMAL_CROSS_SOURCE_VALIDATION",
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    },
+    "CDNS": {
+      "symbol": "CDNS",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 278.67999267578125,
+      "source_kind": "SAVED_FORMAL_SNAPSHOT",
+      "source_sha256": "df15cec0facaaeaa9d723a818bec7b346f6e10890bd934e7627d458d2498a97a",
+      "source_validation": {
+        "cutoff": "2026-12-23",
+        "validatedAt": "2026-12-24T02:39:10.085Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 278.67999267578125,
+        "googleClose": 278.68
+      },
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    },
+    "CEG": {
+      "symbol": "CEG",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 281.6600036621094,
+      "source_kind": "SAVED_SINGLE_VENDOR_RESEARCH_QUOTE",
+      "source_path": "public-missing-prices/quote-deltas/2026-12-23/CEG_chart.json",
+      "source_sha256": "deed0e9653bbe7f7adee75448ad94002e41c710d01839e00c34e1379f034d285",
+      "source_validation": "RESEARCH_ONLY_NOT_FORMAL_CROSS_SOURCE_VALIDATION",
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    },
+    "CMCSA": {
+      "symbol": "CMCSA",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 27.100000381469727,
+      "source_kind": "SAVED_SINGLE_VENDOR_RESEARCH_QUOTE",
+      "source_path": "public-missing-prices/CMCSA_chart.json",
+      "source_sha256": "f0aebdb9f64f3e2febbf8372ac0c17dc34d12c15bdd3762c366b1c8bdd9fc95a",
+      "source_validation": "RESEARCH_ONLY_NOT_FORMAL_CROSS_SOURCE_VALIDATION",
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    },
+    "COST": {
+      "symbol": "COST",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 1046.5699462890625,
+      "source_kind": "SAVED_SINGLE_VENDOR_RESEARCH_QUOTE",
+      "source_path": "public-missing-prices/COST_chart.json",
+      "source_sha256": "fc5cd5595a5fed8836612f38c3f9049ecedeedf5f164dc94cb734449fac43eba",
+      "source_validation": "RESEARCH_ONLY_NOT_FORMAL_CROSS_SOURCE_VALIDATION",
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    },
+    "CPRT": {
+      "symbol": "CPRT",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 33.83000183105469,
+      "source_kind": "SAVED_SINGLE_VENDOR_RESEARCH_QUOTE",
+      "source_path": "public-missing-prices/CPRT_chart.json",
+      "source_sha256": "d42a6b2628d7b232fb657d00af933f8cf03525820b7dc762e37281785f7d5dec",
+      "source_validation": "RESEARCH_ONLY_NOT_FORMAL_CROSS_SOURCE_VALIDATION",
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    },
+    "CRWD": {
+      "symbol": "CRWD",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 257.07000732421875,
+      "source_kind": "SAVED_FORMAL_SNAPSHOT",
+      "source_sha256": "df15cec0facaaeaa9d723a818bec7b346f6e10890bd934e7627d458d2498a97a",
+      "source_validation": {
+        "cutoff": "2026-12-23",
+        "validatedAt": "2026-12-23T23:09:35.589Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 257.07000732421875,
+        "googleClose": 257.07
+      },
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    },
+    "CSCO": {
+      "symbol": "CSCO",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 131.08999633789062,
+      "source_kind": "SAVED_FORMAL_SNAPSHOT",
+      "source_sha256": "df15cec0facaaeaa9d723a818bec7b346f6e10890bd934e7627d458d2498a97a",
+      "source_validation": {
+        "cutoff": "2026-12-23",
+        "validatedAt": "2026-12-24T02:39:15.785Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 131.08999633789062,
+        "googleClose": 131.09
+      },
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    },
+    "CSX": {
+      "symbol": "CSX",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 49.09000015258789,
+      "source_kind": "SAVED_SINGLE_VENDOR_RESEARCH_QUOTE",
+      "source_path": "public-missing-prices/CSX_chart.json",
+      "source_sha256": "1976531353ae2ab5c74c4a3b5df048cd6bc7d7a8883921e873303382fec738f5",
+      "source_validation": "RESEARCH_ONLY_NOT_FORMAL_CROSS_SOURCE_VALIDATION",
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    },
+    "CTAS": {
+      "symbol": "CTAS",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 225.1199951171875,
+      "source_kind": "SAVED_SINGLE_VENDOR_RESEARCH_QUOTE",
+      "source_path": "public-missing-prices/CTAS_chart.json",
+      "source_sha256": "1a84b395f621b761468d0b493ae7fd9e701168181be3ca5158cd7c085ee095c9",
+      "source_validation": "RESEARCH_ONLY_NOT_FORMAL_CROSS_SOURCE_VALIDATION",
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    },
+    "DASH": {
+      "symbol": "DASH",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 174.5399932861328,
+      "source_kind": "SAVED_SINGLE_VENDOR_RESEARCH_QUOTE",
+      "source_path": "public-missing-prices/quote-deltas/2026-12-23/DASH_chart.json",
+      "source_sha256": "801fca42b58b1db2c567c83c4155ef677262414f2c6122e1aebf9192f51d5997",
+      "source_validation": "RESEARCH_ONLY_NOT_FORMAL_CROSS_SOURCE_VALIDATION",
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    },
+    "DDOG": {
+      "symbol": "DDOG",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 195.1999969482422,
+      "source_kind": "SAVED_FORMAL_SNAPSHOT",
+      "source_sha256": "df15cec0facaaeaa9d723a818bec7b346f6e10890bd934e7627d458d2498a97a",
+      "source_validation": {
+        "cutoff": "2026-12-23",
+        "validatedAt": "2026-12-23T23:09:39.679Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 195.1999969482422,
+        "googleClose": 195.2
+      },
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    },
+    "EXC": {
+      "symbol": "EXC",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 43.689998626708984,
+      "source_kind": "SAVED_SINGLE_VENDOR_RESEARCH_QUOTE",
+      "source_path": "public-missing-prices/EXC_chart.json",
+      "source_sha256": "c7efb78ceb898f368ccdfec0ec7d027ec291dbd2b839f6c2997ff34884a925a5",
+      "source_validation": "RESEARCH_ONLY_NOT_FORMAL_CROSS_SOURCE_VALIDATION",
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    },
+    "FANG": {
+      "symbol": "FANG",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 172.17999267578125,
+      "source_kind": "SAVED_SINGLE_VENDOR_RESEARCH_QUOTE",
+      "source_path": "public-missing-prices/quote-deltas/2026-12-23/FANG_chart.json",
+      "source_sha256": "93f4436608f3555995d509d89395650d61cf96d7f3e04f269f14d0191cc2cc5c",
+      "source_validation": "RESEARCH_ONLY_NOT_FORMAL_CROSS_SOURCE_VALIDATION",
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    },
+    "FAST": {
+      "symbol": "FAST",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 52.060001373291016,
+      "source_kind": "SAVED_SINGLE_VENDOR_RESEARCH_QUOTE",
+      "source_path": "public-missing-prices/FAST_chart.json",
+      "source_sha256": "c8b813e3e6c5e8e396975ec4600f3ba745ec1a07329848ec7ba07d5e04ba2a9a",
+      "source_validation": "RESEARCH_ONLY_NOT_FORMAL_CROSS_SOURCE_VALIDATION",
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    },
+    "FER": {
+      "symbol": "FER",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 62.349998474121094,
+      "source_kind": "SAVED_SINGLE_VENDOR_RESEARCH_QUOTE",
+      "source_path": "public-missing-prices/FER_chart.json",
+      "source_sha256": "d9466169ebe71d320acf9fa5fecf23416e838be6976f490ab0691392a91ed54a",
+      "source_validation": "RESEARCH_ONLY_NOT_FORMAL_CROSS_SOURCE_VALIDATION",
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    },
+    "FTNT": {
+      "symbol": "FTNT",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 199.41000366210938,
+      "source_kind": "SAVED_FORMAL_SNAPSHOT",
+      "source_sha256": "df15cec0facaaeaa9d723a818bec7b346f6e10890bd934e7627d458d2498a97a",
+      "source_validation": {
+        "cutoff": "2026-12-23",
+        "validatedAt": "2026-12-24T02:39:24.889Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 199.41000366210938,
+        "googleClose": 199.41
+      },
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    },
+    "GEHC": {
+      "symbol": "GEHC",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 79.05999755859375,
+      "source_kind": "SAVED_SINGLE_VENDOR_RESEARCH_QUOTE",
+      "source_path": "public-missing-prices/quote-deltas/2026-12-23/GEHC_chart.json",
+      "source_sha256": "6a4371692287759aeecd9caff3ed94030352b29ba50e20b5bd50bb38a7e27e10",
+      "source_validation": "RESEARCH_ONLY_NOT_FORMAL_CROSS_SOURCE_VALIDATION",
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    },
+    "GILD": {
+      "symbol": "GILD",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 161.97000122070312,
+      "source_kind": "SAVED_SINGLE_VENDOR_RESEARCH_QUOTE",
+      "source_path": "public-missing-prices/GILD_chart.json",
+      "source_sha256": "8fe4aaa94cc814a8aeacba46b91b2625f67dbbe98a2f730108ef444d3fb5859f",
+      "source_validation": "RESEARCH_ONLY_NOT_FORMAL_CROSS_SOURCE_VALIDATION",
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    },
+    "GM": {
+      "symbol": "GM",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 90.61000061035156,
+      "source_kind": "SAVED_SINGLE_VENDOR_RESEARCH_QUOTE",
+      "source_path": "public-missing-prices/GM_chart.json",
+      "source_sha256": "05d32f5e87d7e14e5de4aa0bb11e1b30009ac95b2a523ab71bea0654ec21df1e",
+      "source_validation": "RESEARCH_ONLY_NOT_FORMAL_CROSS_SOURCE_VALIDATION",
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    },
+    "GOOG": {
+      "symbol": "GOOG",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 285.5,
+      "source_kind": "SAVED_SINGLE_VENDOR_RESEARCH_QUOTE",
+      "source_path": "public-missing-prices/GOOG_chart.json",
+      "source_sha256": "bba8349cf1eefa5781917abb283e048f4f9e26ce8a6e242ab0e9bb833fb7cdb3",
+      "source_validation": "RESEARCH_ONLY_NOT_FORMAL_CROSS_SOURCE_VALIDATION",
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    },
+    "GOOGL": {
+      "symbol": "GOOGL",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 289.4200134277344,
+      "source_kind": "SAVED_FORMAL_SNAPSHOT",
+      "source_sha256": "df15cec0facaaeaa9d723a818bec7b346f6e10890bd934e7627d458d2498a97a",
+      "source_validation": {
+        "cutoff": "2026-12-23",
+        "validatedAt": "2026-12-24T02:39:28.185Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 289.4200134277344,
+        "googleClose": 289.42
+      },
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    },
+    "HLT": {
+      "symbol": "HLT",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 351.92999267578125,
+      "source_kind": "SAVED_SINGLE_VENDOR_RESEARCH_QUOTE",
+      "source_path": "public-missing-prices/HLT_chart.json",
+      "source_sha256": "b87d992b6ba8d2a40afd9c0f126f8d04d00ea306b2fe6f05e3725ddf6b04d394",
+      "source_validation": "RESEARCH_ONLY_NOT_FORMAL_CROSS_SOURCE_VALIDATION",
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    },
+    "HON": {
+      "symbol": "HON",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 231.82000732421875,
+      "source_kind": "SAVED_SINGLE_VENDOR_RESEARCH_QUOTE",
+      "source_path": "public-missing-prices/HON_chart.json",
+      "source_sha256": "1b340c38fa679c7b05884e22d8d9a06d8a77116d7e92815241b4f7fdf78b5a5e",
+      "source_validation": "RESEARCH_ONLY_NOT_FORMAL_CROSS_SOURCE_VALIDATION",
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    },
+    "HONA": {
+      "symbol": "HONA",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 173.2899932861328,
+      "source_kind": "SAVED_SINGLE_VENDOR_RESEARCH_QUOTE",
+      "source_path": "public-missing-prices/HONA_chart.json",
+      "source_sha256": "0bf5986e1d1b5d1a0d059383d6219456ff3c82b0b73011468abb43377a8878d8",
+      "source_validation": "RESEARCH_ONLY_NOT_FORMAL_CROSS_SOURCE_VALIDATION",
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    },
+    "IDXX": {
+      "symbol": "IDXX",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 724.4299926757812,
+      "source_kind": "SAVED_SINGLE_VENDOR_RESEARCH_QUOTE",
+      "source_path": "public-missing-prices/IDXX_chart.json",
+      "source_sha256": "f250dc83fa6f64772331fa3d7f2feca250ab6ae83675a8ddb0ed76f894a2513d",
+      "source_validation": "RESEARCH_ONLY_NOT_FORMAL_CROSS_SOURCE_VALIDATION",
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    },
+    "INTC": {
+      "symbol": "INTC",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 58,
+      "source_kind": "SAVED_FORMAL_SNAPSHOT",
+      "source_sha256": "df15cec0facaaeaa9d723a818bec7b346f6e10890bd934e7627d458d2498a97a",
+      "source_validation": {
+        "cutoff": "2026-12-23",
+        "validatedAt": "2026-12-24T02:39:30.287Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 58,
+        "googleClose": 58
+      },
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    },
+    "INTU": {
+      "symbol": "INTU",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 279,
+      "source_kind": "SAVED_FORMAL_SNAPSHOT",
+      "source_sha256": "df15cec0facaaeaa9d723a818bec7b346f6e10890bd934e7627d458d2498a97a",
+      "source_validation": {
+        "cutoff": "2026-12-23",
+        "validatedAt": "2026-12-24T02:39:31.895Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 279,
+        "googleClose": 279
+      },
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    },
+    "ISRG": {
+      "symbol": "ISRG",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 436.0,
+      "source_kind": "SAVED_SINGLE_VENDOR_RESEARCH_QUOTE",
+      "source_path": "public-missing-prices/ISRG_chart.json",
+      "source_sha256": "5e1583ac9645ad86a67cd40b3e705c6850680f9de60cdda597554bddd5f48c81",
+      "source_validation": "RESEARCH_ONLY_NOT_FORMAL_CROSS_SOURCE_VALIDATION",
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    },
+    "KDP": {
+      "symbol": "KDP",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 33.15999984741211,
+      "source_kind": "SAVED_SINGLE_VENDOR_RESEARCH_QUOTE",
+      "source_path": "public-missing-prices/KDP_chart.json",
+      "source_sha256": "cfcc457c4813ad31ef3cb76cd90f08b10f4754b65acb08edc62e62a6205ed67b",
+      "source_validation": "RESEARCH_ONLY_NOT_FORMAL_CROSS_SOURCE_VALIDATION",
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    },
+    "KLAC": {
+      "symbol": "KLAC",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 140.57000732421875,
+      "source_kind": "SAVED_FORMAL_SNAPSHOT",
+      "source_sha256": "df15cec0facaaeaa9d723a818bec7b346f6e10890bd934e7627d458d2498a97a",
+      "source_validation": {
+        "cutoff": "2026-12-23",
+        "validatedAt": "2026-12-24T02:39:33.986Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 140.57000732421875,
+        "googleClose": 140.57
+      },
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    },
+    "KMB": {
+      "symbol": "KMB",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 101.5199966430664,
+      "source_kind": "SAVED_SINGLE_VENDOR_RESEARCH_QUOTE",
+      "source_path": "public-missing-prices/KMB_chart.json",
+      "source_sha256": "77d1e4e52d2d369ddf7898ac3f0502e5951b1985841c6647eca039b81d42e241",
+      "source_validation": "RESEARCH_ONLY_NOT_FORMAL_CROSS_SOURCE_VALIDATION",
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    },
+    "LIN": {
+      "symbol": "LIN",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 504.70001220703125,
+      "source_kind": "SAVED_SINGLE_VENDOR_RESEARCH_QUOTE",
+      "source_path": "public-missing-prices/LIN_chart.json",
+      "source_sha256": "b05321ea239ca67d792aa7c4a0b1c7b975e7afbc081c1d3d23b98bc29835987c",
+      "source_validation": "RESEARCH_ONLY_NOT_FORMAL_CROSS_SOURCE_VALIDATION",
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    },
+    "LITE": {
+      "symbol": "LITE",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 643.989990234375,
+      "source_kind": "SAVED_FORMAL_SNAPSHOT",
+      "source_sha256": "df15cec0facaaeaa9d723a818bec7b346f6e10890bd934e7627d458d2498a97a",
+      "source_validation": {
+        "cutoff": "2026-12-23",
+        "validatedAt": "2026-12-23T23:10:03.178Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 643.989990234375,
+        "googleClose": 643.99
+      },
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    },
+    "LRCX": {
+      "symbol": "LRCX",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 181.27999877929688,
+      "source_kind": "SAVED_FORMAL_SNAPSHOT",
+      "source_sha256": "df15cec0facaaeaa9d723a818bec7b346f6e10890bd934e7627d458d2498a97a",
+      "source_validation": {
+        "cutoff": "2026-12-23",
+        "validatedAt": "2026-12-24T02:39:35.986Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 181.27999877929688,
+        "googleClose": 181.28
+      },
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    },
+    "MAR": {
+      "symbol": "MAR",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 399.04998779296875,
+      "source_kind": "SAVED_SINGLE_VENDOR_RESEARCH_QUOTE",
+      "source_path": "public-missing-prices/MAR_chart.json",
+      "source_sha256": "1ef6d347de09d0a5492986014d7b5f5f081b70d32e073a67edd4ca168f957826",
+      "source_validation": "RESEARCH_ONLY_NOT_FORMAL_CROSS_SOURCE_VALIDATION",
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    },
+    "MDLN": {
+      "symbol": "MDLN",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 41.66999816894531,
+      "source_kind": "SAVED_SINGLE_VENDOR_RESEARCH_QUOTE",
+      "source_path": "public-missing-prices/MDLN_chart.json",
+      "source_sha256": "5344bf4b5e4e24ffc289f799d5a9e334923507cda446b4fc941edf73e32ff6e6",
+      "source_validation": "RESEARCH_ONLY_NOT_FORMAL_CROSS_SOURCE_VALIDATION",
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    },
+    "MDLZ": {
+      "symbol": "MDLZ",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 63.27000045776367,
+      "source_kind": "SAVED_SINGLE_VENDOR_RESEARCH_QUOTE",
+      "source_path": "public-missing-prices/MDLZ_chart.json",
+      "source_sha256": "3568ee4e3d0ddcae2c5e03d054e439353a83d6197495b5147cf453cb21d7e6e7",
+      "source_validation": "RESEARCH_ONLY_NOT_FORMAL_CROSS_SOURCE_VALIDATION",
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    },
+    "MELI": {
+      "symbol": "MELI",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 1517.3599853515625,
+      "source_kind": "SAVED_SINGLE_VENDOR_RESEARCH_QUOTE",
+      "source_path": "public-missing-prices/MELI_chart.json",
+      "source_sha256": "9ba3a1f57eb977520e399ec25c164e0a550d7c0765e81983e1332179a5c662fa",
+      "source_validation": "RESEARCH_ONLY_NOT_FORMAL_CROSS_SOURCE_VALIDATION",
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    },
+    "META": {
+      "symbol": "META",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 730.219970703125,
+      "source_kind": "SAVED_FORMAL_SNAPSHOT",
+      "source_sha256": "df15cec0facaaeaa9d723a818bec7b346f6e10890bd934e7627d458d2498a97a",
+      "source_validation": {
+        "cutoff": "2026-12-23",
+        "validatedAt": "2026-12-23T23:10:09.581Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 730.219970703125,
+        "googleClose": 730.22
+      },
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    },
+    "MNST": {
+      "symbol": "MNST",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 44.400001525878906,
+      "source_kind": "SAVED_SINGLE_VENDOR_RESEARCH_QUOTE",
+      "source_path": "public-missing-prices/MNST_chart.json",
+      "source_sha256": "6be20d993b7bb385cd064987c4a349d772554e60e46a2b3a793b26c85eddef8b",
+      "source_validation": "RESEARCH_ONLY_NOT_FORMAL_CROSS_SOURCE_VALIDATION",
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    },
+    "MPWR": {
+      "symbol": "MPWR",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 1449.6199951171875,
+      "source_kind": "SAVED_FORMAL_SNAPSHOT",
+      "source_sha256": "df15cec0facaaeaa9d723a818bec7b346f6e10890bd934e7627d458d2498a97a",
+      "source_validation": {
+        "cutoff": "2026-12-23",
+        "validatedAt": "2026-12-24T02:39:43.487Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 1449.6199951171875,
+        "googleClose": 1449.62
+      },
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    },
+    "MRNA": {
+      "symbol": "MRNA",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 252.1199951171875,
+      "source_kind": "SAVED_SINGLE_VENDOR_RESEARCH_QUOTE",
+      "source_path": "public-missing-prices/quote-deltas/2026-12-23/MRNA_chart.json",
+      "source_sha256": "f9010338bbac05608b3935f052ff7ded9871b463d695d1f641027220830df026",
+      "source_validation": "RESEARCH_ONLY_NOT_FORMAL_CROSS_SOURCE_VALIDATION",
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    },
+    "MRVL": {
+      "symbol": "MRVL",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 164.5800018310547,
+      "source_kind": "SAVED_FORMAL_SNAPSHOT",
+      "source_sha256": "df15cec0facaaeaa9d723a818bec7b346f6e10890bd934e7627d458d2498a97a",
+      "source_validation": {
+        "cutoff": "2026-12-23",
+        "validatedAt": "2026-12-24T02:39:44.187Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 164.5800018310547,
+        "googleClose": 164.58
+      },
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    },
+    "MSFT": {
+      "symbol": "MSFT",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 460.2099914550781,
+      "source_kind": "SAVED_FORMAL_SNAPSHOT",
+      "source_sha256": "df15cec0facaaeaa9d723a818bec7b346f6e10890bd934e7627d458d2498a97a",
+      "source_validation": {
+        "cutoff": "2026-12-23",
+        "validatedAt": "2026-12-24T02:39:45.887Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 460.2099914550781,
+        "googleClose": 460.21
+      },
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    },
+    "MSTR": {
+      "symbol": "MSTR",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 61.40999984741211,
+      "source_kind": "SAVED_SINGLE_VENDOR_RESEARCH_QUOTE",
+      "source_path": "public-missing-prices/MSTR_chart.json",
+      "source_sha256": "94c330403f49cf4987316335ced6dcba445c9fd4f142667a4155a44fe66c2eec",
+      "source_validation": "RESEARCH_ONLY_NOT_FORMAL_CROSS_SOURCE_VALIDATION",
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    },
+    "MU": {
+      "symbol": "MU",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 771.030029296875,
+      "source_kind": "SAVED_FORMAL_SNAPSHOT",
+      "source_sha256": "df15cec0facaaeaa9d723a818bec7b346f6e10890bd934e7627d458d2498a97a",
+      "source_validation": {
+        "cutoff": "2026-12-23",
+        "validatedAt": "2026-12-24T02:39:47.486Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 771.030029296875,
+        "googleClose": 771.03
+      },
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    },
+    "NBIS": {
+      "symbol": "NBIS",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 95.30999755859375,
+      "source_kind": "SAVED_SINGLE_VENDOR_RESEARCH_QUOTE",
+      "source_path": "public-missing-prices/NBIS_chart.json",
+      "source_sha256": "0b4b69db37ca241382662c17d46d70dd6ba2a61b97dee2efa1aac3e26666c42b",
+      "source_validation": "RESEARCH_ONLY_NOT_FORMAL_CROSS_SOURCE_VALIDATION",
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    },
+    "NFLX": {
+      "symbol": "NFLX",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 64.75,
+      "source_kind": "SAVED_SINGLE_VENDOR_RESEARCH_QUOTE",
+      "source_path": "public-missing-prices/NFLX_chart.json",
+      "source_sha256": "c8eeb9ddfaa922ac3f61357e9dadad4b8fab7027a7ef194594fc351d3479065d",
+      "source_validation": "RESEARCH_ONLY_NOT_FORMAL_CROSS_SOURCE_VALIDATION",
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    },
+    "NVDA": {
+      "symbol": "NVDA",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 140.80999755859375,
+      "source_kind": "SAVED_FORMAL_SNAPSHOT",
+      "source_sha256": "df15cec0facaaeaa9d723a818bec7b346f6e10890bd934e7627d458d2498a97a",
+      "source_validation": {
+        "cutoff": "2026-12-23",
+        "validatedAt": "2026-12-24T02:39:51.487Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 140.80999755859375,
+        "googleClose": 140.81
+      },
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    },
+    "NXPI": {
+      "symbol": "NXPI",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 269.739990234375,
+      "source_kind": "SAVED_FORMAL_SNAPSHOT",
+      "source_sha256": "df15cec0facaaeaa9d723a818bec7b346f6e10890bd934e7627d458d2498a97a",
+      "source_validation": {
+        "cutoff": "2026-12-23",
+        "validatedAt": "2026-12-24T02:39:52.385Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 269.739990234375,
+        "googleClose": 269.74
+      },
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    },
+    "ORLY": {
+      "symbol": "ORLY",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 88.6500015258789,
+      "source_kind": "SAVED_SINGLE_VENDOR_RESEARCH_QUOTE",
+      "source_path": "public-missing-prices/ORLY_chart.json",
+      "source_sha256": "32a16a67801c0191d3228397e9da764f6cfe8869b01ad755b5e8f572f2c53495",
+      "source_validation": "RESEARCH_ONLY_NOT_FORMAL_CROSS_SOURCE_VALIDATION",
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    },
+    "PANW": {
+      "symbol": "PANW",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 496.6000061035156,
+      "source_kind": "SAVED_FORMAL_SNAPSHOT",
+      "source_sha256": "df15cec0facaaeaa9d723a818bec7b346f6e10890bd934e7627d458d2498a97a",
+      "source_validation": {
+        "cutoff": "2026-12-23",
+        "validatedAt": "2026-12-23T23:10:26.680Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 496.6000061035156,
+        "googleClose": 496.6
+      },
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    },
+    "PAYX": {
+      "symbol": "PAYX",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 110.80000305175781,
+      "source_kind": "SAVED_SINGLE_VENDOR_RESEARCH_QUOTE",
+      "source_path": "public-missing-prices/PAYX_chart.json",
+      "source_sha256": "8fc6ea23bbca560a4239b5ef2fdd56145f7396fbafa9e3f5a8a376e6fce96c4a",
+      "source_validation": "RESEARCH_ONLY_NOT_FORMAL_CROSS_SOURCE_VALIDATION",
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    },
+    "PCAR": {
+      "symbol": "PCAR",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 106.27999877929688,
+      "source_kind": "SAVED_SINGLE_VENDOR_RESEARCH_QUOTE",
+      "source_path": "public-missing-prices/PCAR_chart.json",
+      "source_sha256": "8a764da70bd50b47b3f509c60c47fe2ce0dfc66a448137376cdea540e8783ab7",
+      "source_validation": "RESEARCH_ONLY_NOT_FORMAL_CROSS_SOURCE_VALIDATION",
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    },
+    "PDD": {
+      "symbol": "PDD",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 89.87999725341797,
+      "source_kind": "SAVED_SINGLE_VENDOR_RESEARCH_QUOTE",
+      "source_path": "public-missing-prices/quote-deltas/2026-12-23/PDD_chart.json",
+      "source_sha256": "5838a9efcc3d66617a765230c11a8fbff6564108d5cdc1a9a00e050bce4d1615",
+      "source_validation": "RESEARCH_ONLY_NOT_FORMAL_CROSS_SOURCE_VALIDATION",
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    },
+    "PEP": {
+      "symbol": "PEP",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 139.6999969482422,
+      "source_kind": "SAVED_SINGLE_VENDOR_RESEARCH_QUOTE",
+      "source_path": "public-missing-prices/PEP_chart.json",
+      "source_sha256": "e860fa9c6c4af3f6d653762a605413258fd88b8a596dd2ba8a4fda19dc715c44",
+      "source_validation": "RESEARCH_ONLY_NOT_FORMAL_CROSS_SOURCE_VALIDATION",
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    },
+    "PLTR": {
+      "symbol": "PLTR",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 207.8300018310547,
+      "source_kind": "SAVED_SINGLE_VENDOR_RESEARCH_QUOTE",
+      "source_path": "public-missing-prices/PLTR_chart.json",
+      "source_sha256": "5c8e7f883cb7ae1a8e0355f5f71b9163f78d58e80a0faddac8f4046fd90cb6f5",
+      "source_validation": "RESEARCH_ONLY_NOT_FORMAL_CROSS_SOURCE_VALIDATION",
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    },
+    "PYPL": {
+      "symbol": "PYPL",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 56.41999816894531,
+      "source_kind": "SAVED_SINGLE_VENDOR_RESEARCH_QUOTE",
+      "source_path": "public-missing-prices/quote-deltas/2026-12-23/PYPL_chart.json",
+      "source_sha256": "dfc17b654aa1273145a268caefa2c7d0d392c96c410871d9c47b9be6476938e8",
+      "source_validation": "RESEARCH_ONLY_NOT_FORMAL_CROSS_SOURCE_VALIDATION",
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    },
+    "QCOM": {
+      "symbol": "QCOM",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 164.19000244140625,
+      "source_kind": "SAVED_FORMAL_SNAPSHOT",
+      "source_sha256": "df15cec0facaaeaa9d723a818bec7b346f6e10890bd934e7627d458d2498a97a",
+      "source_validation": {
+        "cutoff": "2026-12-23",
+        "validatedAt": "2026-12-24T02:39:57.391Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 164.19000244140625,
+        "googleClose": 164.19
+      },
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    },
+    "REGN": {
+      "symbol": "REGN",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 1043.3399658203125,
+      "source_kind": "SAVED_SINGLE_VENDOR_RESEARCH_QUOTE",
+      "source_path": "public-missing-prices/REGN_chart.json",
+      "source_sha256": "2b40affbec8d1603958da6c7dadf44cca7cde94ab72396a36f344782afcde046",
+      "source_validation": "RESEARCH_ONLY_NOT_FORMAL_CROSS_SOURCE_VALIDATION",
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    },
+    "RKLB": {
+      "symbol": "RKLB",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 57.39500045776367,
+      "source_kind": "SAVED_SINGLE_VENDOR_RESEARCH_QUOTE",
+      "source_path": "public-missing-prices/RKLB_chart.json",
+      "source_sha256": "bfbb78d9ff1bad13933b3de91b0ee8a0f0bc877a7cfb7ac2bec3d3aafa88e1c7",
+      "source_validation": "RESEARCH_ONLY_NOT_FORMAL_CROSS_SOURCE_VALIDATION",
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    },
+    "ROP": {
+      "symbol": "ROP",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 446.6400146484375,
+      "source_kind": "SAVED_SINGLE_VENDOR_RESEARCH_QUOTE",
+      "source_path": "public-missing-prices/ROP_chart.json",
+      "source_sha256": "57d111718224b94e236ad561a81c0fc2df50b16bc0b50c89865ec4995c77b4c3",
+      "source_validation": "RESEARCH_ONLY_NOT_FORMAL_CROSS_SOURCE_VALIDATION",
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    },
+    "ROST": {
+      "symbol": "ROST",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 196.16000366210938,
+      "source_kind": "SAVED_SINGLE_VENDOR_RESEARCH_QUOTE",
+      "source_path": "public-missing-prices/ROST_chart.json",
+      "source_sha256": "d0b746fbc3b3477e9cf2a15a266deac2d945769b4624407ec014e4201bca7603",
+      "source_validation": "RESEARCH_ONLY_NOT_FORMAL_CROSS_SOURCE_VALIDATION",
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    },
+    "SBUX": {
+      "symbol": "SBUX",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 105.4000015258789,
+      "source_kind": "SAVED_SINGLE_VENDOR_RESEARCH_QUOTE",
+      "source_path": "public-missing-prices/SBUX_chart.json",
+      "source_sha256": "5650f635a2107a1478050afddaef3ccab1494b898260568a908399d7460edf1a",
+      "source_validation": "RESEARCH_ONLY_NOT_FORMAL_CROSS_SOURCE_VALIDATION",
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    },
+    "SHOP": {
+      "symbol": "SHOP",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 178.47999572753906,
+      "source_kind": "SAVED_SINGLE_VENDOR_RESEARCH_QUOTE",
+      "source_path": "public-missing-prices/SHOP_chart.json",
+      "source_sha256": "c7b4fd108d78208dc9ae9a63a0e8409e1b1231a7bba54ea25ca997af0b54e4e6",
+      "source_validation": "RESEARCH_ONLY_NOT_FORMAL_CROSS_SOURCE_VALIDATION",
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    },
+    "SNDK": {
+      "symbol": "SNDK",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 87.31500244140625,
+      "source_kind": "SAVED_SINGLE_VENDOR_RESEARCH_QUOTE",
+      "source_path": "public-missing-prices/SNDK_chart.json",
+      "source_sha256": "02de64fcbf0d2322cb96434ef5ddfd22c6497a88056737d85eeabe9daca73c95",
+      "source_validation": "RESEARCH_ONLY_NOT_FORMAL_CROSS_SOURCE_VALIDATION",
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    },
+    "SNPS": {
+      "symbol": "SNPS",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 422.4100036621094,
+      "source_kind": "SAVED_FORMAL_SNAPSHOT",
+      "source_sha256": "df15cec0facaaeaa9d723a818bec7b346f6e10890bd934e7627d458d2498a97a",
+      "source_validation": {
+        "cutoff": "2026-12-23",
+        "validatedAt": "2026-12-24T02:40:04.287Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 422.4100036621094,
+        "googleClose": 422.41
+      },
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    },
+    "SPCX": {
+      "symbol": "SPCX",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 154.91000366210938,
+      "source_kind": "SAVED_SINGLE_VENDOR_RESEARCH_QUOTE",
+      "source_path": "public-missing-prices/SPCX_chart.json",
+      "source_sha256": "3682515c77023cb7aa1c2df4ddfee47c827c90b594c6cfe3a8c0e731b65ce8cc",
+      "source_validation": "RESEARCH_ONLY_NOT_FORMAL_CROSS_SOURCE_VALIDATION",
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    },
+    "STX": {
+      "symbol": "STX",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 606.1099853515625,
+      "source_kind": "SAVED_FORMAL_SNAPSHOT",
+      "source_sha256": "df15cec0facaaeaa9d723a818bec7b346f6e10890bd934e7627d458d2498a97a",
+      "source_validation": {
+        "cutoff": "2026-12-23",
+        "validatedAt": "2026-12-24T02:40:05.786Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 606.1099853515625,
+        "googleClose": 606.11
+      },
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    },
+    "TER": {
+      "symbol": "TER",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 226.38999938964844,
+      "source_kind": "SAVED_FORMAL_SNAPSHOT",
+      "source_sha256": "df15cec0facaaeaa9d723a818bec7b346f6e10890bd934e7627d458d2498a97a",
+      "source_validation": {
+        "cutoff": "2026-12-23",
+        "validatedAt": "2026-12-24T02:40:10.287Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 226.38999938964844,
+        "googleClose": 226.39
+      },
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    },
+    "TMUS": {
+      "symbol": "TMUS",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 169.47999572753906,
+      "source_kind": "SAVED_SINGLE_VENDOR_RESEARCH_QUOTE",
+      "source_path": "public-missing-prices/TMUS_chart.json",
+      "source_sha256": "5505f1366675b8100fcd25b2a136103bccfe09093b97d098e2c477ca2547a6a8",
+      "source_validation": "RESEARCH_ONLY_NOT_FORMAL_CROSS_SOURCE_VALIDATION",
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    },
+    "TRI": {
+      "symbol": "TRI",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 100.86000061035156,
+      "source_kind": "SAVED_SINGLE_VENDOR_RESEARCH_QUOTE",
+      "source_path": "public-missing-prices/TRI_chart.json",
+      "source_sha256": "7ebbdcb5dd1c607c74373ca7a698642302228e97de110648f120a366073aad0a",
+      "source_validation": "RESEARCH_ONLY_NOT_FORMAL_CROSS_SOURCE_VALIDATION",
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    },
+    "TSLA": {
+      "symbol": "TSLA",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 394.0199890136719,
+      "source_kind": "SAVED_FORMAL_SNAPSHOT",
+      "source_sha256": "df15cec0facaaeaa9d723a818bec7b346f6e10890bd934e7627d458d2498a97a",
+      "source_validation": {
+        "cutoff": "2026-12-23",
+        "validatedAt": "2026-12-24T02:40:11.887Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 394.0199890136719,
+        "googleClose": 394.02
+      },
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    },
+    "TTWO": {
+      "symbol": "TTWO",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 211.3000030517578,
+      "source_kind": "SAVED_FORMAL_SNAPSHOT",
+      "source_sha256": "df15cec0facaaeaa9d723a818bec7b346f6e10890bd934e7627d458d2498a97a",
+      "source_validation": {
+        "cutoff": "2026-12-23",
+        "validatedAt": "2026-12-24T02:40:13.385Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 211.3000030517578,
+        "googleClose": 211.3
+      },
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    },
+    "TXN": {
+      "symbol": "TXN",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 293.70001220703125,
+      "source_kind": "SAVED_FORMAL_SNAPSHOT",
+      "source_sha256": "df15cec0facaaeaa9d723a818bec7b346f6e10890bd934e7627d458d2498a97a",
+      "source_validation": {
+        "cutoff": "2026-12-23",
+        "validatedAt": "2026-12-24T02:40:14.894Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 293.70001220703125,
+        "googleClose": 293.7
+      },
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    },
+    "VRTX": {
+      "symbol": "VRTX",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 522.3099975585938,
+      "source_kind": "SAVED_SINGLE_VENDOR_RESEARCH_QUOTE",
+      "source_path": "public-missing-prices/VRTX_chart.json",
+      "source_sha256": "0bf591c2d0c817691257d3027ee4aff97bbf90048d2ae5b0dec38ea6ab5cf496",
+      "source_validation": "RESEARCH_ONLY_NOT_FORMAL_CROSS_SOURCE_VALIDATION",
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    },
+    "WDAY": {
+      "symbol": "WDAY",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 162.77000427246094,
+      "source_kind": "SAVED_FORMAL_SNAPSHOT",
+      "source_sha256": "df15cec0facaaeaa9d723a818bec7b346f6e10890bd934e7627d458d2498a97a",
+      "source_validation": {
+        "cutoff": "2026-12-23",
+        "validatedAt": "2026-12-23T23:10:58.380Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 162.77000427246094,
+        "googleClose": 162.77
+      },
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    },
+    "WDC": {
+      "symbol": "WDC",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 362.6199951171875,
+      "source_kind": "SAVED_FORMAL_SNAPSHOT",
+      "source_sha256": "df15cec0facaaeaa9d723a818bec7b346f6e10890bd934e7627d458d2498a97a",
+      "source_validation": {
+        "cutoff": "2026-12-23",
+        "validatedAt": "2026-12-24T02:40:20.688Z",
+        "mode": "google_cent_precision",
+        "referenceClose": 362.6199951171875,
+        "googleClose": 362.62
+      },
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    },
+    "WMT": {
+      "symbol": "WMT",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 123.3499984741211,
+      "source_kind": "SAVED_SINGLE_VENDOR_RESEARCH_QUOTE",
+      "source_path": "public-missing-prices/WMT_chart.json",
+      "source_sha256": "c9d5812e9d6a75c8a5723fc491690dd1175613f802b4022969de95cf1a79e91f",
+      "source_validation": "RESEARCH_ONLY_NOT_FORMAL_CROSS_SOURCE_VALIDATION",
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    },
+    "XEL": {
+      "symbol": "XEL",
+      "date": "2026-12-23",
+      "currency": "USD",
+      "close": 79.4000015258789,
+      "source_kind": "SAVED_SINGLE_VENDOR_RESEARCH_QUOTE",
+      "source_path": "public-missing-prices/XEL_chart.json",
+      "source_sha256": "5152d42899e9170906eaea5bde1ec3f2368be3a1cdac897549635957c81b3cb0",
+      "source_validation": "RESEARCH_ONLY_NOT_FORMAL_CROSS_SOURCE_VALIDATION",
+      "history_fill_approved": false,
+      "new_admission_approved": false
+    }
+  },
+  "provider_requests": 0,
+  "production_changed": false
+}
