@@ -1,0 +1,41 @@
+{
+  "sourceBatch": "v29-cf8bb079edc7b724",
+  "sourceChecksum": "cf8bb079edc7b7244a35ed0e8539834cb5cd7ac6d2fa7be8a1adceb883a43578",
+  "auditBasis": "saved verified observation, no new provider requests",
+  "marketAsOf": "2026-12-23",
+  "members": 63,
+  "inspected": 55,
+  "reservedWithoutResult": [
+    "BKR",
+    "CCEP",
+    "FANG",
+    "FAST",
+    "HONA",
+    "IDXX",
+    "PCAR",
+    "XEL"
+  ],
+  "financialStatus": {
+    "ok": 45,
+    "incomplete_financial_fields": 2,
+    "insufficient_quarterly_revenue": 8,
+    "not_inspected": 8
+  },
+  "earlyEligibilityDates": {
+    "2026-12-24": 63
+  },
+  "quoteBehindClose": 24,
+  "shortHistory": [
+    {
+      "symbol": "ANT",
+      "sessions": 23
+    },
+    {
+      "symbol": "SPCX",
+      "sessions": 134
+    }
+  ],
+  "todayGroupsUsed": 8,
+  "requestsThisAudit": 0,
+  "rowsAreNotBuyRecommendations": true
+}

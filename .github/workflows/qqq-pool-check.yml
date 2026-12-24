@@ -1,7 +1,7 @@
 name: QQQ research pool validation
 on:
   push:
-    branches: [main, deployment/private-portfolio-v1]
+    branches: [main, deployment/private-portfolio-v1, fix/qqq-budget-followup-20261224]
     paths:
       - shared/**
       - engine/rules.ts

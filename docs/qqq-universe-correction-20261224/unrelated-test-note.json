@@ -1,0 +1,7 @@
+{
+  "check": "test_bank_funding_visibility.py::test_funding_is_only_at_top_of_market_observation",
+  "currentOutcome": "ERROR: substring not found",
+  "sameFailureOnPreChangeCommit": true,
+  "baselineCommit": "29863c024c38e766e23395621066362e32639a60",
+  "note": "Existing source-text assertion expects exact update_status(state,quote) text; current task does not alter that block. No unrelated repair made."
+}

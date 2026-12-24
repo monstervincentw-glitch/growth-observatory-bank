@@ -8,8 +8,15 @@ import {validateResearch} from '../shared/research-validator.mjs';
 import {coverageFor} from './partial-quotes.mjs';
 import {project,envelope} from './project.mjs';
 
+export function collectibleMember(member,pool,day){
+ if(typeof member.eligibleAfter!=='string'||member.eligibleAfter>day)return false;
+ if(!pool.selectionPolicy)return true; // Preserve archived registry readability.
+ const source=pool.sourceAsOf;
+ return pool.selectionPolicy==='qqq-current-v1'&&!!source&&source<=day&&
+  (Date.parse(day)-Date.parse(source))/86400000<=7&&pool.latestQQQSymbols?.includes(member.symbol);
+}
 export function eligibleMembers(pool,day,limit=8){
- return pool.members.filter(m=>m.lastAttemptDay!==day&&(!pool.selectionPolicy||pool.latestQQQSymbols.includes(m.symbol)))
+ return pool.members.filter(m=>m.lastAttemptDay!==day&&collectibleMember(m,pool,day))
   .sort((a,b)=>(a.symbol==='ANT'?-1:b.symbol==='ANT'?1:0)||
     (a.inspectedAt||'').localeCompare(b.inspectedAt||'')||(b.weight||0)-(a.weight||0)||a.symbol.localeCompare(b.symbol))
   .slice(0,limit);
@@ -17,12 +24,13 @@ export function eligibleMembers(pool,day,limit=8){
 export async function refreshPool(snapshot,{inspect=inspectPoolMember,benchmark=yahoo,clock=()=>new Date().toISOString(),limit=8,reservedSymbols}={}){
  const before=snapshot.markets.US,pool=before.macro.researchPool;
  if(!pool)return {unchanged:true};
- const day=before.macro.marketAsOf,work=reservedSymbols?pool.members.filter(m=>reservedSymbols.includes(m.symbol)&&(!pool.selectionPolicy||pool.latestQQQSymbols.includes(m.symbol))).slice(0,8):eligibleMembers(pool,day,limit);
+ const day=before.macro.marketAsOf,work=reservedSymbols?pool.members.filter(m=>reservedSymbols.includes(m.symbol)&&collectibleMember(m,pool,day)).slice(0,8):eligibleMembers(pool,day,limit);
  if(!work.length)return {unchanged:true};
  const next=structuredClone(snapshot),block=next.markets.US,p=block.macro.researchPool;
  const observations=new Map(block.stocks.map(s=>[s.symbol,s]));
  let reference=[];
- try{reference=await benchmark('QQQ','US',day);}catch{}
+ try{reference=await benchmark('QQQ','US',day);}catch{return {unchanged:true,reason:'QQQ_BENCHMARK_UNAVAILABLE'};}
+ if(reference.at(-1)?.date!==day)return {unchanged:true,reason:'QQQ_BENCHMARK_DATE_NOT_READY'};
  const benchmarks={QQQ:reference};
  const context={market:'US',cutoff:day,benchmarks,macro:block.macro,createdAt:clock()};
  let collected=0;

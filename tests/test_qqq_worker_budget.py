@@ -10,6 +10,8 @@ def test_onboarding_crash_keeps_roster_and_reserves_unique_requests_before_io():
     original=json.loads(gzip.decompress((root/'data/snapshot.json.gz').read_bytes()))
     payload=json.loads((root/'docs/qqq-holdings-20261222.json').read_text())
     snapshot=audit_qqq(original,'2026-12-24T02:00:00+00:00',lambda:payload,lambda:{})
+    # Reservation behavior is tested on the first eligible close.
+    snapshot["markets"]["US"]["macro"]["marketAsOf"]="2026-12-24"
     entry={'snapshot':snapshot}
     book=Mock();book.values_get.return_value={'values':[]}
     writes=[]
@@ -28,3 +30,15 @@ def test_onboarding_crash_keeps_roster_and_reserves_unique_requests_before_io():
     assert len(writes)==1
     assert writes[0]['snapshot']['markets']['US']['stocks']==original['markets']['US']['stocks']
     assert len(writes[0]['snapshot']['markets']['US']['macro']['researchPool']['members'])==63
+
+
+def test_ineligible_close_never_reserves_budget_or_starts_node():
+    root=Path(__file__).resolve().parents[1]
+    original=json.loads(gzip.decompress((root/'data/snapshot.json.gz').read_bytes()))
+    payload=json.loads((root/'docs/qqq-holdings-20261222.json').read_text())
+    snapshot=audit_qqq(original,'2026-12-24T02:00:00Z',lambda:payload,lambda:{})
+    snapshot['markets']['US']['macro']['marketAsOf']='2026-12-23'
+    book=Mock()
+    with patch.object(worker,'write_rows') as writes,patch.object(worker.subprocess,'run') as node:
+        worker.refresh_pool_members(book,'node',{'snapshot':snapshot})
+    writes.assert_not_called();node.assert_not_called()

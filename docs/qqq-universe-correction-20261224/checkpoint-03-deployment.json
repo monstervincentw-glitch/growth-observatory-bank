@@ -1,0 +1,27 @@
+{
+  "bankCodeCommit": "3e9669bc98b0a8370d1de3f09574e375d138ca67",
+  "privateCodeCommit": "a664aeb2d5a65ffb49d25f3030f8a366d27d6aa5",
+  "dataPublication": "SHEETS_AND_GITHUB_VERIFIED_MATCH",
+  "tests": "all five test groups passed",
+  "financialAndPriceRequests": 0,
+  "render": "live",
+  "renderDeployment": "dep-dcmaiqv40ujc73a9n4s0",
+  "unintendedRuns": {
+    "51515072590": {
+      "status": "failed",
+      "published": false
+    },
+    "51515072587": {
+      "status": "failed",
+      "researchCommit": "3498aee737e2cf03438799d41fba95f37dea7c45",
+      "performanceCommit": "77a59f5d951330a1fe15e875638b74940a0b1e22",
+      "performanceFiles": [
+        "primary/TW/input-recovery.json",
+        "runs/51515072587-1.json",
+        "status.json"
+      ],
+      "reason": "existing broad push triggers; no changes to TW research snapshot or historical return curves from the correction"
+    }
+  },
+  "bankVisualVerification": "BLOCKED_STALE_RUNNING_HELPERS_AND_NO_COMMUNITY_CLOUD_OWNER_LOGIN"
+}

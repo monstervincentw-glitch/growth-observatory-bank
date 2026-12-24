@@ -1,0 +1,17 @@
+✔ short price history stays invalid for normal strategy acquisition (1.43771ms)
+✔ pending quote/financial data never changes existing stock inputs or creates a signal (238.314904ms)
+✔ a fully verified new member is accepted by both projection and strict research validation (224.201546ms)
+✔ 429 stops the group and leaves untouched members available for a later session (197.334889ms)
+✔ pre-entry session makes zero benchmark, quote or financial requests, including reserved work (13.763562ms)
+✔ missing or stale QQQ benchmark stops before all constituent requests (122.721756ms)
+✔ all percentiles and signals use QQQ only; financial inputs, marks and TW are untouched (177.363234ms)
+✔ removed members are denied entry immediately while retained for exit review (129.901624ms)
+✔ stale, future or unknown membership never silently broadens the pool (21.987755ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1108.694136

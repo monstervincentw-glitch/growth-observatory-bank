@@ -318,6 +318,7 @@ def repair_saved_bank_basis(book, node, entry):
 def refresh_pool_members(book, node, initial=None):
     from research import decode_envelope
     from pool_check import envelope
+    from shared.pool_membership import collectible_members
     # Each group checkpoints its budget before I/O. At most 64 unique members/day,
     # eight at a time; no repeated member request after a worker restart.
     for group in range(8):
@@ -325,12 +326,12 @@ def refresh_pool_members(book, node, initial=None):
         block=entry["snapshot"]["markets"]["US"]
         pool=block["macro"].get("researchPool")
         day=block["macro"]["marketAsOf"]
-        if not pool or not any(m.get("lastAttemptDay")!=day and (not pool.get("selectionPolicy") or m["symbol"] in pool["latestQQQSymbols"]) for m in pool["members"]):return
+        available=collectible_members(pool,day)
+        if not available:return
         today=datetime.now(ZoneInfo("Asia/Taipei")).date().isoformat()
         used=pool.get("collectionGroups",0) if pool.get("collectionBudgetDay")==today else 0
         if used>=8:return
-        selected=sorted((m for m in pool['members'] if m.get('lastAttemptDay')!=day and (not pool.get('selectionPolicy') or m['symbol'] in pool['latestQQQSymbols'])),
-                        key=lambda m:(m['symbol']!='ANT',m.get('inspectedAt',''),-m.get('weight',0),m['symbol']))[:8]
+        selected=available[:8]
         reserved=[m['symbol'] for m in selected]
         for m in selected:m['lastAttemptDay']=day
         pool.update(collectionBudgetDay=today,collectionGroups=used+1)
@@ -343,7 +344,9 @@ def refresh_pool_members(book, node, initial=None):
                 source.write_text(json.dumps({"snapshot":entry["snapshot"],"reservedSymbols":reserved}))
                 subprocess.run([node,"--max-old-space-size=192",str(ROOT/"engine/pool-job.mjs"),str(source),str(target)],cwd=ROOT,check=True,timeout=600)
                 outcome=json.loads(target.read_text())
-            if outcome.get("unchanged"):return
+            if outcome.get("unchanged"):
+                print(json.dumps({"qqq_pool_deferred":{"reason":outcome.get("reason","NO_WORK"),"reserved":len(reserved)}}),flush=True)
+                return
             decode_envelope(outcome["rows"])
             latest=decode_envelope(book.values_get("bank_snapshot!A1:E300").get("values",[]))
             if latest["checksum"]!=decode_envelope(checkpoint)["checksum"]:raise RuntimeError("股票池收集期間出現較新發布，保留較新批次")

@@ -124,3 +124,19 @@ def enable_qqq_selection(pool, instant):
                 selectionConfiguredAt=pool.get("selectionConfiguredAt") or instant,
                 historicalMembershipVerified=False,selectionBasis="LIVE_OBSERVED_QQQ_NOT_HISTORICAL_MEMBERSHIP")
     return pool
+
+def collectible_members(pool, day):
+    """Plan acquisition before reservations or I/O; never fetch future signals."""
+    if not pool:
+        return []
+    if pool.get("selectionPolicy"):
+        source=pool.get("sourceAsOf")
+        if (pool["selectionPolicy"]!=SELECTION_POLICY or not source or source>day
+                or (datetime.fromisoformat(day)-datetime.fromisoformat(source)).days>7):
+            return []
+    selected=set(pool.get("latestQQQSymbols",[]))
+    return sorted((m for m in pool.get("members",[])
+                   if m.get("lastAttemptDay")!=day and m.get("eligibleAfter")
+                   and m["eligibleAfter"]<=day
+                   and (not pool.get("selectionPolicy") or m["symbol"] in selected)),
+                  key=lambda m:(m["symbol"]!="ANT",m.get("inspectedAt", ""),-m.get("weight",0),m["symbol"]))
