@@ -1,0 +1,61 @@
+{
+  "asof": "2026-12-23",
+  "members": [
+    {
+      "symbol": "BKR",
+      "cik": 1701605,
+      "reports": [
+        {
+          "accessionNumber": "0001701605-26-000035",
+          "filingDate": "2026-10-28",
+          "reportDate": "2026-09-30",
+          "form": "10-Q",
+          "primaryDocument": "bkr-20260930.htm",
+          "acceptanceDateTime": "2026-10-28T20:09:17.000Z",
+          "url": "https://www.sec.gov/Archives/edgar/data/1701605/000170160526000035/bkr-20260930.htm",
+          "path": "public-missing-prices/sec-filings/1701605/000170160526000035/bkr-20260930.htm",
+          "saved": true
+        },
+        {
+          "accessionNumber": "0001701605-26-000007",
+          "filingDate": "2026-02-05",
+          "reportDate": "2025-12-31",
+          "form": "10-K",
+          "primaryDocument": "bkr-20251231.htm",
+          "acceptanceDateTime": "2026-02-05T21:16:11.000Z",
+          "url": "https://www.sec.gov/Archives/edgar/data/1701605/000170160526000007/bkr-20251231.htm",
+          "path": "public-missing-prices/sec-filings/1701605/000170160526000007/bkr-20251231.htm",
+          "saved": true
+        }
+      ]
+    },
+    {
+      "symbol": "KLAC",
+      "cik": 319201,
+      "reports": [
+        {
+          "accessionNumber": "0000319201-26-000034",
+          "filingDate": "2026-10-29",
+          "reportDate": "2026-09-30",
+          "form": "10-Q",
+          "primaryDocument": "klac-20260930.htm",
+          "acceptanceDateTime": "2026-10-29T20:08:32.000Z",
+          "url": "https://www.sec.gov/Archives/edgar/data/319201/000031920126000034/klac-20260930.htm",
+          "path": "public-missing-prices/sec-filings/319201/000031920126000034/klac-20260930.htm",
+          "saved": true
+        },
+        {
+          "accessionNumber": "0000319201-26-000027",
+          "filingDate": "2026-08-06",
+          "reportDate": "2026-06-30",
+          "form": "10-K",
+          "primaryDocument": "klac-20260630.htm",
+          "acceptanceDateTime": "2026-08-06T20:35:27.000Z",
+          "url": "https://www.sec.gov/Archives/edgar/data/319201/000031920126000027/klac-20260630.htm",
+          "path": "public-missing-prices/sec-filings/319201/000031920126000027/klac-20260630.htm",
+          "saved": true
+        }
+      ]
+    }
+  ]
+}

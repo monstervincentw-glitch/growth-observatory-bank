@@ -1,0 +1,20 @@
+{
+  "AEP": {
+    "period": "2026-09-30",
+    "status": "ok",
+    "fields_and_age_ok": true,
+    "missing": []
+  },
+  "EXC": {
+    "period": "2026-09-30",
+    "status": "ok",
+    "fields_and_age_ok": true,
+    "missing": []
+  },
+  "XEL": {
+    "period": "2026-09-30",
+    "status": "ok",
+    "fields_and_age_ok": true,
+    "missing": []
+  }
+}

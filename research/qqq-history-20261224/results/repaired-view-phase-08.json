@@ -1,0 +1,23 @@
+{
+  "phase": "08",
+  "rows": 101,
+  "current_fields_and_age_ok": 84,
+  "same_period_repairs": [
+    "ABNB",
+    "CMCSA",
+    "DASH",
+    "DDOG",
+    "GEHC",
+    "META",
+    "MSTR",
+    "REGN",
+    "SHOP",
+    "WDAY"
+  ],
+  "quote_sources": 101,
+  "formal_admission_changed": false,
+  "historical_events_changed": false,
+  "performance_emitted": false,
+  "csv": "QQQ_101_Repaired_Data_Stage08_20261224.csv",
+  "csv_sha256": "f867a12cabec0e8ad9f1f882d25d6bd17b1b1685a061867888709d58b8e099c2"
+}

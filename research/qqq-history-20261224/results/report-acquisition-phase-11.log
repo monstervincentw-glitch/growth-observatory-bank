@@ -1,0 +1,61 @@
+{
+  "asof": "2026-12-23",
+  "members": [
+    {
+      "symbol": "ADP",
+      "cik": 8670,
+      "reports": [
+        {
+          "accessionNumber": "0000008670-26-000044",
+          "filingDate": "2026-10-30",
+          "reportDate": "2026-09-30",
+          "form": "10-Q",
+          "primaryDocument": "adp-20260930.htm",
+          "acceptanceDateTime": "2026-10-30T18:53:10.000Z",
+          "url": "https://www.sec.gov/Archives/edgar/data/8670/000000867026000044/adp-20260930.htm",
+          "path": "public-missing-prices/sec-filings/8670/000000867026000044/adp-20260930.htm",
+          "saved": true
+        },
+        {
+          "accessionNumber": "0000008670-26-000030",
+          "filingDate": "2026-08-05",
+          "reportDate": "2026-06-30",
+          "form": "10-K",
+          "primaryDocument": "adp-20260630.htm",
+          "acceptanceDateTime": "2026-08-05T20:01:47.000Z",
+          "url": "https://www.sec.gov/Archives/edgar/data/8670/000000867026000030/adp-20260630.htm",
+          "path": "public-missing-prices/sec-filings/8670/000000867026000030/adp-20260630.htm",
+          "saved": true
+        }
+      ]
+    },
+    {
+      "symbol": "PCAR",
+      "cik": 75362,
+      "reports": [
+        {
+          "accessionNumber": "0001193125-26-436124",
+          "filingDate": "2026-10-28",
+          "reportDate": "2026-09-30",
+          "form": "10-Q",
+          "primaryDocument": "pcar-20260930.htm",
+          "acceptanceDateTime": "2026-10-28T20:05:56.000Z",
+          "url": "https://www.sec.gov/Archives/edgar/data/75362/000119312526436124/pcar-20260930.htm",
+          "path": "public-missing-prices/sec-filings/75362/000119312526436124/pcar-20260930.htm",
+          "saved": true
+        },
+        {
+          "accessionNumber": "0001193125-26-057025",
+          "filingDate": "2026-02-18",
+          "reportDate": "2025-12-31",
+          "form": "10-K",
+          "primaryDocument": "pcar-20251231.htm",
+          "acceptanceDateTime": "2026-02-18T21:06:26.000Z",
+          "url": "https://www.sec.gov/Archives/edgar/data/75362/000119312526057025/pcar-20251231.htm",
+          "path": "public-missing-prices/sec-filings/75362/000119312526057025/pcar-20251231.htm",
+          "saved": true
+        }
+      ]
+    }
+  ]
+}

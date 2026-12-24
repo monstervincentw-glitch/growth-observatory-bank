@@ -1,0 +1,83 @@
+{
+  "phase": "06_CURRENT_SHARE_FILINGS",
+  "request_budget": 8,
+  "external_requests": 6,
+  "requests": [
+    {
+      "url": "https://data.sec.gov/submissions/CIK0001561550.json",
+      "provider": "SEC",
+      "kind": "identity",
+      "attempts": 1,
+      "started_at": "2026-12-24T15:49:04.853271+00:00",
+      "status": "SUCCESS",
+      "sha256": "8ff08374543279cbba3f558b075d5dd6c265b77fc00d387dc6800b24c2a95780",
+      "bytes": 156832,
+      "research_path": "public-missing-prices/sec-submissions/DDOG.json",
+      "production_admission_approved": false
+    },
+    {
+      "url": "https://data.sec.gov/submissions/CIK0001326801.json",
+      "provider": "SEC",
+      "kind": "identity",
+      "attempts": 1,
+      "started_at": "2026-12-24T15:49:09.941229+00:00",
+      "status": "SUCCESS",
+      "sha256": "f0fb6b99ab64b91b3694a9bf9941b1245e0fa54537502d4563eba8aa7d98ba55",
+      "bytes": 157191,
+      "research_path": "public-missing-prices/sec-submissions/META.json",
+      "production_admission_approved": false
+    },
+    {
+      "url": "https://data.sec.gov/submissions/CIK0001327811.json",
+      "provider": "SEC",
+      "kind": "identity",
+      "attempts": 1,
+      "started_at": "2026-12-24T15:49:13.726561+00:00",
+      "status": "SUCCESS",
+      "sha256": "244888bc9b60720cfff1f2a8ebae4665f3c809839e6b252abf046d4214ad2167",
+      "bytes": 161434,
+      "research_path": "public-missing-prices/sec-submissions/WDAY.json",
+      "production_admission_approved": false
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1561550/000162828026070292/ddog-20260930.htm",
+      "provider": "SEC",
+      "kind": "financial",
+      "attempts": 1,
+      "started_at": "2026-12-24T15:49:50.633896+00:00",
+      "status": "SUCCESS",
+      "sha256": "23507de6d1e0b1944d82723c6d4abef97a7c3ab09e87ee086f0090e6ee024b6d",
+      "bytes": 1681218,
+      "research_path": "public-missing-prices/sec-filings/1561550/000162828026070292/ddog-20260930.htm",
+      "production_admission_approved": false
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm",
+      "provider": "SEC",
+      "kind": "financial",
+      "attempts": 1,
+      "started_at": "2026-12-24T15:49:54.966535+00:00",
+      "status": "SUCCESS",
+      "sha256": "bab4e87d2c06782af7dbd8863d6088d6523f70c0ad41b62ac1b7586187566b69",
+      "bytes": 1826167,
+      "research_path": "public-missing-prices/sec-filings/1326801/000162828026066773/meta-20260930.htm",
+      "production_admission_approved": false
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1327811/000132781126000058/wday-20261031.htm",
+      "provider": "SEC",
+      "kind": "financial",
+      "attempts": 1,
+      "started_at": "2026-12-24T15:49:58.683351+00:00",
+      "status": "SUCCESS",
+      "sha256": "ef5da1a630aeb6fd86933ec7a88b5f8eb8d846fff66f4408bd48ba01da9f71b2",
+      "bytes": 1714824,
+      "research_path": "public-missing-prices/sec-filings/1327811/000132781126000058/wday-20261031.htm",
+      "production_admission_approved": false
+    }
+  ],
+  "cache_reused": [],
+  "deferred": [],
+  "status": "COMPLETE",
+  "successes": 6
+}

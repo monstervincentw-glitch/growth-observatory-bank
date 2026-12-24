@@ -1,0 +1,30 @@
+{
+  "phase": "11",
+  "rows": 101,
+  "current_fields_and_age_ok": 91,
+  "same_period_repairs": [
+    "ABNB",
+    "ADP",
+    "AEP",
+    "BKR",
+    "CMCSA",
+    "DASH",
+    "DDOG",
+    "EXC",
+    "GEHC",
+    "KLAC",
+    "META",
+    "MSTR",
+    "PCAR",
+    "REGN",
+    "SHOP",
+    "WDAY",
+    "XEL"
+  ],
+  "quote_sources": 101,
+  "formal_admission_changed": false,
+  "historical_events_changed": false,
+  "performance_emitted": false,
+  "csv": "QQQ_101_Repaired_Data_Stage11_20261224.csv",
+  "csv_sha256": "2983d6fa82c730268743406a1690d6fb7e41bbd06be0f76cba63460d0e8ee987"
+}

@@ -1,0 +1,17 @@
+{
+  "phase": "06",
+  "rows": 101,
+  "current_fields_and_age_ok": 78,
+  "same_period_repairs": [
+    "DDOG",
+    "GEHC",
+    "META",
+    "WDAY"
+  ],
+  "quote_sources": 101,
+  "formal_admission_changed": false,
+  "historical_events_changed": false,
+  "performance_emitted": false,
+  "csv": "QQQ_101_Repaired_Data_Stage06_20261224.csv",
+  "csv_sha256": "4f32d1e81c12f3544d8e5d2868c60980797bcffaa64660887cbd32457fddaa89"
+}

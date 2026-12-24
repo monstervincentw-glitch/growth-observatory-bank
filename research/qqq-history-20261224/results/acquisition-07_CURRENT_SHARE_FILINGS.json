@@ -1,0 +1,107 @@
+{
+  "phase": "07_CURRENT_SHARE_FILINGS",
+  "request_budget": 8,
+  "external_requests": 8,
+  "requests": [
+    {
+      "url": "https://data.sec.gov/submissions/CIK0001559720.json",
+      "provider": "SEC",
+      "kind": "identity",
+      "attempts": 1,
+      "started_at": "2026-12-24T15:57:00.781077+00:00",
+      "status": "SUCCESS",
+      "sha256": "3e081d6c2777e900b650d48514904d193a3645650c61fdf5ac03a86ee6174d53",
+      "bytes": 151122,
+      "research_path": "public-missing-prices/sec-submissions/ABNB.json",
+      "production_admission_approved": false
+    },
+    {
+      "url": "https://data.sec.gov/submissions/CIK0001792789.json",
+      "provider": "SEC",
+      "kind": "identity",
+      "attempts": 1,
+      "started_at": "2026-12-24T15:57:07.213668+00:00",
+      "status": "SUCCESS",
+      "sha256": "1a28fc6badecc44029b3054fb09473cd4971e85d1cb6fda36d85eb8b0715a449",
+      "bytes": 156966,
+      "research_path": "public-missing-prices/sec-submissions/DASH.json",
+      "production_admission_approved": false
+    },
+    {
+      "url": "https://data.sec.gov/submissions/CIK0001166691.json",
+      "provider": "SEC",
+      "kind": "identity",
+      "attempts": 1,
+      "started_at": "2026-12-24T15:57:12.435669+00:00",
+      "status": "SUCCESS",
+      "sha256": "afb4153d56295551fcc96fd7870068c2286b36c03b33b7d3cdb5540dc130a9de",
+      "bytes": 148322,
+      "research_path": "public-missing-prices/sec-submissions/CMCSA.json",
+      "production_admission_approved": false
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1559720/000155972026000032/abnb-20260930.htm",
+      "provider": "SEC",
+      "kind": "financial",
+      "attempts": 1,
+      "started_at": "2026-12-24T15:58:31.884984+00:00",
+      "status": "SUCCESS",
+      "sha256": "634a9ad9edb9cbdb94b0546aa1c1aa6350163232ac698fdc1df36a96a1d3a772",
+      "bytes": 1480206,
+      "research_path": "public-missing-prices/sec-filings/1559720/000155972026000032/abnb-20260930.htm",
+      "production_admission_approved": false
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1792789/000179278926000070/dash-20260930.htm",
+      "provider": "SEC",
+      "kind": "financial",
+      "attempts": 1,
+      "started_at": "2026-12-24T15:58:35.152412+00:00",
+      "status": "SUCCESS",
+      "sha256": "c0850bd383b8c7784fbeb0e0972bc9e23b2b44bbda722ffe8819a8ec2d66a278",
+      "bytes": 2266208,
+      "research_path": "public-missing-prices/sec-filings/1792789/000179278926000070/dash-20260930.htm",
+      "production_admission_approved": false
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1166691/000162828026066863/cmcsa-20260930.htm",
+      "provider": "SEC",
+      "kind": "financial",
+      "attempts": 1,
+      "started_at": "2026-12-24T15:58:39.402309+00:00",
+      "status": "SUCCESS",
+      "sha256": "9a5ad191e0f683986ddb87626f83e0e0326c12427a5a8e52efacaea1d4bfe073",
+      "bytes": 1877508,
+      "research_path": "public-missing-prices/sec-filings/1166691/000162828026066863/cmcsa-20260930.htm",
+      "production_admission_approved": false
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1559720/000155972026000004/abnb-20251231.htm",
+      "provider": "SEC",
+      "kind": "financial",
+      "attempts": 1,
+      "started_at": "2026-12-24T16:01:08.187816+00:00",
+      "status": "SUCCESS",
+      "sha256": "60f7e9fa800691354b215972520fdb6e190a784186a03f39686d554481940190",
+      "bytes": 2131407,
+      "research_path": "public-missing-prices/sec-filings/1559720/000155972026000004/abnb-20251231.htm",
+      "production_admission_approved": false
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1166691/000162828026004994/cmcsa-20251231.htm",
+      "provider": "SEC",
+      "kind": "financial",
+      "attempts": 1,
+      "started_at": "2026-12-24T16:01:13.905160+00:00",
+      "status": "SUCCESS",
+      "sha256": "f76c15a7960d64ae5342b1aa810f201090af6ce69274c15a780edd795044ce25",
+      "bytes": 2858139,
+      "research_path": "public-missing-prices/sec-filings/1166691/000162828026004994/cmcsa-20251231.htm",
+      "production_admission_approved": false
+    }
+  ],
+  "cache_reused": [],
+  "deferred": [],
+  "status": "COMPLETE",
+  "successes": 8
+}

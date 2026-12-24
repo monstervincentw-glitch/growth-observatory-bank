@@ -1,0 +1,78 @@
+{
+  "asof": "2026-12-23",
+  "members": [
+    {
+      "symbol": "AEP",
+      "cik": 4904,
+      "reports": [
+        {
+          "accessionNumber": "0000004904-26-000072",
+          "filingDate": "2026-10-28",
+          "reportDate": "2026-09-30",
+          "form": "10-Q",
+          "primaryDocument": "aep-20260930.htm",
+          "acceptanceDateTime": "2026-10-28T14:17:50.000Z",
+          "url": "https://www.sec.gov/Archives/edgar/data/4904/000000490426000072/aep-20260930.htm",
+          "path": "public-missing-prices/sec-filings/4904/000000490426000072/aep-20260930.htm",
+          "saved": true
+        },
+        {
+          "accessionNumber": "0000004904-26-000059",
+          "filingDate": "2026-07-30",
+          "reportDate": "2026-06-30",
+          "form": "10-Q",
+          "primaryDocument": "aep-20260630.htm",
+          "acceptanceDateTime": "2026-07-30T14:12:10.000Z",
+          "url": "https://www.sec.gov/Archives/edgar/data/4904/000000490426000059/aep-20260630.htm",
+          "path": "public-missing-prices/sec-filings/4904/000000490426000059/aep-20260630.htm",
+          "saved": true
+        }
+      ]
+    },
+    {
+      "symbol": "EXC",
+      "cik": 1109357,
+      "reports": [
+        {
+          "accessionNumber": "0001109357-26-000095",
+          "filingDate": "2026-10-30",
+          "reportDate": "2026-09-30",
+          "form": "10-Q",
+          "primaryDocument": "exc-20260930.htm",
+          "acceptanceDateTime": "2026-10-30T16:44:52.000Z",
+          "url": "https://www.sec.gov/Archives/edgar/data/1109357/000110935726000095/exc-20260930.htm",
+          "path": "public-missing-prices/sec-filings/1109357/000110935726000095/exc-20260930.htm",
+          "saved": true
+        },
+        {
+          "accessionNumber": "0001109357-26-000080",
+          "filingDate": "2026-07-30",
+          "reportDate": "2026-06-30",
+          "form": "10-Q",
+          "primaryDocument": "exc-20260630.htm",
+          "acceptanceDateTime": "2026-07-30T17:24:08.000Z",
+          "url": "https://www.sec.gov/Archives/edgar/data/1109357/000110935726000080/exc-20260630.htm",
+          "path": "public-missing-prices/sec-filings/1109357/000110935726000080/exc-20260630.htm",
+          "saved": true
+        }
+      ]
+    },
+    {
+      "symbol": "BKR",
+      "cik": 1701605,
+      "reports": [
+        {
+          "accessionNumber": "0001701605-26-000035",
+          "filingDate": "2026-10-28",
+          "reportDate": "2026-09-30",
+          "form": "10-Q",
+          "primaryDocument": "bkr-20260930.htm",
+          "acceptanceDateTime": "2026-10-28T20:09:17.000Z",
+          "url": "https://www.sec.gov/Archives/edgar/data/1701605/000170160526000035/bkr-20260930.htm",
+          "path": "public-missing-prices/sec-filings/1701605/000170160526000035/bkr-20260930.htm",
+          "saved": true
+        }
+      ]
+    }
+  ]
+}

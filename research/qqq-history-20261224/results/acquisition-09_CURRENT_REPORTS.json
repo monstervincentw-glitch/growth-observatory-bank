@@ -1,0 +1,107 @@
+{
+  "phase": "09_CURRENT_REPORTS",
+  "request_budget": 8,
+  "external_requests": 8,
+  "requests": [
+    {
+      "url": "https://data.sec.gov/submissions/CIK0000004904.json",
+      "provider": "SEC",
+      "kind": "identity",
+      "attempts": 1,
+      "started_at": "2026-12-24T16:06:04.548494+00:00",
+      "status": "SUCCESS",
+      "sha256": "d53b2060d767291f23e51d722986eeab0b21886cdf9fae38040cfbd8a71dfff8",
+      "bytes": 160957,
+      "research_path": "public-missing-prices/sec-submissions/AEP.json",
+      "production_admission_approved": false
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/4904/000000490426000072/aep-20260930.htm",
+      "provider": "SEC",
+      "kind": "financial",
+      "attempts": 1,
+      "started_at": "2026-12-24T16:06:09.169392+00:00",
+      "status": "SUCCESS",
+      "sha256": "a407a8f43a65484e63416ace399427cdcb9fb317bcd6fc1fe9a2b9fd5fccd000",
+      "bytes": 11210551,
+      "research_path": "public-missing-prices/sec-filings/4904/000000490426000072/aep-20260930.htm",
+      "production_admission_approved": false
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/4904/000000490426000059/aep-20260630.htm",
+      "provider": "SEC",
+      "kind": "financial",
+      "attempts": 1,
+      "started_at": "2026-12-24T16:06:13.910396+00:00",
+      "status": "SUCCESS",
+      "sha256": "1e11d0921e27a34883ce3e9e4e93d51a15faa8004a08303ee7a126bd44aebd7c",
+      "bytes": 11042909,
+      "research_path": "public-missing-prices/sec-filings/4904/000000490426000059/aep-20260630.htm",
+      "production_admission_approved": false
+    },
+    {
+      "url": "https://data.sec.gov/submissions/CIK0001109357.json",
+      "provider": "SEC",
+      "kind": "identity",
+      "attempts": 1,
+      "started_at": "2026-12-24T16:06:17.884800+00:00",
+      "status": "SUCCESS",
+      "sha256": "710a6bf37b314598612a19555cc02cdf9905ac5acc1429049280d4f94f0e9d62",
+      "bytes": 170104,
+      "research_path": "public-missing-prices/sec-submissions/EXC.json",
+      "production_admission_approved": false
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1109357/000110935726000095/exc-20260930.htm",
+      "provider": "SEC",
+      "kind": "financial",
+      "attempts": 1,
+      "started_at": "2026-12-24T16:06:20.896654+00:00",
+      "status": "SUCCESS",
+      "sha256": "4cea90cd1a03e2223156836e4ed301b2b71021f2e9de149d3e320d3ec5a3a0a5",
+      "bytes": 9809470,
+      "research_path": "public-missing-prices/sec-filings/1109357/000110935726000095/exc-20260930.htm",
+      "production_admission_approved": false
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1109357/000110935726000080/exc-20260630.htm",
+      "provider": "SEC",
+      "kind": "financial",
+      "attempts": 1,
+      "started_at": "2026-12-24T16:06:25.529393+00:00",
+      "status": "SUCCESS",
+      "sha256": "7e549a65bab6447fbd69a2689c86338d9703d9fcd0ff7db321e8193003301d33",
+      "bytes": 9535017,
+      "research_path": "public-missing-prices/sec-filings/1109357/000110935726000080/exc-20260630.htm",
+      "production_admission_approved": false
+    },
+    {
+      "url": "https://data.sec.gov/submissions/CIK0001701605.json",
+      "provider": "SEC",
+      "kind": "identity",
+      "attempts": 1,
+      "started_at": "2026-12-24T16:09:24.248030+00:00",
+      "status": "SUCCESS",
+      "sha256": "b844d80baf30ad19fa90983367d3157604bd59f2c1d8d2aeca60baf6d4bd410e",
+      "bytes": 161696,
+      "research_path": "public-missing-prices/sec-submissions/BKR.json",
+      "production_admission_approved": false
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1701605/000170160526000035/bkr-20260930.htm",
+      "provider": "SEC",
+      "kind": "financial",
+      "attempts": 1,
+      "started_at": "2026-12-24T16:09:29.021558+00:00",
+      "status": "SUCCESS",
+      "sha256": "9bc17ebe4c55feed195734e723cffecdd9c4d9761f835d57c314232f711cd766",
+      "bytes": 1548028,
+      "research_path": "public-missing-prices/sec-filings/1701605/000170160526000035/bkr-20260930.htm",
+      "production_admission_approved": false
+    }
+  ],
+  "cache_reused": [],
+  "deferred": [],
+  "status": "COMPLETE",
+  "successes": 8
+}

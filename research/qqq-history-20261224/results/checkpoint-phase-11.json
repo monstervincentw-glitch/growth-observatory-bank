@@ -1,0 +1,25 @@
+{
+  "file_name": "QQQ_Historical_Inputs_Batch10_20261225.zip",
+  "bytes": 1038837,
+  "sha256": "9134cbd0597af16f1a8c19dcd903feba78a9c447c13f7311e5ea06dad0d3ffd8",
+  "stage": "11",
+  "requests": 6,
+  "successes": 6,
+  "files": {
+    "sec-submissions/ADP.json": "66a96af743a22f678cd26afadde4a58d4fab8ba35d234d41bedd1b4766f1ebfe",
+    "sec-submissions/ADP.json.meta.json": "a43a82492fd5786025078c4496d00eee0a74731a532f09384da79b209190de87",
+    "sec-filings/8670/000000867026000044/adp-20260930.htm": "1306584c7a6423dfcea89f949a34b0cfad8b396555b0b494e42c2f6bc3021043",
+    "sec-filings/8670/000000867026000044/adp-20260930.htm.meta.json": "8611b652df9e781098553e5475c4bab174fc20d0f65b5ccfe985b8a855aa2089",
+    "sec-filings/8670/000000867026000030/adp-20260630.htm": "c9b3e7e0c92fffb3b52b7970d1835aeff02c5d39bd0105dd7217ef7c92367e46",
+    "sec-filings/8670/000000867026000030/adp-20260630.htm.meta.json": "40969d0f79a0e36a3b84416af4ae2eeb1d7289d99fc8c59ae86220aa9322e03f",
+    "sec-submissions/PCAR.json": "14fc79334e74cfd94721f9374eb160aea63ac87c8659a1279e4a509ed6247415",
+    "sec-submissions/PCAR.json.meta.json": "55089cbd4a9a4098735e9064ff75c6d31dbe9ca1a0feb3d453387fb984c8f822",
+    "sec-filings/75362/000119312526436124/pcar-20260930.htm": "53ad9c8cfebd435d00a50b0e145f542b258c53800e87d7bd330fdfbab9805873",
+    "sec-filings/75362/000119312526436124/pcar-20260930.htm.meta.json": "3a57ab29c713bf15e1ae198c9f7dacbe5d05cbbd7a0f0cc1ec65db5bf4d63f05",
+    "sec-filings/75362/000119312526057025/pcar-20251231.htm": "c9025798c90b1d4a359bc3b037dbbcd1f2eb446330e421de46c7e2b5389ed992",
+    "sec-filings/75362/000119312526057025/pcar-20251231.htm.meta.json": "da5fe7ce2f4f5140f8c0a86b9d7851c155ae125c450a3f704b9612ee571213c7"
+  },
+  "research_only": true,
+  "saved_date_local": "2026-12-25",
+  "source_acquired_local_date": "2026-12-25"
+}

@@ -1,0 +1,70 @@
+{
+  "phase": "10_CURRENT_REPORTS",
+  "request_budget": 8,
+  "external_requests": 4,
+  "requests": [
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1701605/000170160526000007/bkr-20251231.htm",
+      "provider": "SEC",
+      "kind": "financial",
+      "attempts": 1,
+      "started_at": "2026-12-24T16:10:57.786805+00:00",
+      "status": "SUCCESS",
+      "sha256": "8445493502b8feba588cd3e43de7d9dc2f7f69d6345c31c43188ae52a359c1e8",
+      "bytes": 2215997,
+      "research_path": "public-missing-prices/sec-filings/1701605/000170160526000007/bkr-20251231.htm",
+      "production_admission_approved": false
+    },
+    {
+      "url": "https://data.sec.gov/submissions/CIK0000319201.json",
+      "provider": "SEC",
+      "kind": "identity",
+      "attempts": 1,
+      "started_at": "2026-12-24T16:11:01.776541+00:00",
+      "status": "SUCCESS",
+      "sha256": "3eb76cfb6d67ca130730955560ed1710edb7a8a18e30a046c2b0a8d0d361a45f",
+      "bytes": 159118,
+      "research_path": "public-missing-prices/sec-submissions/KLAC.json",
+      "production_admission_approved": false
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/319201/000031920126000034/klac-20260930.htm",
+      "provider": "SEC",
+      "kind": "financial",
+      "attempts": 1,
+      "started_at": "2026-12-24T16:11:05.594992+00:00",
+      "status": "SUCCESS",
+      "sha256": "4f614983c8d1d30249542f441959261265794887ea6723ee3cd6bffd60a1412e",
+      "bytes": 1858931,
+      "research_path": "public-missing-prices/sec-filings/319201/000031920126000034/klac-20260930.htm",
+      "production_admission_approved": false
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/319201/000031920126000027/klac-20260630.htm",
+      "provider": "SEC",
+      "kind": "financial",
+      "attempts": 1,
+      "started_at": "2026-12-24T16:11:10.387568+00:00",
+      "status": "SUCCESS",
+      "sha256": "f8d95b8efbdc25e128eeab4c2c80b6a259884e4dc283946dfd89583ae76ff5de",
+      "bytes": 2917505,
+      "research_path": "public-missing-prices/sec-filings/319201/000031920126000027/klac-20260630.htm",
+      "production_admission_approved": false
+    }
+  ],
+  "cache_reused": [
+    {
+      "url": "https://data.sec.gov/submissions/CIK0001701605.json",
+      "path": "public-missing-prices/sec-submissions/BKR.json",
+      "sha256": "b844d80baf30ad19fa90983367d3157604bd59f2c1d8d2aeca60baf6d4bd410e"
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1701605/000170160526000035/bkr-20260930.htm",
+      "path": "public-missing-prices/sec-filings/1701605/000170160526000035/bkr-20260930.htm",
+      "sha256": "9bc17ebe4c55feed195734e723cffecdd9c4d9761f835d57c314232f711cd766"
+    }
+  ],
+  "deferred": [],
+  "status": "COMPLETE",
+  "successes": 4
+}

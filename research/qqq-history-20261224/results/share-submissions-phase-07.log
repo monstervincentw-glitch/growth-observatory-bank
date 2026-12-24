@@ -1,0 +1,51 @@
+{
+  "scope": "CURRENT_RESEARCH_ONLY",
+  "asof": "2026-12-23",
+  "members": [
+    {
+      "symbol": "ABNB",
+      "cik": 1559720,
+      "period": "2026-09-30",
+      "filing": {
+        "accessionNumber": "0001559720-26-000032",
+        "filingDate": "2026-11-05",
+        "reportDate": "2026-09-30",
+        "form": "10-Q",
+        "primaryDocument": "abnb-20260930.htm",
+        "acceptanceDateTime": "2026-11-05T21:09:09.000Z"
+      },
+      "submissions_path": "public-missing-prices/sec-submissions/ABNB.json",
+      "status": "PINNED"
+    },
+    {
+      "symbol": "DASH",
+      "cik": 1792789,
+      "period": "2026-09-30",
+      "filing": {
+        "accessionNumber": "0001792789-26-000070",
+        "filingDate": "2026-10-30",
+        "reportDate": "2026-09-30",
+        "form": "10-Q",
+        "primaryDocument": "dash-20260930.htm",
+        "acceptanceDateTime": "2026-10-30T20:12:30.000Z"
+      },
+      "submissions_path": "public-missing-prices/sec-submissions/DASH.json",
+      "status": "PINNED"
+    },
+    {
+      "symbol": "CMCSA",
+      "cik": 1166691,
+      "period": "2026-09-30",
+      "filing": {
+        "accessionNumber": "0001628280-26-066863",
+        "filingDate": "2026-10-22",
+        "reportDate": "2026-09-30",
+        "form": "10-Q",
+        "primaryDocument": "cmcsa-20260930.htm",
+        "acceptanceDateTime": "2026-10-22T18:57:29.000Z"
+      },
+      "submissions_path": "public-missing-prices/sec-submissions/CMCSA.json",
+      "status": "PINNED"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "operation": "create_library_file",
+  "status": "succeeded",
+  "path": "/QQQ_Historical_Inputs_Batch05_20261224.zip",
+  "file_id": "file_00000000b61492068cdd7981caccf4d0",
+  "library_file_id": "libfile_0c235c0aa88c8191a0781d3e6d8503cb",
+  "file_name": "QQQ_Historical_Inputs_Batch05_20261224.zip",
+  "current_version_number": 0,
+  "restored_from_version_number": null,
+  "xattrs": [
+    {
+      "name": "user.library-file-version",
+      "value": "0"
+    }
+  ],
+  "directory_id": "libdir_f57b814ab44c8191a61da775d367eaa3",
+  "mime_type": "application/zip",
+  "library_artifact_type": "other",
+  "file_size_bytes": 517008,
+  "external_connectors_accessed": false
+}

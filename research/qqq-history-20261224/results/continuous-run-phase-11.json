@@ -1,0 +1,69 @@
+{
+  "saved_date_local": "2026-12-25",
+  "as_of_close": "2026-12-23",
+  "stages": {
+    "06": {
+      "current_fields_and_age_ok": 78,
+      "library_file_id": "libfile_0c235c0aa88c8191a0781d3e6d8503cb",
+      "archive": "QQQ_Historical_Inputs_Batch05_20261224.zip"
+    },
+    "07": {
+      "current_fields_and_age_ok": 81,
+      "library_file_id": "libfile_d1adabc356b481918997ec932ec1df03",
+      "archive": "QQQ_Historical_Inputs_Batch06_20261224.zip"
+    },
+    "08": {
+      "current_fields_and_age_ok": 84,
+      "library_file_id": "libfile_62d22b14d6348191bad99626073f3988",
+      "archive": "QQQ_Historical_Inputs_Batch07_20261224.zip"
+    },
+    "09": {
+      "current_fields_and_age_ok": 87,
+      "library_file_id": "libfile_5b2d8f68e6d481918603b759801087df",
+      "archive": "QQQ_Historical_Inputs_Batch08_20261225.zip"
+    },
+    "10": {
+      "current_fields_and_age_ok": 89,
+      "library_file_id": "libfile_0037da0f3aac8191979d6787e893b78f",
+      "archive": "QQQ_Historical_Inputs_Batch09_20261225.zip"
+    },
+    "11": {
+      "current_fields_and_age_ok": 91,
+      "library_file_id": "libfile_516621559d048191a515601e13ed5a36",
+      "archive": "QQQ_Historical_Inputs_Batch10_20261225.zip"
+    }
+  },
+  "current_financial_fields_and_age_ok": 91,
+  "quote_sources_saved": 101,
+  "official_universe": 101,
+  "formal_observed": 38,
+  "formal_pending": 63,
+  "strategy_pass_count_not_inferred": true,
+  "tests_passed": 65,
+  "offline_replay_passed": true,
+  "public_source_requests_this_run": 40,
+  "cumulative_public_source_requests": 174,
+  "remaining_current_data_symbols": [
+    "ANT",
+    "ASML",
+    "CCEP",
+    "FER",
+    "HONA",
+    "MDLN",
+    "NBIS",
+    "PDD",
+    "SPCX",
+    "TRI"
+  ],
+  "historical_performance_emitted": false,
+  "historical_membership_status": "CANDIDATE_NDX_RECONSTRUCTION_NOT_EXACT_QQQ_HOLDINGS",
+  "formal_admission_changed": false,
+  "source_sync_blocker": {
+    "market": "US",
+    "symbol": "ETSY",
+    "day": "2026-12-23",
+    "published_close": 74.91999816894531,
+    "daily_close": 74.41,
+    "action": "INVESTIGATE_DO_NOT_OVERRIDE_OR_RELAX_TOLERANCE"
+  }
+}

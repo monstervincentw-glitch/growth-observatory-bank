@@ -1,0 +1,27 @@
+{
+  "file_name": "QQQ_Historical_Inputs_Batch07_20261224.zip",
+  "bytes": 1029227,
+  "sha256": "c94af771c132b3b25a9a942005d5b01c918194682b4ee46316be701f7c765dff",
+  "stage": "08",
+  "requests": 8,
+  "successes": 8,
+  "files": {
+    "sec-submissions/MSTR.json": "248036bee7cc94bc8721eac93964c2d250931a2721fca935a6df83b76097c34a",
+    "sec-submissions/MSTR.json.meta.json": "b183304d1db7f16713161422765dc494b6807c851829a77fffbdfa73f39de1b4",
+    "sec-submissions/REGN.json": "dcc101004e551ccbaa78f7d46c364a1624611ce34d13e5dff593a44bebf8d249",
+    "sec-submissions/REGN.json.meta.json": "76a037067bc841e152cd351d93403bdd25ffbdb17c2ab643821bba41da22ae34",
+    "sec-submissions/SHOP.json": "57c22921294e8988be9c1a105860f38c7a27d6b70f8b9d250e09c0abdd7bcf02",
+    "sec-submissions/SHOP.json.meta.json": "b822a0f2d04ad9d76dbfd46ba5d87e93ab8006e380b77acdf660d2170792450b",
+    "sec-filings/1050446/000105044626000060/mstr-20260930.htm": "e75c33caca74a67a4b2ec2a38bdfa4fc481c71efb17b54aec0f85890518750b2",
+    "sec-filings/1050446/000105044626000060/mstr-20260930.htm.meta.json": "2ae1bc80f28c4d5bdf87f7670d098b5473a6bca930809fd17f9a98422916274e",
+    "sec-filings/872589/000087258926000034/regn-20260930.htm": "dc2a9ee0fafecde5532b918ec0666454895b1a4888cbb477f36c471e7b72b094",
+    "sec-filings/872589/000087258926000034/regn-20260930.htm.meta.json": "2d8936629a27e1370f263f16480639925360ab0d1f3ee10015481462881463cf",
+    "sec-filings/1594805/000159480526000068/shop-20260930.htm": "fb40c1fe1b87f5ec87c137de084deb93e9fdf56e3e62ac46ddabf0be4976318a",
+    "sec-filings/1594805/000159480526000068/shop-20260930.htm.meta.json": "1fa5029cd6fa42dceb799a9e2079bd3cec418ae225e125a2e03838269cb854e4",
+    "sec-filings/872589/000087258926000008/regn-20251231.htm": "eb77b269a7bc0227b5156f113f8ffdf631787b409f452bfadd4a6bd51b3072d5",
+    "sec-filings/872589/000087258926000008/regn-20251231.htm.meta.json": "ca5ca9c09ad15108bd42753486fd06e8f1b1772807ac1fc220b7b54674e573e1",
+    "sec-filings/1594805/000159480526000007/shop-20251231.htm": "1d66856a6250de74f72f8425151bc152eeeb2ff18002b868a7c391f4aaaed1fc",
+    "sec-filings/1594805/000159480526000007/shop-20251231.htm.meta.json": "3fca0aa5a3598023238bb019240e0abcdf7081f5a8ca40a41fad898d2dd403df"
+  },
+  "research_only": true
+}

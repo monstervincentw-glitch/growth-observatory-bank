@@ -1,0 +1,23 @@
+{
+  "file_name": "QQQ_Historical_Inputs_Batch05_20261224.zip",
+  "bytes": 517008,
+  "sha256": "5224821a52b989781cf9a97f24c2d15783f3d1ea06049b78fabfb19d496bca9b",
+  "stage": "06_CURRENT_SHARE_FILINGS",
+  "requests": 6,
+  "successes": 6,
+  "files": {
+    "sec-submissions/DDOG.json": "8ff08374543279cbba3f558b075d5dd6c265b77fc00d387dc6800b24c2a95780",
+    "sec-submissions/DDOG.json.meta.json": "d4aed928d03de6c1c1fd35e61b320f22ae03bc5d0704a5cc7741835ddb8c219b",
+    "sec-submissions/META.json": "f0fb6b99ab64b91b3694a9bf9941b1245e0fa54537502d4563eba8aa7d98ba55",
+    "sec-submissions/META.json.meta.json": "e28eb667f850c80553def23798c8043110af8b19ed5ccf58a6520645b1e8e6ef",
+    "sec-submissions/WDAY.json": "244888bc9b60720cfff1f2a8ebae4665f3c809839e6b252abf046d4214ad2167",
+    "sec-submissions/WDAY.json.meta.json": "c069d39e4a143e0f47d166313b14d7f1c9b681eb9240a3101936ca7e80363f33",
+    "sec-filings/1561550/000162828026070292/ddog-20260930.htm": "23507de6d1e0b1944d82723c6d4abef97a7c3ab09e87ee086f0090e6ee024b6d",
+    "sec-filings/1561550/000162828026070292/ddog-20260930.htm.meta.json": "b5e31e980264e5f3b0bd52348666240b900217cac558eb78deddfe3d25631fee",
+    "sec-filings/1326801/000162828026066773/meta-20260930.htm": "bab4e87d2c06782af7dbd8863d6088d6523f70c0ad41b62ac1b7586187566b69",
+    "sec-filings/1326801/000162828026066773/meta-20260930.htm.meta.json": "619943d2e18001ef38ce3733e2d91db25cd9c02105fa87a7a1772c0b41efdfdb",
+    "sec-filings/1327811/000132781126000058/wday-20261031.htm": "ef5da1a630aeb6fd86933ec7a88b5f8eb8d846fff66f4408bd48ba01da9f71b2",
+    "sec-filings/1327811/000132781126000058/wday-20261031.htm.meta.json": "cd4eaccaa59295761984b53cb813cd0d41c4f85b226388467f191640736a007f"
+  },
+  "research_only": true
+}

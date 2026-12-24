@@ -1,0 +1,51 @@
+{
+  "scope": "CURRENT_RESEARCH_ONLY",
+  "asof": "2026-12-23",
+  "members": [
+    {
+      "symbol": "DDOG",
+      "cik": 1561550,
+      "period": "2026-09-30",
+      "filing": {
+        "accessionNumber": "0001628280-26-070292",
+        "filingDate": "2026-11-04",
+        "reportDate": "2026-09-30",
+        "form": "10-Q",
+        "primaryDocument": "ddog-20260930.htm",
+        "acceptanceDateTime": "2026-11-04T22:22:04.000Z"
+      },
+      "submissions_path": "public-missing-prices/sec-submissions/DDOG.json",
+      "status": "PINNED"
+    },
+    {
+      "symbol": "META",
+      "cik": 1326801,
+      "period": "2026-09-30",
+      "filing": {
+        "accessionNumber": "0001628280-26-066773",
+        "filingDate": "2026-10-22",
+        "reportDate": "2026-09-30",
+        "form": "10-Q",
+        "primaryDocument": "meta-20260930.htm",
+        "acceptanceDateTime": "2026-10-22T00:00:08.000Z"
+      },
+      "submissions_path": "public-missing-prices/sec-submissions/META.json",
+      "status": "PINNED"
+    },
+    {
+      "symbol": "WDAY",
+      "cik": 1327811,
+      "period": "2026-10-31",
+      "filing": {
+        "accessionNumber": "0001327811-26-000058",
+        "filingDate": "2026-11-24",
+        "reportDate": "2026-10-31",
+        "form": "10-Q",
+        "primaryDocument": "wday-20261031.htm",
+        "acceptanceDateTime": "2026-11-24T21:03:21.000Z"
+      },
+      "submissions_path": "public-missing-prices/sec-submissions/WDAY.json",
+      "status": "PINNED"
+    }
+  ]
+}

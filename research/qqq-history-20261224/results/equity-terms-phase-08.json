@@ -1,0 +1,32 @@
+[
+  {
+    "symbol": "REGN",
+    "cik": 872589,
+    "filing": {
+      "accessionNumber": "0000872589-26-000008",
+      "filingDate": "2026-02-04",
+      "reportDate": "2025-12-31",
+      "form": "10-K",
+      "primaryDocument": "regn-20251231.htm",
+      "acceptanceDateTime": "2026-02-04T14:08:38.000Z"
+    },
+    "url": "https://www.sec.gov/Archives/edgar/data/872589/000087258926000008/regn-20251231.htm",
+    "path": "public-missing-prices/sec-filings/872589/000087258926000008/regn-20251231.htm",
+    "saved": true
+  },
+  {
+    "symbol": "SHOP",
+    "cik": 1594805,
+    "filing": {
+      "accessionNumber": "0001594805-26-000007",
+      "filingDate": "2026-02-11",
+      "reportDate": "2025-12-31",
+      "form": "10-K",
+      "primaryDocument": "shop-20251231.htm",
+      "acceptanceDateTime": "2026-02-11T12:03:35.000Z"
+    },
+    "url": "https://www.sec.gov/Archives/edgar/data/1594805/000159480526000007/shop-20251231.htm",
+    "path": "public-missing-prices/sec-filings/1594805/000159480526000007/shop-20251231.htm",
+    "saved": true
+  }
+]

@@ -1,0 +1,21 @@
+{
+  "file_name": "QQQ_Historical_Inputs_Batch09_20261225.zip",
+  "bytes": 574154,
+  "sha256": "74f6f34f40c418b6fc94e123ce2306f772cec57fb4c0f19d8a3ec8b11041b4e0",
+  "stage": "10",
+  "requests": 4,
+  "successes": 4,
+  "files": {
+    "sec-filings/1701605/000170160526000007/bkr-20251231.htm": "8445493502b8feba588cd3e43de7d9dc2f7f69d6345c31c43188ae52a359c1e8",
+    "sec-filings/1701605/000170160526000007/bkr-20251231.htm.meta.json": "e92281cf775c1b624cd579829435ae369622a8cf62efdff12a6e98145a442775",
+    "sec-submissions/KLAC.json": "3eb76cfb6d67ca130730955560ed1710edb7a8a18e30a046c2b0a8d0d361a45f",
+    "sec-submissions/KLAC.json.meta.json": "c069b7fa6a909ed14fa96959fe691270a0b37245e4cadfa125c40b8dc19954bf",
+    "sec-filings/319201/000031920126000034/klac-20260930.htm": "4f614983c8d1d30249542f441959261265794887ea6723ee3cd6bffd60a1412e",
+    "sec-filings/319201/000031920126000034/klac-20260930.htm.meta.json": "2c6282a42cfb349fc5933ad7f5288174dc533dd9366524b517283828fb30f397",
+    "sec-filings/319201/000031920126000027/klac-20260630.htm": "f8d95b8efbdc25e128eeab4c2c80b6a259884e4dc283946dfd89583ae76ff5de",
+    "sec-filings/319201/000031920126000027/klac-20260630.htm.meta.json": "dcb8bd0642d1feed2ad4476d96c6968927305141c33a6a217cb8e6d8e8774da6"
+  },
+  "research_only": true,
+  "saved_date_local": "2026-12-25",
+  "source_acquired_local_date": "2026-12-25"
+}

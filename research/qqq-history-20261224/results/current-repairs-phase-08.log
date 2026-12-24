@@ -1,0 +1,67 @@
+{
+  "phase": "08_CURRENT_SHARE_AND_CFO_REPAIRS",
+  "as_of_close": "2026-12-23",
+  "all_repair_fields_and_age_ok": true,
+  "financial_provider_requests_for_cached_CFO": 0,
+  "historical_events_changed": false,
+  "formal_admission_changed": false,
+  "valuation_class_and_corporate_action_gate": "Separate price/class/split check still required before formal valuation",
+  "future_action_note": {
+    "symbol": "META",
+    "effective_date": "2027-01-19",
+    "applied_to_20261223": false,
+    "source": "Same pinned 2026 Q3 filing; future Class C recapitalization is recorded, not applied"
+  }
+}
+{
+  "DDOG": {
+    "shares": 361042545,
+    "cfo_margin": 0.29627545835082525,
+    "fields_and_age_ok": true
+  },
+  "META": {
+    "shares": 2556241253,
+    "cfo_margin": 0.5508431082009553,
+    "fields_and_age_ok": true
+  },
+  "WDAY": {
+    "shares": 238000000,
+    "cfo_margin": 0.3095512082853855,
+    "fields_and_age_ok": true
+  },
+  "ABNB": {
+    "shares": 589000000,
+    "cfo_margin": 0.3597215244383837,
+    "fields_and_age_ok": true
+  },
+  "DASH": {
+    "shares": 435976331,
+    "cfo_margin": 0.17308481331692163,
+    "fields_and_age_ok": true
+  },
+  "CMCSA": {
+    "shares": 3551006335,
+    "cfo_margin": 0.25793260436567617,
+    "fields_and_age_ok": true
+  },
+  "MSTR": {
+    "shares": 422354607,
+    "cfo_margin": -0.014870233879975681,
+    "fields_and_age_ok": true
+  },
+  "REGN": {
+    "shares": 103447859,
+    "cfo_margin": 0.286810051964347,
+    "fields_and_age_ok": true
+  },
+  "SHOP": {
+    "shares": 1286522012,
+    "cfo_margin": 0.18931319263076163,
+    "fields_and_age_ok": true
+  },
+  "GEHC": {
+    "shares": 452137831.0,
+    "cfo_margin": 0.11161436428340343,
+    "fields_and_age_ok": true
+  }
+}

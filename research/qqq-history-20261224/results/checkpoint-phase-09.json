@@ -1,0 +1,29 @@
+{
+  "file_name": "QQQ_Historical_Inputs_Batch08_20261225.zip",
+  "bytes": 1965063,
+  "sha256": "544ccbd798813032c2a056e80ec31e18068b433f57514e2155f73250c23ce33c",
+  "stage": "09",
+  "requests": 8,
+  "successes": 8,
+  "files": {
+    "sec-submissions/AEP.json": "d53b2060d767291f23e51d722986eeab0b21886cdf9fae38040cfbd8a71dfff8",
+    "sec-submissions/AEP.json.meta.json": "ca2fe77a2d6cd9b79d0cf9331cb64bd2063cf1274a7e6d63cb35bd018ab499d7",
+    "sec-filings/4904/000000490426000072/aep-20260930.htm": "a407a8f43a65484e63416ace399427cdcb9fb317bcd6fc1fe9a2b9fd5fccd000",
+    "sec-filings/4904/000000490426000072/aep-20260930.htm.meta.json": "101c05646ff2c12dcdd4c229284e5bbd717a4289dc699380e446649eef34d123",
+    "sec-filings/4904/000000490426000059/aep-20260630.htm": "1e11d0921e27a34883ce3e9e4e93d51a15faa8004a08303ee7a126bd44aebd7c",
+    "sec-filings/4904/000000490426000059/aep-20260630.htm.meta.json": "26723ff202bb789dc1dee03a09f8cada80babf382ad5cb39633bbe4dbd782028",
+    "sec-submissions/EXC.json": "710a6bf37b314598612a19555cc02cdf9905ac5acc1429049280d4f94f0e9d62",
+    "sec-submissions/EXC.json.meta.json": "b537f5c71d4798bf73fc6d17c20f39bd92dc9e17253144bed602b2fc2e14af58",
+    "sec-filings/1109357/000110935726000095/exc-20260930.htm": "4cea90cd1a03e2223156836e4ed301b2b71021f2e9de149d3e320d3ec5a3a0a5",
+    "sec-filings/1109357/000110935726000095/exc-20260930.htm.meta.json": "2a39da42f1f4bdcb531e22ce066f0d085266127dc6fa0a080c375ffa00403331",
+    "sec-filings/1109357/000110935726000080/exc-20260630.htm": "7e549a65bab6447fbd69a2689c86338d9703d9fcd0ff7db321e8193003301d33",
+    "sec-filings/1109357/000110935726000080/exc-20260630.htm.meta.json": "adc2300b7c0612e73bc92cc8b30b5b9a218f0df88156c8b04921ef2c1f9e7e5f",
+    "sec-submissions/BKR.json": "b844d80baf30ad19fa90983367d3157604bd59f2c1d8d2aeca60baf6d4bd410e",
+    "sec-submissions/BKR.json.meta.json": "dae7fdd2063008d5db1c48de5b779f597fa5d0404bdca059353da8da9a49b185",
+    "sec-filings/1701605/000170160526000035/bkr-20260930.htm": "9bc17ebe4c55feed195734e723cffecdd9c4d9761f835d57c314232f711cd766",
+    "sec-filings/1701605/000170160526000035/bkr-20260930.htm.meta.json": "4f651575d8dbcbe49f149159db547ffdc2f1eb52497902a68cf661ffaf73e59a"
+  },
+  "research_only": true,
+  "saved_date_local": "2026-12-25",
+  "source_acquired_local_date": "2026-12-25"
+}
