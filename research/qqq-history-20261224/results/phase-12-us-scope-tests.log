@@ -1,0 +1,77 @@
+..
+----------------------------------------------------------------------
+Ran 2 tests in 0.012s
+
+OK
+{
+  "schema": 1,
+  "run": "test",
+  "scope": "US",
+  "through": "2026-12-23",
+  "source_batch": "test",
+  "TW_changed": false,
+  "phases": [
+    {
+      "phase": 1,
+      "errors": {
+        "US": "US_RECOVERY_BATCH_BUDGET"
+      }
+    },
+    {
+      "phase": 2,
+      "errors": {}
+    }
+  ],
+  "status": "COMPLETE",
+  "US": {
+    "through": "2026-12-23",
+    "status": "VERIFIED",
+    "valuationThrough": "2026-12-23"
+  },
+  "three_report": {
+    "through": "2026-12-23",
+    "status": "VERIFIED"
+  }
+}
+{
+  "schema": 1,
+  "run": "test",
+  "scope": "US",
+  "through": "2026-12-23",
+  "source_batch": "test",
+  "TW_changed": false,
+  "phases": [
+    {
+      "phase": 1,
+      "errors": {
+        "US": "403 rejected"
+      }
+    }
+  ],
+  "status": "STOPPED_WITH_CHECKPOINT",
+  "error": "US price recovery stopped: {'US': '403 rejected'}"
+}
+{
+  "schema": 1,
+  "run": "test",
+  "scope": "US",
+  "through": "2026-12-23",
+  "source_batch": "test",
+  "TW_changed": false,
+  "phases": [
+    {
+      "phase": 1,
+      "errors": {}
+    }
+  ],
+  "status": "COMPLETE",
+  "US": {
+    "through": "2026-12-23",
+    "status": "VERIFIED",
+    "valuationThrough": "2026-12-23"
+  },
+  "three_report": {
+    "through": "2026-12-23",
+    "status": "VERIFIED"
+  }
+}

@@ -4,7 +4,7 @@
   "stage": "historical-input-recovery-preflight-and-batch-01",
   "login_required": false,
   "market_data_api_requests": {
-    "price": 71,
+    "price": 73,
     "financial": 87,
     "macro": 0,
     "identity": 16
@@ -2353,6 +2353,55 @@
       "deferred": [],
       "status": "COMPLETE",
       "successes": 6
+    },
+    {
+      "phase": "12_RETAINED_QUOTE_DATE_DIAGNOSIS",
+      "request_budget": 2,
+      "external_requests": 2,
+      "requests": [
+        {
+          "provider": "Yahoo",
+          "kind": "price",
+          "symbol": "ETSY",
+          "url": "https://query1.finance.yahoo.com/v8/finance/chart/ETSY?period1=1797984000&period2=1798070400&interval=1d&events=div%2Csplits&includePrePost=false",
+          "attempts": 1,
+          "status": "SUCCESS",
+          "quote": {
+            "price_date": "2026-12-23",
+            "currency": "USD",
+            "open": 75.37000274658203,
+            "high": 75.37000274658203,
+            "low": 73.48999786376953,
+            "close": 74.41000366210938,
+            "volume": 1584700,
+            "quote_scope": "RESEARCH_QUOTE_NOT_FORMAL_ADMISSION"
+          },
+          "sha256": "b95d7583c4d223149b2afe57ba158d3ad02a06ac05a636af4bfb2ba4e0137502",
+          "bytes": 1298,
+          "research_path": "public-missing-prices/quote-corroboration/2026-12-23/ETSY_yahoo.json",
+          "production_admission_approved": false
+        },
+        {
+          "provider": "FinMind",
+          "kind": "price",
+          "symbol": "ETSY",
+          "url": "https://api.finmindtrade.com/api/v4/data?dataset=USStockPrice&data_id=ETSY&start_date=2026-12-22&end_date=2026-12-23",
+          "attempts": 1,
+          "status": "SUCCESS",
+          "dates": [
+            "2026-12-22",
+            "2026-12-23"
+          ],
+          "sha256": "e1bd9b286d517d621de1a327c2fbe2aeef5eaf2fe7dfe2f387c00898f830a1be",
+          "bytes": 293,
+          "research_path": "public-missing-prices/quote-corroboration/2026-12-23/ETSY_finmind.json",
+          "production_admission_approved": false
+        }
+      ],
+      "cache_reused": [],
+      "deferred": [],
+      "status": "COMPLETE",
+      "successes": 2
     }
   ],
   "new_raw_data_policy": "Current-issuer raw files acquired from official SEC mapping and current QQQ roster; historical security-lineage approval remains pending. No old/reused ticker fetched.",

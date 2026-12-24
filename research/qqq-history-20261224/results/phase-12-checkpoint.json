@@ -1,0 +1,21 @@
+{
+  "phase": "12",
+  "saved_date_local": "2026-12-25",
+  "primary_source_requests": 2,
+  "cumulative_public_source_requests": 176,
+  "price_tests_passed": 15,
+  "continuation_tests_passed": 9,
+  "US_scope_tests_passed": 2,
+  "unchanged_TW_price_tests_passed": 4,
+  "main_fix_commit": "0e86153995067a385ab7f9b3f52cf2022fd4751c",
+  "main_fix_files_hash_verified": 11,
+  "workflow_status": "PUBLISHED_WAITING_FOR_EXECUTION",
+  "current_data_field_readiness": 91,
+  "formal_QQQ_roster": 101,
+  "frozen_close": "2026-12-23",
+  "formal_observed": 38,
+  "formal_pending": 63,
+  "historical_QQQ_performance_emitted": false,
+  "new_workflow_source_ledger": "research-data/us-continuation-recovery/request-log.json",
+  "new_workflow_result": "research-data/us-continuation-recovery/result.json"
+}

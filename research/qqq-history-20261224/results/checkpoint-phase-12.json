@@ -1,0 +1,15 @@
+{
+  "stage": "12",
+  "file_name": "QQQ_Historical_Inputs_Batch11_20261225.zip",
+  "bytes": 2529,
+  "sha256": "6f144fd94ffd6e342f0b72ce0854297deb2f4b2a24a2c82cdc295f27ea38a7da",
+  "files": {
+    "public-missing-prices/quote-corroboration/2026-12-23/ETSY_yahoo.json": "b95d7583c4d223149b2afe57ba158d3ad02a06ac05a636af4bfb2ba4e0137502",
+    "public-missing-prices/quote-corroboration/2026-12-23/ETSY_finmind.json.meta.json": "3315553b1906e8f50d97a60ccb0b8bbd568b47c63d8f165be40783ec067d437e",
+    "public-missing-prices/quote-corroboration/2026-12-23/ETSY_finmind.json": "e1bd9b286d517d621de1a327c2fbe2aeef5eaf2fe7dfe2f387c00898f830a1be",
+    "public-missing-prices/quote-corroboration/2026-12-23/ETSY_yahoo.json.meta.json": "f26fbceeddf5ab01f5504ab057668059181411d9eed066824f487085e339a62d"
+  },
+  "requests": 2,
+  "successes": 2,
+  "research_only": true
+}

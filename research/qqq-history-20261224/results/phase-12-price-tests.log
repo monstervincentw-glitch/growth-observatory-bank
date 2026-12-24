@@ -1,0 +1,23 @@
+✔ GTM half-cent precision keeps precise daily price (1.248741ms)
+✔ wrong cents, nonfinite values and large mismatches remain rejected (0.442129ms)
+✔ the complete continuation command recovers an earlier retained date without changing the snapshot (220.919677ms)
+✔ the complete command still rejects a genuine same-date published-price disagreement (151.652452ms)
+✔ each phase enforces eight source requests and later phases reuse saved responses (350.04344ms)
+✔ a rejected source is recorded and not retried in a later phase (282.029482ms)
+✔ one failed symbol retains its own price and does not cancel its neighbor (1.556957ms)
+✔ partial coverage accounts for inactive and retained symbols without claiming completion (1.110932ms)
+✔ real retained 12/22 close corroborates only 12/22; independent sources confirm 12/23 (2.287823ms)
+✔ same-session source disagreement still blocks (0.534449ms)
+✔ missing primary or secondary current bar cannot be filled with the prior close (0.26455ms)
+✔ wrong symbol, duplicate or future source date blocks (0.403772ms)
+✔ unverified or unmarked retained row cannot invoke recovery (0.374066ms)
+✔ missing or conflicting overlap and changed adjustment basis stay blocked (0.489942ms)
+✔ invalid OHLC and volume stay blocked (0.525526ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1169.686074

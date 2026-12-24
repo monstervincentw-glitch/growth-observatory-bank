@@ -1,0 +1,12 @@
+✔ official OHLC resolves 5434 while retaining the prior adjusted-price basis (1.982839ms)
+✔ wrong date, unconfirmed close and missing adjusted overlap remain blocked (0.562298ms)
+✔ one new official session appends to a saved series without another provider request (0.555378ms)
+✔ TWSE daily report identity, column names and numeric precision are checked (0.361424ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 152.902996
