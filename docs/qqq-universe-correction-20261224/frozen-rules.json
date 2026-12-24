@@ -1,0 +1,10 @@
+{
+  "purpose": "Freeze strategy parameters while correcting membership; membership gating addition is separately reviewed",
+  "files": {
+    "engine/rules.ts": "75eb7d717c58fca58eb992a11b16d76ef291d3e76388b19649adbb232f7e2f3c",
+    "engine/three-report-entry.mjs": "9984755b6733bf6a02fe6f02fbc27ef3d827701e08a63d63217bc22ab173d6c3",
+    "performance/primary_engine/us/config.json": "15f9b9ad83c17617e2daad38b2482d56326f5d0940a52d242d55df569df763e3",
+    "performance/three_report_kernel.py": "db4d7d2e8ce8934fa8a280925a29f7440cd088800b81b1c7ca7c5cb0aab2352b"
+  },
+  "backtestStatus": "LEGACY_FIXED_COHORT_NOT_QQQ_VALIDATED"
+}

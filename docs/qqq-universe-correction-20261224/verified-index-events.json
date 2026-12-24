@@ -1,0 +1,44 @@
+[
+  {
+    "index": "NDX",
+    "announcedAt": "2026-12-11T20:00:00-05:00",
+    "effectiveBeforeOpen": "2026-12-21",
+    "added": [
+      "ANT",
+      "GM",
+      "HLT",
+      "KMB",
+      "MDLN"
+    ],
+    "removed": [
+      "ALNY",
+      "CRWV",
+      "DXCM",
+      "MCHP",
+      "ODFL"
+    ],
+    "source": "https://www.nasdaq.com/press-release/nasdaq-announces-annual-reconstitution-nasdaq-100-indexr-2026-12-12",
+    "kind": "OFFICIAL_CHANGE_ANNOUNCEMENT_NOT_FULL_MEMBERSHIP"
+  },
+  {
+    "index": "NDX",
+    "announcedAt": "2026-06-11T20:00:00-04:00",
+    "effectiveBeforeOpen": "2026-06-22",
+    "added": [
+      "ALAB",
+      "CRWV",
+      "NBIS",
+      "RKLB",
+      "TER"
+    ],
+    "removed": [
+      "CHTR",
+      "CTSH",
+      "INSM",
+      "VRSK",
+      "ZS"
+    ],
+    "source": "https://www.nasdaq.com/press-release/nasdaq-100-indexr-june-2026-quarterly-changes-2026-06-12",
+    "kind": "OFFICIAL_CHANGE_ANNOUNCEMENT_NOT_FULL_MEMBERSHIP"
+  }
+]

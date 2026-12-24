@@ -1,0 +1,13 @@
+{
+  "scope": "US only; no TW, holdings, or historical return overwrite",
+  "bank_head": "29863c024c38e766e23395621066362e32639a60",
+  "private_head": "9a9b00d34306c3eff975fcef68f3cfb1fa1545f2",
+  "source_file": "docs/qqq-holdings-20261222.json",
+  "source_sha256": "7dff2f083e1ba4f0cb9491554a1146ecf7aab2d8b91069643f9811c40088ab52",
+  "network_budget": {
+    "price_calls": 0,
+    "financial_calls": 0,
+    "membership_calls": 0
+  },
+  "stage": "baseline captured; live selection correction pending; historical PIT reconstruction pending"
+}

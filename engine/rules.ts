@@ -1,3 +1,4 @@
+import {selectionAllowed} from '../shared/pool-membership.mjs';
 import {MACRO_RULE,decideFunding} from './macro.ts';
 import type {Instrument,Macro,Evaluation,Financial} from './types.ts';
 export const finite=(v:unknown):v is number=>typeof v==='number'&&Number.isFinite(v);
@@ -37,6 +38,7 @@ export function verifiedFiling(i:Instrument){
  return !!e&&e.period===f.latest_period&&e.releaseKey===f.fundamental_release_key&&Date.parse(e.publishedAt)<=close&&Date.parse(e.verifiedThrough)>=close&&/^https:\/\//.test(e.source);
 }
 export function evaluate(i:Instrument,m:Macro,now=new Date()):Evaluation {
+ const membership=selectionAllowed(i,m);
  const errors=fundamentalReasons(i.financial);const fundamental=errors.length===0;
  const verified=macroVerified(m,now);
  const decision=macroDecision(m,now);
@@ -57,8 +59,8 @@ export function evaluate(i:Instrument,m:Macro,now=new Date()):Evaluation {
  );
  const tradable=tradeChecks.every(check=>check.ok);
  const fresh=researchObservation(i,m.marketAsOf||'')&&days(now.toISOString(),i.priceDate)>=0&&days(now.toISOString(),i.priceDate)<=5;
- const reasons=[...errors,...(!filingVerified?['缺少官方財報申報時間、當時版本及最新申報核對，正式訊號待確認']:[]),...(!funding?[decision==='red'?'全球資金紅燈':'全球資金判定待確認']:[]),...tradeChecks.filter(check=>!check.ok).map(check=>check.reason),...(!complete?['本市場快照未完整發布，暫停正式訊號']:[]),...(!fresh?['資料待更新或來源異常']:[])];
- return {fundamental,filingVerified,funding,tradable,divergence,fresh,primary:complete&&filingVerified&&fundamental&&funding&&tradable&&fresh,buy_hold:complete&&filingVerified&&fundamental&&legacyFunding&&tradable&&fresh&&divergence,reasons,fundamentalReasons:errors};
+ const reasons=[...errors,...(!membership?['不在當期QQQ可選名單，僅保留追蹤']:[]),...(!filingVerified?['缺少官方財報申報時間、當時版本及最新申報核對，正式訊號待確認']:[]),...(!funding?[decision==='red'?'全球資金紅燈':'全球資金判定待確認']:[]),...tradeChecks.filter(check=>!check.ok).map(check=>check.reason),...(!complete?['本市場快照未完整發布，暫停正式訊號']:[]),...(!fresh?['資料待更新或來源異常']:[])];
+ return {fundamental,filingVerified,funding,tradable,divergence,fresh,primary:membership&&complete&&filingVerified&&fundamental&&funding&&tradable&&fresh,buy_hold:membership&&complete&&filingVerified&&fundamental&&legacyFunding&&tradable&&fresh&&divergence,reasons,fundamentalReasons:errors};
 }
 function ranks(values:{key:string,value:number}[]):Map<string,number>{
  const sorted=[...values].sort((a,b)=>a.value-b.value);const out=new Map<string,number>();
@@ -81,7 +83,7 @@ export type RankDetail={parts:{key:RankFactor;value:number;percentile:number;wei
 export function rankInstruments(instruments:Instrument[],macro:Macro,researchDate?:string){
  const pool=instruments.filter(i=>{
   const e=evaluate(i,macro);
-  return e.fundamental&&e.tradable&&(researchDate?researchObservation(i,researchDate):e.fresh&&(i.market==='US'||e.funding));
+  return selectionAllowed(i,macro)&&e.fundamental&&e.tradable&&(researchDate?researchObservation(i,researchDate):e.fresh&&(i.market==='US'||e.funding));
  });
  const getters={
   growth:(i:Instrument)=>i.financial.revenue_growth!,

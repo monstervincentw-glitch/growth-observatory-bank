@@ -1,0 +1,30 @@
+✔ newly fetched TW financials can publish live without claiming filing verification (1.403991ms)
+✔ new live financial version must have genuine first-observed timestamp (0.447406ms)
+✔ financial period rollback stays fatal (0.303649ms)
+✔ live research publication does not become historical replay input (29.222106ms)
+✔ short price history stays invalid for normal strategy acquisition (1.532405ms)
+✔ pending quote/financial data never changes existing stock inputs or creates a signal (390.316956ms)
+✔ a fully verified new member is accepted by both projection and strict research validation (175.374341ms)
+✔ 429 stops the group and leaves untouched members available for a later session (222.715609ms)
+✔ all percentiles and signals use QQQ only; financial inputs, marks and TW are untouched (229.719785ms)
+✔ removed members are denied entry immediately while retained for exit review (129.570548ms)
+✔ stale, future or unknown membership never silently broadens the pool (24.809801ms)
+✔ two declines totaling exactly five or ten percentage points block entry (3.288618ms)
+✔ a single decline or bounce does not trigger the three-report gate (0.382769ms)
+✔ missing numbers, missing fiscal quarters or a stale window are insufficient (0.247664ms)
+✔ each financial release uses its own trailing four quarters and comparison year (1.338522ms)
+✔ manual research backup cannot duplicate the Google-triggered daily writer (1.6286ms)
+✔ US cutoff handles winter and summer time (19.697086ms)
+✔ 429 opens a host circuit, respects Retry-After and never calls same host again (3.786761ms)
+✔ five-minute unchanged revision does one static metadata GET and zero Sheets operations (3.29659ms)
+✔ same successful batch across repeated checks never writes Sheets (1.31068ms)
+✔ same published close skips every market API and research replay before context loading (833.112613ms)
+✔ FinMind JSON quota status stops subsequent calls even when HTTP status is 200 (2.603093ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1234.399798

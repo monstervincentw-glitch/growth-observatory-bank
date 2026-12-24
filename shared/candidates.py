@@ -1,3 +1,4 @@
+from shared.pool_membership import selection_allowed
 """Live market observation filters. This does not replay historical orders."""
 
 MAIN = "主策略"
@@ -21,10 +22,13 @@ def candidate_status(stock, macro, signal_available, market_reason=None):
     fresh = bool(signal_available and e["fresh"])
     quote_ok = bool(stock.get("integrity") and not stock.get("sourceError")
                     and not stock.get("marketEvent"))
-    entry_core = bool(fresh and quote_ok and e["fundamental"] and e["tradable"] and rank)
+    member_ok = selection_allowed(stock,macro) and (stock.get("market")!="US" or (macro.get("researchPool") or {}).get("selectionPolicy")=="qqq-current-v1")
+    entry_core = bool(member_ok and fresh and quote_ok and e["fundamental"] and e["tradable"] and rank)
     buy_ready = entry_core and macro_decision == "non_red"
 
-    if not signal_available:
+    if not member_ok:
+        entry_label = "不在當期QQQ可選名單・僅追蹤"
+    elif not signal_available:
         entry_label = "資料待驗證"
     elif not fresh or not quote_ok:
         entry_label = "行情待核對"
@@ -63,7 +67,7 @@ def candidate_status(stock, macro, signal_available, market_reason=None):
     if not fresh:
         reasons.append(market_reason or "研究資料待更新或驗證")
 
-    divergence_research = bool(rank and e["divergence"])
+    divergence_research = bool(member_ok and rank and e["divergence"])
     return {
         "buy_ready": buy_ready,
         "entry_core": entry_core,

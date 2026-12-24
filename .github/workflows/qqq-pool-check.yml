@@ -4,6 +4,8 @@ on:
     branches: [main, deployment/private-portfolio-v1]
     paths:
       - shared/**
+      - engine/rules.ts
+      - engine/research-selection.mjs
       - engine/pool-job.mjs
       - engine/project.mjs
       - engine/providers.ts
@@ -27,6 +29,6 @@ jobs:
         with:
           python-version: '3.12'
       - name: Validate additive membership and failed-source preservation
-        run: python -m unittest discover -s tests -p 'test_qqq_pool.py' -v
+        run: python -m unittest discover -s tests -p 'test_qqq*.py' -v
       - name: Validate observation promotion, unchanged entry standards and request budget
-        run: node --test tests/qqq-pool.test.mjs
+        run: node --test tests/qqq-pool.test.mjs tests/qqq-selection.test.mjs

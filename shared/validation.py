@@ -4,7 +4,7 @@ import math
 from datetime import date, datetime, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
-from shared.pool_membership import validate_membership
+from shared.pool_membership import validate_membership, selection_allowed
 
 CONTRACT = json.loads(Path(__file__).with_name("research-contract.json").read_text())
 MARKETS = CONTRACT["counts"]
@@ -127,11 +127,11 @@ def validate(snapshot, now=None, expected=None):
             technical = stock["features"]
             drawdown, relative = technical.get("drawdown_126"), technical.get("relative_63")
             divergence = number(drawdown) and -.5 <= drawdown <= -.1 and number(relative) and relative < 0
-            eligible = e["fundamental"] and e["filingVerified"] and e["tradable"] and e["fresh"]
+            eligible = selection_allowed(stock,macro) and e["fundamental"] and e["filingVerified"] and e["tradable"] and e["fresh"]
             legacy = macro.get("legacyStress")
             require(all(type(e[k]) is bool for k in CONTRACT["flags"]) and e["funding"] == (decision == "non_red")
                     and e["divergence"] == divergence and (not e["fundamental"] or f["financial_status"] == "ok")
-                    and bool(r) == (e["fundamental"] and e["tradable"] and e["fresh"])
+                    and bool(r) == (selection_allowed(stock,macro) and e["fundamental"] and e["tradable"] and e["fresh"])
                     and e["primary"] == (eligible and e["funding"])
                     and e["buy_hold"] == (eligible and divergence and macro["status"] == "vintage_verified"
                                          and number(legacy) and legacy <= 1), f"{key} 策略旗標不一致")

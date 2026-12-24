@@ -1,4 +1,4 @@
-import {validateMembership} from './pool-membership.mjs';
+import {selectionAllowed,validateMembership} from './pool-membership.mjs';
 import {validCoverage, retainedQuote} from '../engine/partial-quotes.mjs';
 import contract from './research-contract.json' with { type: 'json' };
 
@@ -76,9 +76,9 @@ export function validateResearch(snapshot, clock = new Date(), expected = {}) {
         e.divergence === (finite(features.drawdown_126) && features.drawdown_126 >= -.5 &&
           features.drawdown_126 <= -.1 && finite(features.relative_63) && features.relative_63 < 0) &&
         (!e.fundamental || f.financial_status === 'ok') &&
-        Boolean(r) === (e.fundamental && e.tradable && e.fresh) &&
-        e.primary === (e.fundamental && e.filingVerified && e.funding && e.tradable && e.fresh) &&
-        e.buy_hold === (e.fundamental && e.filingVerified && e.tradable && e.fresh && e.divergence &&
+        Boolean(r) === (selectionAllowed(stock,macro) && e.fundamental && e.tradable && e.fresh) &&
+        e.primary === (selectionAllowed(stock,macro) && e.fundamental && e.filingVerified && e.funding && e.tradable && e.fresh) &&
+        e.buy_hold === (selectionAllowed(stock,macro) && e.fundamental && e.filingVerified && e.tradable && e.fresh && e.divergence &&
           macro.status === 'vintage_verified' && finite(macro.legacyStress) && macro.legacyStress <= 1), msg+' 策略旗標不一致');
       if (!r) continue;
       const parts = r.detail?.parts, weights = contract.weights[market];

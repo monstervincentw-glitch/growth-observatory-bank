@@ -325,11 +325,11 @@ def refresh_pool_members(book, node, initial=None):
         block=entry["snapshot"]["markets"]["US"]
         pool=block["macro"].get("researchPool")
         day=block["macro"]["marketAsOf"]
-        if not pool or not any(m.get("lastAttemptDay")!=day for m in pool["members"]):return
+        if not pool or not any(m.get("lastAttemptDay")!=day and (not pool.get("selectionPolicy") or m["symbol"] in pool["latestQQQSymbols"]) for m in pool["members"]):return
         today=datetime.now(ZoneInfo("Asia/Taipei")).date().isoformat()
         used=pool.get("collectionGroups",0) if pool.get("collectionBudgetDay")==today else 0
         if used>=8:return
-        selected=sorted((m for m in pool['members'] if m.get('lastAttemptDay')!=day),
+        selected=sorted((m for m in pool['members'] if m.get('lastAttemptDay')!=day and (not pool.get('selectionPolicy') or m['symbol'] in pool['latestQQQSymbols'])),
                         key=lambda m:(m['symbol']!='ANT',m.get('inspectedAt',''),-m.get('weight',0),m['symbol']))[:8]
         reserved=[m['symbol'] for m in selected]
         for m in selected:m['lastAttemptDay']=day
@@ -372,6 +372,15 @@ def run_cycle(client, node, seed):
     qqq_audit = audit_qqq(audited or checked_entry["snapshot"], now())
     audited = qqq_audit or audited
     if audited is not None:
+        if qqq_audit is not None:
+            # Recompute membership-dependent percentiles offline before publication.
+            # This path performs zero price, SEC, or macro requests.
+            node=node or ensure_node()
+            with tempfile.TemporaryDirectory() as folder:
+                source=Path(folder)/"membership.json";target=Path(folder)/"selection.json"
+                source.write_text(json.dumps(audited))
+                subprocess.run([node,str(ROOT/"engine/research-selection.mjs"),str(source),str(target)],cwd=ROOT,check=True,timeout=90)
+                audited=json.loads(target.read_text())["snapshot"]
         rows = pool_envelope(audited)
         incoming = decode_envelope(rows)
         latest = decode_envelope(book.values_get("bank_snapshot!A1:E300").get("values", []))

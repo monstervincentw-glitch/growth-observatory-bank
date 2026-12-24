@@ -1,0 +1,25 @@
+✔ newly fetched TW financials can publish live without claiming filing verification (1.142626ms)
+✔ new live financial version must have genuine first-observed timestamp (0.330159ms)
+✔ financial period rollback stays fatal (0.165681ms)
+✔ live research publication does not become historical replay input (16.273392ms)
+✔ one failed symbol retains its own price and does not cancel its neighbor (4.625487ms)
+✔ partial coverage accounts for inactive and retained symbols without claiming completion (0.979339ms)
+✔ unchanged same-close Taiwan snapshot makes no source request (2.02606ms)
+✔ changed Taiwan financial version is not skipped because its quote is current (27.173176ms)
+✔ HTTP 402 opens the FinMind host circuit before another instrument request (1.261196ms)
+✔ verified same-close US live financials reuse the completed observation without reacquiring sources (0.283678ms)
+✔ short price history stays invalid for normal strategy acquisition (1.902544ms)
+✔ pending quote/financial data never changes existing stock inputs or creates a signal (227.513807ms)
+✔ a fully verified new member is accepted by both projection and strict research validation (219.20116ms)
+✔ 429 stops the group and leaves untouched members available for a later session (135.318703ms)
+✔ all percentiles and signals use QQQ only; financial inputs, marks and TW are untouched (155.592967ms)
+✔ removed members are denied entry immediately while retained for exit review (95.968423ms)
+✔ stale, future or unknown membership never silently broadens the pool (28.260838ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 895.273312

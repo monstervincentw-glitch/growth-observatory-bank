@@ -5,7 +5,7 @@ import hashlib
 import json
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
-from shared.pool_membership import CONTRACT, POLICY, pool_version
+from shared.pool_membership import CONTRACT, POLICY, pool_version, SELECTION_POLICY, enable_qqq_selection
 
 SOURCE='https://dng-api.invesco.com/cache/v1/accounts/en_US/shareclasses/QQQ/holdings/fund?idType=ticker&interval=monthly&productType=ETF'
 TICKERS='https://www.sec.gov/files/company_tickers.json'
@@ -41,7 +41,14 @@ def audit_qqq(snapshot,instant,loader=None,ticker_loader=None):
     at=datetime.fromisoformat(instant.replace('Z','+00:00'))
     day=at.astimezone(ZoneInfo('Asia/Taipei')).date()
     if prior and prior.get('checkedAt') and datetime.fromisoformat(prior['checkedAt'].replace('Z','+00:00')).astimezone(ZoneInfo('Asia/Taipei')).date()==day:
-        return None
+        if prior.get('selectionPolicy')==SELECTION_POLICY or not prior.get('latestQQQSymbols'):return None
+        result=copy.deepcopy(snapshot)
+        block=result['markets']['US']
+        enable_qqq_selection(block['macro']['researchPool'],instant)
+        block['macro']['poolCheck'].update(currentCount=len(prior['latestQQQSymbols']),
+            scope='當期QQQ股票成分；原股票保留池外追蹤',ruleReference='shared/pool_membership.py:qqq-current-v1')
+        result['generatedAt']=instant
+        return result
     result=copy.deepcopy(snapshot)
     base=set(CONTRACT['baselineSymbols']['US'])
     pool=copy.deepcopy(prior) if prior else {'schema':1,'policy':POLICY,'members':[],'observationSymbols':sorted(base)}
@@ -76,14 +83,15 @@ def audit_qqq(snapshot,instant,loader=None,ticker_loader=None):
             sourceHash=hashlib.sha256(json.dumps(payload,sort_keys=True,separators=(',',':')).encode()).hexdigest())
     except Exception as exc:
         pool['sourceError']=type(exc).__name__
+    if pool.get('latestQQQSymbols'):enable_qqq_selection(pool,instant)
     pool['version']=pool_version(base|{m['symbol'] for m in pool['members']})
     block=result['markets']['US']
     pool['observationSymbols']=sorted(s['symbol'] for s in block['stocks'])
     block['macro']['researchPool']=pool
     block['macro']['poolCheck']={'schema':1,'status':'SOURCE_FAILED' if pool['sourceError'] else 'QQQ_SYNCED',
         'checkedAt':instant,'verifiedAt':pool.get('verifiedAt'),'source':SOURCE,'sourceAsOf':pool.get('sourceAsOf'),
-        'ruleReference':'shared/qqq_pool.py:baseline-plus-qqq-v1','scope':'原研究池＋QQQ 股票；保留既有名單','automaticMembershipEnabled':True,'applied':not bool(pool['sourceError']),
-        'currentCount':len(base)+len(pool['members']),'sourceCount':len(pool.get('latestQQQSymbols',[])),
+        'ruleReference':'shared/pool_membership.py:qqq-current-v1','scope':'當期QQQ股票成分；原股票保留池外追蹤','automaticMembershipEnabled':True,'applied':not bool(pool['sourceError']),
+        'currentCount':len(pool.get('latestQQQSymbols',[])),'sourceCount':len(pool.get('latestQQQSymbols',[])),
         'changes':[],'limitation':'新標的依首次觀測後的交易日參與選股；資料不足不產生買入訊號。'}
     result['generatedAt']=instant
     return result
