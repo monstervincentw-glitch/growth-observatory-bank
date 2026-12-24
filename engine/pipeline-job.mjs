@@ -1,3 +1,4 @@
+import {BASE_US} from '../shared/pool-membership.mjs';
 import {installSourceCache} from './source-cache.mjs';
 const sourceCache=installSourceCache();
 // Daily transport adapter. Strategy calculations remain in the existing engine.
@@ -82,6 +83,7 @@ export async function refreshMacroOnly(input,fetchMacro=refreshMacro,clock){
   if(before.macro.quoteCoverage)macro.quoteCoverage=before.macro.quoteCoverage;
   macro.lastMarketPublishedAt=at;
   if(before.macro.poolCheck)macro.poolCheck=before.macro.poolCheck;
+  if(before.macro.researchPool)macro.researchPool=before.macro.researchPool;
   snapshot.generatedAt=at;
   snapshot.markets[market]={...snapshot.markets[market],macro,signalAt:at,
     stocks:before.stocks.map(stock=>({...stock,evaluation:evaluate(stock,macro,clock)}))};
@@ -96,7 +98,7 @@ export function checkQuotes(input, before) {
   const {market, batch} = input;
   if (batch.market !== market || !['REFERENCE_QUOTES_COMPLETE','PARTIAL_REFERENCE_QUOTES'].includes(batch.status))
     throw Error('Google 行情批次尚未完整');
-  const symbols = new Set(before.stocks.map(s => s.symbol));
+  const symbols = new Set(before.stocks.filter(s=>s.market!=="US"||BASE_US.includes(s.symbol)).map(s => s.symbol));
   if (batch.expected !== symbols.size || (new Set([...Object.keys(batch.quotes),...batch.inactive,...batch.missing]).size !== symbols.size || [...batch.inactive,...batch.missing].some(s=>!symbols.has(s))))
     throw Error('Google 行情股票池不符');
   for (const [symbol, q] of Object.entries(batch.quotes)) {
@@ -123,6 +125,7 @@ export async function calculate(input, progress = () => {}, providers = {}) {
   // Same original macro rules, including the already approved CPI overlay.
   const macro = await (providers.refreshMacro||refreshMacro)(batch.day, undefined, market, false, undefined, true);
   if (before.macro.poolCheck) macro.poolCheck = before.macro.poolCheck;
+  if (before.macro.researchPool) macro.researchPool = before.macro.researchPool;
   const now = new Date().toISOString();
   macro.marketComplete = true;
   macro.lastMarketPublishedAt = now;
@@ -130,9 +133,10 @@ export async function calculate(input, progress = () => {}, providers = {}) {
   // Failed symbols must not erase successful checkpoints from earlier attempts.
   const stocks = [], bars = {...runtime.bars}, financialVersions = {...runtime.financialVersions};
   let reused = 0, changed = 0;
+  const coreStocks=before.stocks.filter(s=>market!=="US"||BASE_US.includes(s.symbol));
   const groupSize = market === 'US' ? 1 : 3; // SEC facts stay within the existing free service's memory.
-  for (let offset = 0; offset < before.stocks.length; offset += groupSize) {
-    const results = await Promise.all(before.stocks.slice(offset, offset + groupSize).map(old => refreshIsolated(old, async () => {
+  for (let offset = 0; offset < coreStocks.length; offset += groupSize) {
+    const results = await Promise.all(coreStocks.slice(offset, offset + groupSize).map(old => refreshIsolated(old, async () => {
       const inactive = confirmedInactive(old, batch.day);
       if (inactive) return inactive;
       // Daily version comparison, not a repeat financial audit. Preserve all
@@ -155,6 +159,9 @@ export async function calculate(input, progress = () => {}, providers = {}) {
       if (_bars) bars[stock.symbol] = _bars;
     }
     progress({stage: 'instruments', completed: stocks.length, expected: before.stocks.length});
+  }
+  if(market==='US')for(const old of before.stocks.filter(s=>!BASE_US.includes(s.symbol))){
+    stocks.push(old.priceDate===batch.day?old:{...old,integrity:false,sourceError:'QQQ 新增股票本日行情待補',researchRank:null});
   }
   macro.quoteCoverage=coverageFor(stocks,batch.day,before.macro.quoteCoverage?.lastCompleteDate||before.macro.marketAsOf);
   const checkpoint={bars,financialVersions,providerCooldowns:{...runtime.providerCooldowns,...sourceCache.providerCooldowns},completedDay:macro.quoteCoverage.lastCompleteDate};

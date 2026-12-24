@@ -741,6 +741,9 @@ def render_dashboard(store, portfolio, transactions, block, entry_batch, transit
                 candidate_entry, _, _ = research_snapshot()
                 candidate_block = candidate_entry["snapshot"]["markets"][portfolio["market"]]
                 candidate_value = portfolio_value(account, candidate_block)
+                if portfolio["market"] == "US":
+                    from shared.pool_membership import render_pool
+                    render_pool(st, candidate_block)
             except Exception:
                 st.warning("銀行版候選研究暫時無法讀取，持股更新仍可繼續。")
             else:

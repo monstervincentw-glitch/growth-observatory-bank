@@ -64,7 +64,7 @@ def test_all_failed_attempt_saves_progress_without_replacing_bank_snapshot():
     client=Mock();client.open_by_key.return_value=book
     def calculate(args,**kwargs):
         Path(args[-1]).write_text(json.dumps(outcome));return Mock(returncode=0)
-    with patch('research.decode_envelope',return_value=entry),patch('pool_check.audit',return_value=None), \
+    with patch('research.decode_envelope',return_value=entry),patch('pool_check.audit',return_value=None),patch('shared.qqq_pool.audit_qqq',return_value=None), \
          patch('taiwan_capture.recover_quotes',return_value=None),patch.object(worker,'tab'), \
          patch.object(worker,'include_partial_batches',side_effect=lambda _b,q:q), \
          patch.object(worker,'latest_finance',return_value={}),patch.object(worker.subprocess,'run',side_effect=calculate), \

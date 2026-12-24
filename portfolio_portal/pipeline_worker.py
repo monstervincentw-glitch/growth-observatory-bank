@@ -315,6 +315,49 @@ def repair_saved_bank_basis(book, node, entry):
     return saved
 
 
+def refresh_pool_members(book, node, initial=None):
+    from research import decode_envelope
+    from pool_check import envelope
+    # Each group checkpoints its budget before I/O. At most 64 unique members/day,
+    # eight at a time; no repeated member request after a worker restart.
+    for group in range(8):
+        entry=initial if group==0 and initial is not None else decode_envelope(book.values_get("bank_snapshot!A1:E300").get("values",[]))
+        block=entry["snapshot"]["markets"]["US"]
+        pool=block["macro"].get("researchPool")
+        day=block["macro"]["marketAsOf"]
+        if not pool or not any(m.get("lastAttemptDay")!=day for m in pool["members"]):return
+        today=datetime.now(ZoneInfo("Asia/Taipei")).date().isoformat()
+        used=pool.get("collectionGroups",0) if pool.get("collectionBudgetDay")==today else 0
+        if used>=8:return
+        selected=sorted((m for m in pool['members'] if m.get('lastAttemptDay')!=day),
+                        key=lambda m:(m['symbol']!='ANT',m.get('inspectedAt',''),-m.get('weight',0),m['symbol']))[:8]
+        reserved=[m['symbol'] for m in selected]
+        for m in selected:m['lastAttemptDay']=day
+        pool.update(collectionBudgetDay=today,collectionGroups=used+1)
+        checkpoint=envelope(entry["snapshot"])
+        write_rows(book,"bank_snapshot!A1:E300",checkpoint+[["","","","",""]]*(300-len(checkpoint)))
+        try:
+            node=node or ensure_node()
+            with tempfile.TemporaryDirectory() as folder:
+                source=Path(folder)/"input.json";target=Path(folder)/"output.json"
+                source.write_text(json.dumps({"snapshot":entry["snapshot"],"reservedSymbols":reserved}))
+                subprocess.run([node,"--max-old-space-size=192",str(ROOT/"engine/pool-job.mjs"),str(source),str(target)],cwd=ROOT,check=True,timeout=600)
+                outcome=json.loads(target.read_text())
+            if outcome.get("unchanged"):return
+            decode_envelope(outcome["rows"])
+            latest=decode_envelope(book.values_get("bank_snapshot!A1:E300").get("values",[]))
+            if latest["checksum"]!=decode_envelope(checkpoint)["checksum"]:raise RuntimeError("股票池收集期間出現較新發布，保留較新批次")
+            rows=outcome["rows"]
+            write_rows(book,"bank_snapshot!A1:E300",rows+[["","","","",""]]*(300-len(rows)))
+            print(json.dumps({"qqq_pool":{"collected":outcome["collected"],"pending":outcome["pending"],"batch":outcome["batch"]}}),flush=True)
+            # Throttling stops this day's acquisition rather than cycling groups.
+            state=outcome["snapshot"]["markets"]["US"]["macro"]["researchPool"]
+            if any(m.get("lastAttemptDay")==day and any(t in " ".join(m.get("reasons",[])).lower() for t in ("429","403","cooldown","限流")) for m in state["members"]):return
+        except Exception as exc:
+            print(json.dumps({"qqq_pool_error":type(exc).__name__}),flush=True)
+            return
+
+
 def run_cycle(client, node, seed):
     from research import decode_envelope
     failed = False
@@ -325,6 +368,9 @@ def run_cycle(client, node, seed):
     checked_entry = decode_envelope(book.values_get("bank_snapshot!A1:E300").get("values", []))
     checked_entry = repair_saved_bank_basis(book, node, checked_entry)
     audited = audit(checked_entry["snapshot"], now())
+    from shared.qqq_pool import audit_qqq
+    qqq_audit = audit_qqq(audited or checked_entry["snapshot"], now())
+    audited = qqq_audit or audited
     if audited is not None:
         rows = pool_envelope(audited)
         incoming = decode_envelope(rows)
@@ -345,7 +391,8 @@ def run_cycle(client, node, seed):
                                quotes.get("TW"), get_json, tab, write_rows)
     if recovered:
         quotes["TW"] = recovered
-    needs_us_live = any(not stock.get("marketEvent") and stock["financial"].get("date_basis") != "LIVE_OBSERVED_SEC"
+    from shared.pool_membership import CONTRACT as POOL_CONTRACT
+    needs_us_live = any(stock["symbol"] in POOL_CONTRACT["baselineSymbols"]["US"] and not stock.get("marketEvent") and stock["financial"].get("date_basis") != "LIVE_OBSERVED_SEC"
                         for stock in current_entry["snapshot"]["markets"]["US"]["stocks"])
     if not needs_us_live and all(usable_bank_close(current_entry["snapshot"]["markets"][market]) and batch["day"] <= current_entry["snapshot"]["markets"][market]["macro"]["marketAsOf"]
            and not macro_refresh_required(current_entry["snapshot"]["markets"][market]["macro"])
@@ -484,6 +531,10 @@ def run_once():
     except Exception as error:
         vgt={'status':'PENDING','error':type(error).__name__}
     print(json.dumps({'vgt_sync':vgt}),flush=True)
+    try:
+        refresh_pool_members(client.open_by_key(BOOK),None)
+    except Exception as error:
+        print(json.dumps({'qqq_pool_error':type(error).__name__}),flush=True)
     complete=bool(held.get('complete')) and bank and vgt['status']=='COMPLETE'
     report={'complete':complete,'nextRetry':held.get('nextRetry',time.time()+900)}
     if os.environ.get('PRIVATE_JOB_RESULT_PATH'):

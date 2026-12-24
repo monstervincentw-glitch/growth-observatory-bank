@@ -77,7 +77,7 @@ function verifyEnvelope_(rows) {
   const value=JSON.parse(raw);
   const keys=['generatedAt','historyThrough','jobs','markets','qa','schema','sourceVersion'];
   if(JSON.stringify(Object.keys(value).sort())!==JSON.stringify(keys)||value.schema!==1||
-     value.markets.US.stocks.length!==89||value.markets.TW.stocks.length!==80)
+     !validPool_(value.markets.US)||value.markets.TW.stocks.length!==80)
     throw new Error('公開研究欄位或研究池不符');
   return value;
 }
@@ -126,4 +126,15 @@ function legacyRequests_(snapshot, batch, existing) {
     replace('backtest_summary',backtest.slice(1).map(()=>[compatible]),backtest.length,1,1),
     replace('risk_dashboard',risk.slice(1).map(()=>[compatible]),risk.length,1,1)
   ];
+}
+
+function validPool_(block) {
+  const base=["AAOI","AAPL","ACLS","ADBE","ADI","ADSK","AEIS","AKAM","ALGM","AMAT","AMD","AMKR","AMZN","APP","AVGO","BKNG","CDNS","COHU","CRUS","CRWD","CSCO","DBX","DDOG","DIOD","DOCU","DUOL","EBAY","ENPH","ETSY","FIVN","FORM","FSLR","FTNT","GEN","GOOGL","GTM","ICHR","INTC","INTU","KLAC","LCID","LITE","LRCX","LSCC","MCHP","MDB","META","MGNI","MKSI","MPWR","MRVL","MSFT","MU","NTAP","NTNX","NVDA","NXPI","OKTA","ON","PANW","POWI","PTON","PUBM","QCOM","RIVN","RMBS","ROKU","RPD","SEDG","SITM","SLAB","SMCI","SNPS","STX","SWKS","SYNA","TEAM","TENB","TER","TSLA","TTD","TTWO","TXN","VECO","VIAV","WDAY","WDC","ZM","ZS"], symbols=block.stocks.map(s=>s.symbol), pool=block.macro.researchPool;
+  if(new Set(symbols).size!==symbols.length)return false;
+  if(!pool)return symbols.length===base.length;
+  const all=[...base,...pool.members.map(m=>m.symbol)];
+  const hash=Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256,JSON.stringify(all.sort()),Utilities.Charset.UTF_8).map(b=>(b&255).toString(16).padStart(2,'0')).join('').slice(0,16);
+  return pool.schema===1&&pool.policy==='baseline-plus-qqq-v1'&&new Set(all).size===all.length&&all.length<=1000&&
+    pool.version===hash&&base.every(s=>symbols.includes(s))&&symbols.every(s=>all.includes(s))&&
+    JSON.stringify(pool.observationSymbols)===JSON.stringify(symbols.sort());
 }

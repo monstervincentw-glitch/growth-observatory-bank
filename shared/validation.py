@@ -4,6 +4,7 @@ import math
 from datetime import date, datetime, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
+from shared.pool_membership import validate_membership
 
 CONTRACT = json.loads(Path(__file__).with_name("research-contract.json").read_text())
 MARKETS = CONTRACT["counts"]
@@ -81,7 +82,7 @@ def validate(snapshot, now=None, expected=None):
                 and as_date(cutoff) <= now.astimezone(zone).date() and as_date(cutoff).weekday() < 5
                 and cutoff >= expected.get(market, cutoff) and as_time(macro["lastMarketPublishedAt"]) <= generated
                 and (signal is None or as_time(signal) <= generated)
-                and len(stocks) == count and len({s["symbol"] for s in stocks}) == count,
+                and validate_membership(market, stocks, macro, snapshot["generatedAt"]) == len(stocks),
                 f"{market} 市場快照不完整或交易日不符")
         categories = macro["categoryStates"]
         lights = list(categories.values())

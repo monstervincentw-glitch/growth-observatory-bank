@@ -12,9 +12,9 @@ export function dailyBoundsAgree(bar:Pick<Bar,'high'|'low'|'open'|'close'>):bool
    bar.high!>=Math.max(bar.open,bar.close)*(1-1e-5)&&bar.low!<=Math.min(bar.open,bar.close)*(1+1e-5);
 }
 
-export function validateBars(input:Bar[]):{bars:Bar[];warnings:string[]}{
+export function validateBars(input:Bar[],minimumSessions=252):{bars:Bar[];warnings:string[]}{
  const bars=[...input].sort((a,b)=>a.date.localeCompare(b.date));
- if(bars.length<252)throw new Error('有效行情不足252個交易日');
+ if(bars.length<minimumSessions)throw new Error(`有效行情不足${minimumSessions}個交易日`);
  const warnings:string[]=[];
  const ohlc=(b:Bar)=>[b.open,b.close,b.high,b.low,b.volume,b.adjClose].every(v=>typeof v==='number'&&Number.isFinite(v)&&v>0)&&dailyBoundsAgree(b);
  for(let n=0;n<bars.length;n++){

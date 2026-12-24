@@ -21,7 +21,7 @@ class MacroRefreshSchedule(unittest.TestCase):
         macro = {'marketAsOf': '2026-11-20', 'macro_vintage_date': '2026-11-20',
                  'liveMacroPolicy': worker.LIVE_MACRO_POLICY, 'marketComplete':True}
         snapshot = {'markets': {'US': {'macro': macro, 'stocks': [
-            {'financial': {'date_basis': 'LIVE_OBSERVED_SEC'}}]}}}
+            {'symbol':'AAPL','financial': {'date_basis': 'LIVE_OBSERVED_SEC'}}]}}}
         snapshot['markets']['TW'] = {'macro': macro, 'stocks': []}
         batch = {'day': '2026-11-20'}
         import json
@@ -32,7 +32,7 @@ class MacroRefreshSchedule(unittest.TestCase):
         client = unittest.mock.Mock()
         client.open_by_key.return_value = book
         with patch('research.decode_envelope', return_value={'snapshot': snapshot}), \
-             patch('pool_check.audit', return_value=None), \
+             patch.object(worker,'repair_saved_bank_basis',side_effect=lambda _b,_n,e:e),patch('pool_check.audit', return_value=None),patch('shared.qqq_pool.audit_qqq',return_value=None), \
              patch('taiwan_capture.recover_quotes', return_value=None), \
              patch.object(worker, 'get_json') as source, \
              patch.object(worker, 'latest_finance') as finance:
@@ -45,7 +45,7 @@ class MacroRefreshSchedule(unittest.TestCase):
         import json
         from unittest.mock import Mock
         macro={'marketAsOf':'2026-12-01'}
-        snapshot={'markets':{'US':{'macro':macro,'stocks':[{'financial':{'date_basis':'LIVE_OBSERVED_SEC'}}]},
+        snapshot={'markets':{'US':{'macro':macro,'stocks':[{'symbol':'AAPL','financial':{'date_basis':'LIVE_OBSERVED_SEC'}}]},
                              'TW':{'macro':macro,'stocks':[]}}}
         batch={'day':'2026-12-02'}
         state={'bars':{'A':[]},'attemptDay':'2026-12-02','attempts':1,'nextRetry':2000}
@@ -54,7 +54,7 @@ class MacroRefreshSchedule(unittest.TestCase):
             {'values':[]},{'values':[]},{'values':[['scope','part','parts','sha256','payload'],['runtime']]},{'values':[]}]
         client=Mock();client.open_by_key.return_value=book
         with patch('research.decode_envelope',return_value={'snapshot':snapshot}), \
-             patch('pool_check.audit',return_value=None),patch('taiwan_capture.recover_quotes',return_value=None), \
+             patch.object(worker,'repair_saved_bank_basis',side_effect=lambda _b,_n,e:e),patch('pool_check.audit',return_value=None),patch('shared.qqq_pool.audit_qqq',return_value=None),patch('taiwan_capture.recover_quotes',return_value=None), \
              patch.object(worker,'tab'),patch.object(worker,'unpack',return_value={'US':state}), \
              patch.object(worker.time,'time',return_value=1000),patch.object(worker,'latest_finance') as finance:
             self.assertFalse(worker.run_cycle(client,'node',{'US':{}}))

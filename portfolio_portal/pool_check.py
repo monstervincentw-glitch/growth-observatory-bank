@@ -114,7 +114,8 @@ def comparison(current, source, market, instant, digest, previous=None):
 def audit(snapshot, instant, loader=fetch_source):
     """Return a new snapshot only when due; preserve last verified diff on failure."""
     wanted = [market for market in RULES
-              if due(snapshot['markets'][market]['macro'].get('poolCheck'), instant)]
+              if not (market == 'US' and snapshot['markets'][market]['macro'].get('researchPool'))
+              and due(snapshot['markets'][market]['macro'].get('poolCheck'), instant)]
     if not wanted:
         return None
     result = json.loads(json.dumps(snapshot))
@@ -166,7 +167,7 @@ def render_checks(st, snapshot):
             st.caption(label + '：尚未有每日股票池檢核紀錄。')
             continue
         state = {'MATCHED_BASELINE': '與原保存名單一致', 'PENDING_RULES': '發現名單差異，待原規則確認',
-                 'SOURCE_FAILED': '來源失敗，保留上次成功結果', 'CHECKING': '檢核中'}.get(check.get('status'), '待確認')
+                 'SOURCE_FAILED': '來源失敗，保留上次成功結果', 'QQQ_SYNCED': '已同步 QQQ 成分追蹤', 'CHECKING': '檢核中'}.get(check.get('status'), '待確認')
         st.caption(f"{label}：{state} · 檢查時間 {check.get('checkedAt', '未知')}")
         st.caption(check.get('scope', '原保存研究名單檢核'))
         st.caption(check.get('limitation', ''))
