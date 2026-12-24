@@ -45,6 +45,8 @@ def pool_rows(block):
     pool=block.get("macro",{}).get("researchPool") or {}
     observed={s["symbol"]:s for s in block.get("stocks",[])}
     rows=[]
+    status_names={"ok":"已取得可比財報","insufficient_quarterly_revenue":"可比季度不足",
+                  "incomplete_financial_fields":"財報欄位不足","missing_sec_identity":"公司資料待核對"}
     for item in pool.get("members",[]):
         s=observed.get(item["symbol"])
         q=item.get("quote") or {}
@@ -53,7 +55,7 @@ def pool_rows(block):
             "行情日":s["priceDate"] if s else q.get("priceDate"),
             "收盤":s["close"] if s else q.get("close"),
             "可用交易日":s["features"]["history_sessions"] if s else q.get("history_sessions"),
-            "財報狀態":item.get("financialStatus") or "待取得",
+            "財報狀態":status_names.get(item.get("financialStatus"),"待取得／核對"),
             "最早參與選股日期":item["eligibleAfter"],
             "原因":"｜".join(item.get("reasons") or []),
             "首次納入追蹤":item["firstSeenAt"],"QQQ名單日期":item["sourceAsOf"]})
