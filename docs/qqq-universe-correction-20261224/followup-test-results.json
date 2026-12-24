@@ -1,0 +1,39 @@
+{
+  "results": [
+    {
+      "check": "budget-bank-node",
+      "exitCode": 0,
+      "log": "budget-bank-node.log"
+    },
+    {
+      "check": "budget-bank-python",
+      "exitCode": 0,
+      "log": "budget-bank-python.log"
+    },
+    {
+      "check": "budget-private-python",
+      "exitCode": 0,
+      "log": "budget-private-python.log"
+    },
+    {
+      "check": "budget-private-worker",
+      "exitCode": 0,
+      "log": "budget-private-worker.log"
+    },
+    {
+      "check": "budget-private-node",
+      "exitCode": 0,
+      "log": "budget-private-node.log"
+    }
+  ],
+  "networkProviderRequests": 0,
+  "marketDataWrites": 0,
+  "researchBatchUnchanged": "v29-cf8bb079edc7b724",
+  "productionPrivateDeploymentNotRestarted": true,
+  "authStatus": "USER_POSTPONED",
+  "webResearch": {
+    "searchServiceCalls": 5,
+    "searchQueries": 7
+  },
+  "privatePatchBranch": "fix/qqq-budget-followup-20261224"
+}

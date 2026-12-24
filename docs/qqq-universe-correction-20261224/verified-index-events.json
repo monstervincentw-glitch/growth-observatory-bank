@@ -1,24 +1,142 @@
 [
   {
-    "index": "NDX",
-    "announcedAt": "2026-12-11T20:00:00-05:00",
-    "effectiveBeforeOpen": "2026-12-21",
+    "announcedAt": "2006-12-08T20:02:00-05:00",
+    "effectiveBeforeOpen": "2006-12-18",
     "added": [
-      "ANT",
-      "GM",
-      "HLT",
-      "KMB",
-      "MDLN"
+      "LVLT",
+      "INFY",
+      "VRTX"
     ],
     "removed": [
-      "ALNY",
-      "CRWV",
-      "DXCM",
-      "MCHP",
-      "ODFL"
+      "JDSU",
+      "LNCR",
+      "URBN"
     ],
-    "source": "https://www.nasdaq.com/press-release/nasdaq-announces-annual-reconstitution-nasdaq-100-indexr-2026-12-12",
-    "kind": "OFFICIAL_CHANGE_ANNOUNCEMENT_NOT_FULL_MEMBERSHIP"
+    "source": "https://www.globenewswire.com/news-release/2006/12/09/352255/6948/en/NASDAQ-Announces-the-Annual-Re-Ranking-of-the-NASDAQ-100-Index.html",
+    "sourcePublisher": "Nasdaq, Inc. issuer release",
+    "index": "NDX",
+    "kind": "OFFICIAL_CHANGE_ANNOUNCEMENT_NOT_FULL_MEMBERSHIP",
+    "originalTickersRetained": true,
+    "normalizedFactsSha256": "072b1978f5b77fdb5f1c146d5c32f5d83a6e74bbacbe9b8f0655c852e932a4ce"
+  },
+  {
+    "announcedOn": "2007-12-14",
+    "effectiveBeforeOpen": "2007-12-24",
+    "added": [
+      "HOLX",
+      "FMCN",
+      "HANS",
+      "STLD",
+      "SRCL"
+    ],
+    "removed": [
+      "ERIC",
+      "PTEN",
+      "ROST",
+      "SEPR",
+      "XMSR"
+    ],
+    "source": "https://ir.nasdaq.com/node/59696",
+    "index": "NDX",
+    "kind": "OFFICIAL_CHANGE_ANNOUNCEMENT_NOT_FULL_MEMBERSHIP",
+    "originalTickersRetained": true,
+    "exactAnnouncementTimeVerified": false,
+    "normalizedFactsSha256": "f1f2a1026857127359ebdb5e5db03b417dddab5b791aa74b2862b34c25b1647f"
+  },
+  {
+    "announcedOn": "2010-12-10",
+    "effectiveBeforeOpen": "2010-12-20",
+    "added": [
+      "AKAM",
+      "CTRP",
+      "DLTR",
+      "FFIV",
+      "MU",
+      "NFLX",
+      "WFMI"
+    ],
+    "removed": [
+      "CTAS",
+      "DISH",
+      "FWLT",
+      "HOLX",
+      "JBHT",
+      "LOGI",
+      "PDCO"
+    ],
+    "source": "https://ir.nasdaq.com/news-releases/news-release-details/annual-changes-nasdaq-100-index",
+    "index": "NDX",
+    "kind": "OFFICIAL_CHANGE_ANNOUNCEMENT_NOT_FULL_MEMBERSHIP",
+    "originalTickersRetained": true,
+    "exactAnnouncementTimeVerified": false,
+    "normalizedFactsSha256": "47615606fe522ddd71133453f7cdc4e83b5043d9a690c83d845c6f45418d799a"
+  },
+  {
+    "announcedOn": "2015-12-11",
+    "effectiveBeforeOpen": "2015-12-21",
+    "added": [
+      "CTRP",
+      "ENDP",
+      "EXPE",
+      "MXIM",
+      "NCLH",
+      "TMUS",
+      "ULTA"
+    ],
+    "removed": [
+      "CHRW",
+      "EXPD",
+      "GMCR",
+      "GRMN",
+      "SPLS",
+      "VIP",
+      "WYNN",
+      "LILA",
+      "LILAK"
+    ],
+    "removedCompanyCountReported": 7,
+    "additionalRemovedShareClasses": [
+      "LILA",
+      "LILAK"
+    ],
+    "source": "https://ir.nasdaq.com/news-releases/news-release-details/annual-changes-nasdaq-100-index-4",
+    "index": "NDX",
+    "kind": "OFFICIAL_CHANGE_ANNOUNCEMENT_NOT_FULL_MEMBERSHIP",
+    "originalTickersRetained": true,
+    "exactAnnouncementTimeVerified": false,
+    "normalizedFactsSha256": "ce0c90e74ea19dc78848343db23b19d6b347b3a6f7e4b57f8a56de5a4eb7cd45"
+  },
+  {
+    "announcedOn": "2020-12-11",
+    "effectiveBeforeOpen": "2020-12-21",
+    "added": [
+      "AEP",
+      "MRVL",
+      "MTCH",
+      "OKTA",
+      "PTON",
+      "TEAM"
+    ],
+    "removed": [
+      "BMRN",
+      "CTXS",
+      "EXPE",
+      "LBTYA",
+      "LBTYK",
+      "TTWO",
+      "ULTA"
+    ],
+    "removedCompanyCountReported": 6,
+    "multiClassRemoved": [
+      "LBTYA",
+      "LBTYK"
+    ],
+    "source": "https://ir.nasdaq.com/news-releases/news-release-details/annual-changes-nasdaq-100-index-9",
+    "index": "NDX",
+    "kind": "OFFICIAL_CHANGE_ANNOUNCEMENT_NOT_FULL_MEMBERSHIP",
+    "originalTickersRetained": true,
+    "exactAnnouncementTimeVerified": false,
+    "normalizedFactsSha256": "cf1ac7441ea1acb469078a5fab43d5bdb063f2be13a343f338577330b87fb4dc"
   },
   {
     "index": "NDX",
@@ -39,6 +157,27 @@
       "ZS"
     ],
     "source": "https://www.nasdaq.com/press-release/nasdaq-100-indexr-june-2026-quarterly-changes-2026-06-12",
+    "kind": "OFFICIAL_CHANGE_ANNOUNCEMENT_NOT_FULL_MEMBERSHIP"
+  },
+  {
+    "index": "NDX",
+    "announcedAt": "2026-12-11T20:00:00-05:00",
+    "effectiveBeforeOpen": "2026-12-21",
+    "added": [
+      "ANT",
+      "GM",
+      "HLT",
+      "KMB",
+      "MDLN"
+    ],
+    "removed": [
+      "ALNY",
+      "CRWV",
+      "DXCM",
+      "MCHP",
+      "ODFL"
+    ],
+    "source": "https://www.nasdaq.com/press-release/nasdaq-announces-annual-reconstitution-nasdaq-100-indexr-2026-12-12",
     "kind": "OFFICIAL_CHANGE_ANNOUNCEMENT_NOT_FULL_MEMBERSHIP"
   }
 ]

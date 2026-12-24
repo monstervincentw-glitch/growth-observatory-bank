@@ -28,5 +28,10 @@
     "financial": 0,
     "membershipApi": 0
   },
-  "nextAction": "Obtain an authorized dated history export or verified reconstruction with complete event coverage; run membership preflight before any price/financial backfill."
+  "nextAction": "Obtain a verified 2006 starting roster, complete intervening event coverage, ETF implementation dates and stable security identity lineage. Do not use annual events as a complete daily history.",
+  "verifiedIndexEventBatches": 7,
+  "etfTimingEvidence": {
+    "source": "https://www.globenewswire.com/news-release/2006/12/09/352255/6948/en/NASDAQ-Announces-the-Annual-Re-Ranking-of-the-NASDAQ-100-Index.html",
+    "meaning": "Issuer 2006 release permits trust composition adjustment within 3 business days before or after index composition effective day; index event dates alone are not proof of exact ETF holdings dates."
+  }
 }

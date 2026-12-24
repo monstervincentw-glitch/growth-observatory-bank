@@ -1,0 +1,64 @@
+symbol,company,inspected,financial_status,quote_date,history_sessions,earliest_selection_date,reserved_close,reasons
+ABNB,Airbnb Inc,True,ok,2026-12-22,584,2026-12-24,2026-12-23,最新完整行情 2026-12-22，目標 2026-12-23 尚待補齊 | 尚未到首次納入後可參與選股的交易日
+ADP,Automatic Data Processing Inc,True,incomplete_financial_fields,2026-12-23,585,2026-12-24,2026-12-23,尚未到首次納入後可參與選股的交易日
+AEP,American Electric Power Co Inc,True,ok,2026-12-23,585,2026-12-24,2026-12-23,尚未到首次納入後可參與選股的交易日
+ALAB,Astera Labs Inc,True,ok,2026-12-22,584,2026-12-24,2026-12-23,最新完整行情 2026-12-22，目標 2026-12-23 尚待補齊 | 尚未到首次納入後可參與選股的交易日
+AMGN,Amgen Inc,True,ok,2026-12-22,584,2026-12-24,2026-12-23,最新完整行情 2026-12-22，目標 2026-12-23 尚待補齊 | QQQ 基準行情尚待補齊 | 尚未到首次納入後可參與選股的交易日
+ANT,Anthropic PBC,True,insufficient_quarterly_revenue,2026-12-22,23,2026-12-24,2026-12-23,最新完整行情 2026-12-22，目標 2026-12-23 尚待補齊 | QQQ 基準行情尚待補齊 | 有效行情 23 個交易日，未達原有 252 日門檻 | 財報期別或可比資料不足 | 尚未到首次納入後可參與選股的交易日
+ARM,ARM Holdings PLC,True,ok,2026-12-22,584,2026-12-24,2026-12-23,最新完整行情 2026-12-22，目標 2026-12-23 尚待補齊 | 尚未到首次納入後可參與選股的交易日
+ASML,ASML Holding NV,True,insufficient_quarterly_revenue,2026-12-23,585,2026-12-24,2026-12-23,財報期別或可比資料不足 | 尚未到首次納入後可參與選股的交易日
+AXON,Axon Enterprise Inc,True,ok,2026-12-23,585,2026-12-24,2026-12-23,尚未到首次納入後可參與選股的交易日
+BKR,Baker Hughes Co,False,not_inspected,,,2026-12-24,2026-12-23,行情、財報與交易資格尚待驗證
+CCEP,Coca-Cola Europacific Partners PLC,False,not_inspected,,,2026-12-24,2026-12-23,行情、財報與交易資格尚待驗證
+CEG,Constellation Energy Corp,True,ok,2026-12-22,584,2026-12-24,2026-12-23,最新完整行情 2026-12-22，目標 2026-12-23 尚待補齊 | 尚未到首次納入後可參與選股的交易日
+CMCSA,Comcast Corp,True,ok,2026-12-23,585,2026-12-24,2026-12-23,尚未到首次納入後可參與選股的交易日
+COST,Costco Wholesale Corp,True,ok,2026-12-22,584,2026-12-24,2026-12-23,最新完整行情 2026-12-22，目標 2026-12-23 尚待補齊 | QQQ 基準行情尚待補齊 | 尚未到首次納入後可參與選股的交易日
+CPRT,Copart Inc,True,ok,2026-12-23,585,2026-12-24,2026-12-23,尚未到首次納入後可參與選股的交易日
+CSX,CSX Corp,True,ok,2026-12-23,585,2026-12-24,2026-12-23,尚未到首次納入後可參與選股的交易日
+CTAS,Cintas Corp,True,ok,2026-12-23,585,2026-12-24,2026-12-23,尚未到首次納入後可參與選股的交易日
+DASH,DoorDash Inc,True,ok,2026-12-22,584,2026-12-24,2026-12-23,最新完整行情 2026-12-22，目標 2026-12-23 尚待補齊 | 尚未到首次納入後可參與選股的交易日
+EXC,Exelon Corp,True,ok,2026-12-23,585,2026-12-24,2026-12-23,尚未到首次納入後可參與選股的交易日
+FANG,Diamondback Energy Inc,False,not_inspected,,,2026-12-24,2026-12-23,行情、財報與交易資格尚待驗證
+FAST,Fastenal Co,False,not_inspected,,,2026-12-24,2026-12-23,行情、財報與交易資格尚待驗證
+FER,Ferrovial NV,True,insufficient_quarterly_revenue,2026-12-22,584,2026-12-24,2026-12-23,最新完整行情 2026-12-22，目標 2026-12-23 尚待補齊 | 財報期別或可比資料不足 | 尚未到首次納入後可參與選股的交易日
+GEHC,GE HealthCare Technologies Inc,True,incomplete_financial_fields,2026-12-22,584,2026-12-24,2026-12-23,最新完整行情 2026-12-22，目標 2026-12-23 尚待補齊 | 尚未到首次納入後可參與選股的交易日
+GILD,Gilead Sciences Inc,True,ok,2026-12-23,585,2026-12-24,2026-12-23,尚未到首次納入後可參與選股的交易日
+GM,General Motors Co,True,ok,2026-12-23,585,2026-12-24,2026-12-23,尚未到首次納入後可參與選股的交易日
+GOOG,Alphabet Inc Class C,True,ok,2026-12-22,584,2026-12-24,2026-12-23,最新完整行情 2026-12-22，目標 2026-12-23 尚待補齊 | QQQ 基準行情尚待補齊 | 尚未到首次納入後可參與選股的交易日
+HLT,Hilton Worldwide Holdings Inc,True,ok,2026-12-22,584,2026-12-24,2026-12-23,最新完整行情 2026-12-22，目標 2026-12-23 尚待補齊 | 尚未到首次納入後可參與選股的交易日
+HON,Honeywell International Inc,True,ok,2026-12-23,585,2026-12-24,2026-12-23,尚未到首次納入後可參與選股的交易日
+HONA,Honeywell Aerospace Inc,False,not_inspected,,,2026-12-24,2026-12-23,行情、財報與交易資格尚待驗證
+IDXX,IDEXX Laboratories Inc,False,not_inspected,,,2026-12-24,2026-12-23,行情、財報與交易資格尚待驗證
+ISRG,Intuitive Surgical Inc,True,ok,2026-12-23,585,2026-12-24,2026-12-23,尚未到首次納入後可參與選股的交易日
+KDP,Keurig Dr Pepper Inc,True,ok,2026-12-23,585,2026-12-24,2026-12-23,尚未到首次納入後可參與選股的交易日
+KMB,Kimberly-Clark Corp,True,ok,2026-12-23,585,2026-12-24,2026-12-23,尚未到首次納入後可參與選股的交易日
+LIN,Linde PLC,True,ok,2026-12-23,585,2026-12-24,2026-12-23,尚未到首次納入後可參與選股的交易日
+MAR,Marriott International Inc/MD,True,ok,2026-12-23,585,2026-12-24,2026-12-23,尚未到首次納入後可參與選股的交易日
+MDLN,Medline Inc,True,insufficient_quarterly_revenue,2026-12-22,255,2026-12-24,2026-12-23,最新完整行情 2026-12-22，目標 2026-12-23 尚待補齊 | 財報期別或可比資料不足 | 尚未到首次納入後可參與選股的交易日
+MDLZ,Mondelez International Inc,True,ok,2026-12-23,585,2026-12-24,2026-12-23,尚未到首次納入後可參與選股的交易日
+MELI,MercadoLibre Inc,True,ok,2026-12-23,585,2026-12-24,2026-12-23,尚未到首次納入後可參與選股的交易日
+MNST,Monster Beverage Corp,True,ok,2026-12-23,585,2026-12-24,2026-12-23,尚未到首次納入後可參與選股的交易日
+MRNA,Moderna Inc,True,ok,2026-12-22,584,2026-12-24,2026-12-23,最新完整行情 2026-12-22，目標 2026-12-23 尚待補齊 | 尚未到首次納入後可參與選股的交易日
+MSTR,Strategy Inc,True,ok,2026-12-23,585,2026-12-24,2026-12-23,尚未到首次納入後可參與選股的交易日
+NBIS,Nebius Group NV,True,insufficient_quarterly_revenue,2026-12-22,545,2026-12-24,2026-12-23,最新完整行情 2026-12-22，目標 2026-12-23 尚待補齊 | 財報期別或可比資料不足 | 尚未到首次納入後可參與選股的交易日
+NFLX,Netflix Inc,True,ok,2026-12-22,584,2026-12-24,2026-12-23,最新完整行情 2026-12-22，目標 2026-12-23 尚待補齊 | QQQ 基準行情尚待補齊 | 尚未到首次納入後可參與選股的交易日
+ORLY,O'Reilly Automotive Inc,True,ok,2026-12-23,585,2026-12-24,2026-12-23,尚未到首次納入後可參與選股的交易日
+PAYX,Paychex Inc,True,ok,2026-12-23,585,2026-12-24,2026-12-23,尚未到首次納入後可參與選股的交易日
+PCAR,PACCAR Inc,False,not_inspected,,,2026-12-24,2026-12-23,行情、財報與交易資格尚待驗證
+PDD,PDD Holdings Inc,True,insufficient_quarterly_revenue,2026-12-22,584,2026-12-24,2026-12-23,最新完整行情 2026-12-22，目標 2026-12-23 尚待補齊 | 財報期別或可比資料不足 | 尚未到首次納入後可參與選股的交易日
+PEP,PepsiCo Inc,True,ok,2026-12-23,585,2026-12-24,2026-12-23,尚未到首次納入後可參與選股的交易日
+PLTR,Palantir Technologies Inc,True,ok,2026-12-22,584,2026-12-24,2026-12-23,最新完整行情 2026-12-22，目標 2026-12-23 尚待補齊 | QQQ 基準行情尚待補齊 | 尚未到首次納入後可參與選股的交易日
+PYPL,PayPal Holdings Inc,True,ok,2026-12-22,584,2026-12-24,2026-12-23,最新完整行情 2026-12-22，目標 2026-12-23 尚待補齊 | 尚未到首次納入後可參與選股的交易日
+REGN,Regeneron Pharmaceuticals Inc,True,ok,2026-12-23,585,2026-12-24,2026-12-23,尚未到首次納入後可參與選股的交易日
+RKLB,Rocket Lab Corp,True,ok,2026-12-22,584,2026-12-24,2026-12-23,最新完整行情 2026-12-22，目標 2026-12-23 尚待補齊 | 尚未到首次納入後可參與選股的交易日
+ROP,Roper Technologies Inc,True,ok,2026-12-23,585,2026-12-24,2026-12-23,尚未到首次納入後可參與選股的交易日
+ROST,Ross Stores Inc,True,ok,2026-12-23,585,2026-12-24,2026-12-23,尚未到首次納入後可參與選股的交易日
+SBUX,Starbucks Corp,True,ok,2026-12-23,585,2026-12-24,2026-12-23,尚未到首次納入後可參與選股的交易日
+SHOP,Shopify Inc,True,ok,2026-12-22,584,2026-12-24,2026-12-23,最新完整行情 2026-12-22，目標 2026-12-23 尚待補齊 | 尚未到首次納入後可參與選股的交易日
+SNDK,Sandisk Corp,True,ok,2026-12-22,467,2026-12-24,2026-12-23,最新完整行情 2026-12-22，目標 2026-12-23 尚待補齊 | 尚未到首次納入後可參與選股的交易日
+SPCX,Space Exploration Technologies Corp,True,insufficient_quarterly_revenue,2026-12-22,134,2026-12-24,2026-12-23,最新完整行情 2026-12-22，目標 2026-12-23 尚待補齊 | QQQ 基準行情尚待補齊 | 有效行情 134 個交易日，未達原有 252 日門檻 | 財報期別或可比資料不足 | 尚未到首次納入後可參與選股的交易日
+TMUS,T-Mobile US Inc,True,ok,2026-12-23,585,2026-12-24,2026-12-23,尚未到首次納入後可參與選股的交易日
+TRI,Thomson Reuters Corp,True,insufficient_quarterly_revenue,2026-12-23,585,2026-12-24,2026-12-23,財報期別或可比資料不足 | 尚未到首次納入後可參與選股的交易日
+VRTX,Vertex Pharmaceuticals Inc,True,ok,2026-12-23,585,2026-12-24,2026-12-23,尚未到首次納入後可參與選股的交易日
+WMT,Walmart Inc,True,ok,2026-12-22,584,2026-12-24,2026-12-23,最新完整行情 2026-12-22，目標 2026-12-23 尚待補齊 | QQQ 基準行情尚待補齊 | 尚未到首次納入後可參與選股的交易日
+XEL,Xcel Energy Inc,False,not_inspected,,,2026-12-24,2026-12-23,行情、財報與交易資格尚待驗證

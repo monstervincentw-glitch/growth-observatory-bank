@@ -58,3 +58,19 @@ test('429 stops the group and leaves untouched members available for a later ses
  assert.equal(calls,1);assert.equal(result.snapshot.markets.US.stocks.length,89);
  assert.equal(eligibleMembers(result.snapshot.markets.US.macro.researchPool,day).length,1);
 });
+
+test('pre-entry session makes zero benchmark, quote or financial requests, including reserved work',async()=>{
+ const s=fixture(),m=s.markets.US.macro.researchPool.members[0];
+ m.eligibleAfter='2099-01-01';
+ const forbidden=async()=>assert.fail('premature provider request');
+ assert.deepEqual(eligibleMembers(s.markets.US.macro.researchPool,day),[]);
+ assert.deepEqual(await refreshPool(s,{inspect:forbidden,benchmark:forbidden}),{unchanged:true});
+ assert.deepEqual(await refreshPool(s,{reservedSymbols:['ANT'],inspect:forbidden,benchmark:forbidden}),{unchanged:true});
+});
+test('missing or stale QQQ benchmark stops before all constituent requests',async()=>{
+ const s=fixture(),old=structuredClone(s),forbidden=async()=>assert.fail('constituent provider request after bad benchmark');
+ for(const benchmark of [async()=>{throw Error('HTTP 429');},async()=>[{date:'2006-01-01'}],async()=>[]]){
+  const outcome=await refreshPool(s,{inspect:forbidden,benchmark});
+  assert.equal(outcome.unchanged,true);assert.match(outcome.reason,/QQQ_BENCHMARK/);assert.deepEqual(s,old);
+ }
+});

@@ -25,3 +25,21 @@ class SelectionTests(unittest.TestCase):
   s=audit_qqq(s,'2026-12-24T02:00:00Z',lambda:{})
   def fail():raise AssertionError('source retry')
   self.assertIsNone(audit_qqq(s,'2026-12-24T03:00:00Z',fail,fail))
+
+
+class AcquisitionPlanTests(unittest.TestCase):
+ def fixture(self):
+  return {'selectionPolicy':'qqq-current-v1','sourceAsOf':'2026-12-22','latestQQQSymbols':['ANT'],
+          'members':[{'symbol':'ANT','eligibleAfter':'2026-12-24'}]}
+ def test_future_close_and_stale_source_make_zero_work(self):
+  from shared.pool_membership import collectible_members
+  p=self.fixture()
+  self.assertEqual(collectible_members(p,'2026-12-23'),[])
+  self.assertEqual([m['symbol'] for m in collectible_members(p,'2026-12-24')],['ANT'])
+  self.assertEqual(collectible_members(p,'2027-01-04'),[])
+ def test_reserved_today_and_removed_member_are_not_reselected(self):
+  from shared.pool_membership import collectible_members
+  p=self.fixture();p['members'][0]['lastAttemptDay']='2026-12-24'
+  self.assertEqual(collectible_members(p,'2026-12-24'),[])
+  p['members'][0].pop('lastAttemptDay');p['latestQQQSymbols']=[]
+  self.assertEqual(collectible_members(p,'2026-12-24'),[])

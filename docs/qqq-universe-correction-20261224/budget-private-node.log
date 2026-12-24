@@ -1,0 +1,23 @@
+✔ one failed symbol retains its own price and does not cancel its neighbor (1.319544ms)
+✔ partial coverage accounts for inactive and retained symbols without claiming completion (0.734289ms)
+✔ unchanged same-close Taiwan snapshot makes no source request (1.646647ms)
+✔ changed Taiwan financial version is not skipped because its quote is current (13.580735ms)
+✔ HTTP 402 opens the FinMind host circuit before another instrument request (1.154624ms)
+✔ verified same-close US live financials reuse the completed observation without reacquiring sources (0.21167ms)
+✔ short price history stays invalid for normal strategy acquisition (1.618976ms)
+✔ pending quote/financial data never changes existing stock inputs or creates a signal (199.342037ms)
+✔ a fully verified new member is accepted by both projection and strict research validation (124.770503ms)
+✔ 429 stops the group and leaves untouched members available for a later session (108.468638ms)
+✔ pre-entry session makes zero benchmark, quote or financial requests, including reserved work (12.743952ms)
+✔ missing or stale QQQ benchmark stops before all constituent requests (74.966726ms)
+✔ all percentiles and signals use QQQ only; financial inputs, marks and TW are untouched (139.711611ms)
+✔ removed members are denied entry immediately while retained for exit review (60.277817ms)
+✔ stale, future or unknown membership never silently broadens the pool (13.604983ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 753.318324
