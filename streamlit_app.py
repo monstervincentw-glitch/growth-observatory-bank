@@ -15,6 +15,21 @@ from google_market_quotes import fetch_google_quotes
 
 from bank_layout import (event_drawdown_chart, funding_dashboard, header, layout_style,
                          readable_table, sidebar_brand, status_line, strategy_comparison, trend_chart)
+# Streamlit may keep imported helpers across an entry-point reload. Install the
+# coordinated QQQ reader/validator revision together, once per server process.
+import shared.pool_membership as _pool_helpers
+if getattr(_pool_helpers, "_reader_revision", None) != "20261224-qqq-selection":
+    import shared.validation as _research_validation
+    import sheets_data as _sheets_reader
+    import shared.candidates as _candidate_helpers
+    import performance.three_report_view as _history_view
+    reload(_pool_helpers)
+    reload(_research_validation)
+    reload(_sheets_reader)
+    reload(_candidate_helpers)
+    reload(_history_view)
+    _pool_helpers._reader_revision = "20261224-qqq-selection"
+
 from sheets_data import BASE, SnapshotReader, fetch_rows, read_gzip
 from shared.validation import health
 from shared.pool_check import render_checks
@@ -54,7 +69,7 @@ def verified_research_reader():
 
 
 @st.cache_data(ttl=90, show_spinner=False)
-def snapshot():
+def snapshot(selection_revision="qqq-current-v1"):
     config_path = BASE / "data/sheets-url.txt"
     csv_url = environ.get("RESEARCH_SHEETS_URL") or (config_path.read_text().strip() if config_path.exists() else "")
     try:
