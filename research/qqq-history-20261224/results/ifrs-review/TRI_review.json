@@ -1,0 +1,469 @@
+{
+  "status": "PARSER_REPAIRED_DATA_GAPS_RETAINED",
+  "symbol": "TRI",
+  "as_of": "2026-12-23",
+  "source_path": "public-missing-prices/TRI_facts.json",
+  "source_sha256": "c353aa3147d404626d66c8309d37fab81d638280ebdd97f78e2dcaada9caf8d4",
+  "adapter_sha256": "3bae43877c18f2adfbfbd006102700e3dfd22caa3ee7c1a596c6cce137f09ef2",
+  "normalized_source_rows": 156,
+  "rejected_rows": [],
+  "candidate_snapshots": 18,
+  "latest_snapshot": {
+    "company": "THOMSON REUTERS CORPORATION",
+    "cik": 1075124,
+    "asof": "2026-12-23",
+    "financial_currency": "USD",
+    "adapter": "IFRS_RESEARCH_ONLY_V1",
+    "financial_status": "insufficient_quarterly_revenue",
+    "production_admission_approved": false,
+    "filing_lag_days": 2,
+    "rejected_source_rows": 0,
+    "comparable_revenue_quarters": 4,
+    "known_revenue_periods": 7,
+    "operating_income_known_periods": 7,
+    "cfo_known_periods": 7
+  },
+  "quarter_evidence": {
+    "revenue": [
+      {
+        "metric": "revenue",
+        "taxonomy": "ifrs-full",
+        "tag": "Revenue",
+        "priority": 0,
+        "unit": "USD",
+        "start": "2024-01-01",
+        "end": "2024-03-31",
+        "filed": "2025-08-07",
+        "value": 1885000000.0,
+        "accn": "0000950170-25-105085",
+        "form": "6-K",
+        "derived": true,
+        "evidence": [
+          {
+            "metric": "revenue",
+            "taxonomy": "ifrs-full",
+            "tag": "Revenue",
+            "priority": 0,
+            "unit": "USD",
+            "start": "2024-01-01",
+            "end": "2024-06-30",
+            "filed": "2025-08-07",
+            "value": 3625000000.0,
+            "accn": "0000950170-25-105085",
+            "form": "6-K"
+          },
+          {
+            "metric": "revenue",
+            "taxonomy": "ifrs-full",
+            "tag": "Revenue",
+            "priority": 0,
+            "unit": "USD",
+            "start": "2024-04-01",
+            "end": "2024-06-30",
+            "filed": "2025-08-07",
+            "value": 1740000000.0,
+            "accn": "0000950170-25-105085",
+            "form": "6-K"
+          }
+        ]
+      },
+      {
+        "metric": "revenue",
+        "taxonomy": "ifrs-full",
+        "tag": "Revenue",
+        "priority": 0,
+        "unit": "USD",
+        "start": "2024-04-01",
+        "end": "2024-06-30",
+        "filed": "2025-08-07",
+        "value": 1740000000.0,
+        "accn": "0000950170-25-105085",
+        "form": "6-K",
+        "derived": false,
+        "evidence": [
+          {
+            "metric": "revenue",
+            "taxonomy": "ifrs-full",
+            "tag": "Revenue",
+            "priority": 0,
+            "unit": "USD",
+            "start": "2024-04-01",
+            "end": "2024-06-30",
+            "filed": "2025-08-07",
+            "value": 1740000000.0,
+            "accn": "0000950170-25-105085",
+            "form": "6-K"
+          }
+        ]
+      },
+      {
+        "metric": "revenue",
+        "taxonomy": "ifrs-full",
+        "tag": "Revenue",
+        "priority": 0,
+        "unit": "USD",
+        "start": "2025-01-01",
+        "end": "2025-03-31",
+        "filed": "2025-08-07",
+        "value": 1900000000.0,
+        "accn": "0000950170-25-105085",
+        "form": "6-K",
+        "derived": true,
+        "evidence": [
+          {
+            "metric": "revenue",
+            "taxonomy": "ifrs-full",
+            "tag": "Revenue",
+            "priority": 0,
+            "unit": "USD",
+            "start": "2025-01-01",
+            "end": "2025-06-30",
+            "filed": "2025-08-07",
+            "value": 3685000000.0,
+            "accn": "0000950170-25-105085",
+            "form": "6-K"
+          },
+          {
+            "metric": "revenue",
+            "taxonomy": "ifrs-full",
+            "tag": "Revenue",
+            "priority": 0,
+            "unit": "USD",
+            "start": "2025-04-01",
+            "end": "2025-06-30",
+            "filed": "2025-08-07",
+            "value": 1785000000.0,
+            "accn": "0000950170-25-105085",
+            "form": "6-K"
+          }
+        ]
+      },
+      {
+        "metric": "revenue",
+        "taxonomy": "ifrs-full",
+        "tag": "Revenue",
+        "priority": 0,
+        "unit": "USD",
+        "start": "2025-04-01",
+        "end": "2025-06-30",
+        "filed": "2025-08-07",
+        "value": 1785000000.0,
+        "accn": "0000950170-25-105085",
+        "form": "6-K",
+        "derived": false,
+        "evidence": [
+          {
+            "metric": "revenue",
+            "taxonomy": "ifrs-full",
+            "tag": "Revenue",
+            "priority": 0,
+            "unit": "USD",
+            "start": "2025-04-01",
+            "end": "2025-06-30",
+            "filed": "2025-08-07",
+            "value": 1785000000.0,
+            "accn": "0000950170-25-105085",
+            "form": "6-K"
+          }
+        ]
+      }
+    ],
+    "operating_income": [
+      {
+        "metric": "operating_income",
+        "taxonomy": "ifrs-full",
+        "tag": "ProfitLossFromOperatingActivities",
+        "priority": 0,
+        "unit": "USD",
+        "start": "2024-01-01",
+        "end": "2024-03-31",
+        "filed": "2025-08-07",
+        "value": 557000000.0,
+        "accn": "0000950170-25-105085",
+        "form": "6-K",
+        "derived": true,
+        "evidence": [
+          {
+            "metric": "operating_income",
+            "taxonomy": "ifrs-full",
+            "tag": "ProfitLossFromOperatingActivities",
+            "priority": 0,
+            "unit": "USD",
+            "start": "2024-01-01",
+            "end": "2024-06-30",
+            "filed": "2025-08-07",
+            "value": 972000000.0,
+            "accn": "0000950170-25-105085",
+            "form": "6-K"
+          },
+          {
+            "metric": "operating_income",
+            "taxonomy": "ifrs-full",
+            "tag": "ProfitLossFromOperatingActivities",
+            "priority": 0,
+            "unit": "USD",
+            "start": "2024-04-01",
+            "end": "2024-06-30",
+            "filed": "2025-08-07",
+            "value": 415000000.0,
+            "accn": "0000950170-25-105085",
+            "form": "6-K"
+          }
+        ]
+      },
+      {
+        "metric": "operating_income",
+        "taxonomy": "ifrs-full",
+        "tag": "ProfitLossFromOperatingActivities",
+        "priority": 0,
+        "unit": "USD",
+        "start": "2024-04-01",
+        "end": "2024-06-30",
+        "filed": "2025-08-07",
+        "value": 415000000.0,
+        "accn": "0000950170-25-105085",
+        "form": "6-K",
+        "derived": false,
+        "evidence": [
+          {
+            "metric": "operating_income",
+            "taxonomy": "ifrs-full",
+            "tag": "ProfitLossFromOperatingActivities",
+            "priority": 0,
+            "unit": "USD",
+            "start": "2024-04-01",
+            "end": "2024-06-30",
+            "filed": "2025-08-07",
+            "value": 415000000.0,
+            "accn": "0000950170-25-105085",
+            "form": "6-K"
+          }
+        ]
+      },
+      {
+        "metric": "operating_income",
+        "taxonomy": "ifrs-full",
+        "tag": "ProfitLossFromOperatingActivities",
+        "priority": 0,
+        "unit": "USD",
+        "start": "2025-01-01",
+        "end": "2025-03-31",
+        "filed": "2025-08-07",
+        "value": 563000000.0,
+        "accn": "0000950170-25-105085",
+        "form": "6-K",
+        "derived": true,
+        "evidence": [
+          {
+            "metric": "operating_income",
+            "taxonomy": "ifrs-full",
+            "tag": "ProfitLossFromOperatingActivities",
+            "priority": 0,
+            "unit": "USD",
+            "start": "2025-01-01",
+            "end": "2025-06-30",
+            "filed": "2025-08-07",
+            "value": 999000000.0,
+            "accn": "0000950170-25-105085",
+            "form": "6-K"
+          },
+          {
+            "metric": "operating_income",
+            "taxonomy": "ifrs-full",
+            "tag": "ProfitLossFromOperatingActivities",
+            "priority": 0,
+            "unit": "USD",
+            "start": "2025-04-01",
+            "end": "2025-06-30",
+            "filed": "2025-08-07",
+            "value": 436000000.0,
+            "accn": "0000950170-25-105085",
+            "form": "6-K"
+          }
+        ]
+      },
+      {
+        "metric": "operating_income",
+        "taxonomy": "ifrs-full",
+        "tag": "ProfitLossFromOperatingActivities",
+        "priority": 0,
+        "unit": "USD",
+        "start": "2025-04-01",
+        "end": "2025-06-30",
+        "filed": "2025-08-07",
+        "value": 436000000.0,
+        "accn": "0000950170-25-105085",
+        "form": "6-K",
+        "derived": false,
+        "evidence": [
+          {
+            "metric": "operating_income",
+            "taxonomy": "ifrs-full",
+            "tag": "ProfitLossFromOperatingActivities",
+            "priority": 0,
+            "unit": "USD",
+            "start": "2025-04-01",
+            "end": "2025-06-30",
+            "filed": "2025-08-07",
+            "value": 436000000.0,
+            "accn": "0000950170-25-105085",
+            "form": "6-K"
+          }
+        ]
+      }
+    ],
+    "cfo": [
+      {
+        "metric": "cfo",
+        "taxonomy": "ifrs-full",
+        "tag": "CashFlowsFromUsedInOperatingActivities",
+        "priority": 0,
+        "unit": "USD",
+        "start": "2024-01-01",
+        "end": "2024-03-31",
+        "filed": "2025-08-07",
+        "value": 432000000.0,
+        "accn": "0000950170-25-105085",
+        "form": "6-K",
+        "derived": true,
+        "evidence": [
+          {
+            "metric": "cfo",
+            "taxonomy": "ifrs-full",
+            "tag": "CashFlowsFromUsedInOperatingActivities",
+            "priority": 0,
+            "unit": "USD",
+            "start": "2024-01-01",
+            "end": "2024-06-30",
+            "filed": "2025-08-07",
+            "value": 1137000000.0,
+            "accn": "0000950170-25-105085",
+            "form": "6-K"
+          },
+          {
+            "metric": "cfo",
+            "taxonomy": "ifrs-full",
+            "tag": "CashFlowsFromUsedInOperatingActivities",
+            "priority": 0,
+            "unit": "USD",
+            "start": "2024-04-01",
+            "end": "2024-06-30",
+            "filed": "2025-08-07",
+            "value": 705000000.0,
+            "accn": "0000950170-25-105085",
+            "form": "6-K"
+          }
+        ]
+      },
+      {
+        "metric": "cfo",
+        "taxonomy": "ifrs-full",
+        "tag": "CashFlowsFromUsedInOperatingActivities",
+        "priority": 0,
+        "unit": "USD",
+        "start": "2024-04-01",
+        "end": "2024-06-30",
+        "filed": "2025-08-07",
+        "value": 705000000.0,
+        "accn": "0000950170-25-105085",
+        "form": "6-K",
+        "derived": false,
+        "evidence": [
+          {
+            "metric": "cfo",
+            "taxonomy": "ifrs-full",
+            "tag": "CashFlowsFromUsedInOperatingActivities",
+            "priority": 0,
+            "unit": "USD",
+            "start": "2024-04-01",
+            "end": "2024-06-30",
+            "filed": "2025-08-07",
+            "value": 705000000.0,
+            "accn": "0000950170-25-105085",
+            "form": "6-K"
+          }
+        ]
+      },
+      {
+        "metric": "cfo",
+        "taxonomy": "ifrs-full",
+        "tag": "CashFlowsFromUsedInOperatingActivities",
+        "priority": 0,
+        "unit": "USD",
+        "start": "2025-01-01",
+        "end": "2025-03-31",
+        "filed": "2025-08-07",
+        "value": 445000000.0,
+        "accn": "0000950170-25-105085",
+        "form": "6-K",
+        "derived": true,
+        "evidence": [
+          {
+            "metric": "cfo",
+            "taxonomy": "ifrs-full",
+            "tag": "CashFlowsFromUsedInOperatingActivities",
+            "priority": 0,
+            "unit": "USD",
+            "start": "2025-01-01",
+            "end": "2025-06-30",
+            "filed": "2025-08-07",
+            "value": 1191000000.0,
+            "accn": "0000950170-25-105085",
+            "form": "6-K"
+          },
+          {
+            "metric": "cfo",
+            "taxonomy": "ifrs-full",
+            "tag": "CashFlowsFromUsedInOperatingActivities",
+            "priority": 0,
+            "unit": "USD",
+            "start": "2025-04-01",
+            "end": "2025-06-30",
+            "filed": "2025-08-07",
+            "value": 746000000.0,
+            "accn": "0000950170-25-105085",
+            "form": "6-K"
+          }
+        ]
+      },
+      {
+        "metric": "cfo",
+        "taxonomy": "ifrs-full",
+        "tag": "CashFlowsFromUsedInOperatingActivities",
+        "priority": 0,
+        "unit": "USD",
+        "start": "2025-04-01",
+        "end": "2025-06-30",
+        "filed": "2025-08-07",
+        "value": 746000000.0,
+        "accn": "0000950170-25-105085",
+        "form": "6-K",
+        "derived": false,
+        "evidence": [
+          {
+            "metric": "cfo",
+            "taxonomy": "ifrs-full",
+            "tag": "CashFlowsFromUsedInOperatingActivities",
+            "priority": 0,
+            "unit": "USD",
+            "start": "2025-04-01",
+            "end": "2025-06-30",
+            "filed": "2025-08-07",
+            "value": 746000000.0,
+            "accn": "0000950170-25-105085",
+            "form": "6-K"
+          }
+        ]
+      }
+    ]
+  },
+  "provider_requests": 0,
+  "production_changed": false,
+  "historical_event_inventory_changed": false,
+  "notes": [
+    "Missing Q3/Q4 intervals remain missing; annual minus half-year is not a quarter",
+    "Quarter derivations require same accession, currency and exact nested intervals",
+    "Saved standard share facts are too old; no EPS weighted-average substitution",
+    "Archived filing+2-day clock is not announcement-time verification"
+  ]
+}

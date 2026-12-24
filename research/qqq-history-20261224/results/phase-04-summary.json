@@ -1,0 +1,36 @@
+{
+  "phase": "04_OFFLINE_FINANCIAL_AUDIT_COMPLETE",
+  "as_of_close": "2026-12-23",
+  "membership_as_of": "2026-12-22",
+  "rows": 101,
+  "matched_issuer_facts": 101,
+  "fields_complete_at_close": 76,
+  "fields_and_age_ok_at_close": 74,
+  "price_cache_at_close": 55,
+  "price_cache_behind_close": 46,
+  "saved_formal_quote_reusable": 38,
+  "saved_close_quote_available": 93,
+  "saved_close_quote_missing": 8,
+  "fields_age_and_price_cache_ok": 36,
+  "formally_observed": 38,
+  "pending_formal_onboarding": 63,
+  "formal_entries_changed": 0,
+  "production_changed": false,
+  "performance_emitted": false,
+  "provider_requests": 0,
+  "currency_conversion_performed": false,
+  "snapshot_clock": "archived filing+2 calendar days; not announcement-clock approval",
+  "warnings": [
+    "This audit checks saved inputs, not issuer latest-report completeness or actual buy qualification",
+    "Field completeness does not verify class shares, ADS ratios or market capitalization",
+    "Current roster and CIK do not approve historical ticker continuity"
+  ],
+  "source_hashes": {
+    "official_holdings": "7dff2f083e1ba4f0cb9491554a1146ecf7aab2d8b91069643f9811c40088ab52",
+    "release": "df15cec0facaaeaa9d723a818bec7b346f6e10890bd934e7627d458d2498a97a",
+    "sec_tickers": "8c18221870bf9b55a6c2492f01be1dd6213a0f4cd42c94e602ac38daea103879",
+    "archived_extractor": "927df97f4d8b9f92e8aa401e41bb46a4e8c6312e90ec20688bb3be805d6faddc",
+    "ifrs_adapter": "3bae43877c18f2adfbfbd006102700e3dfd22caa3ee7c1a596c6cce137f09ef2",
+    "freshness_rule_reference": "75eb7d717c58fca58eb992a11b16d76ef291d3e76388b19649adbb232f7e2f3c"
+  }
+}

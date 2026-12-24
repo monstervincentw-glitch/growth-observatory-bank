@@ -1624,5 +1624,17 @@
       "successes": 5
     }
   ],
-  "new_raw_data_policy": "Current-issuer raw files acquired from official SEC mapping and current QQQ roster; historical security-lineage approval remains pending. No old/reused ticker fetched."
+  "new_raw_data_policy": "Current-issuer raw files acquired from official SEC mapping and current QQQ roster; historical security-lineage approval remains pending. No old/reused ticker fetched.",
+  "offline_research_batches": [
+    {
+      "phase": "04_IFRS_AND_LATEST_INPUT_AUDIT",
+      "provider_requests": 0,
+      "inputs_unchanged": true,
+      "tests_passed": 27,
+      "as_of_close": "2026-12-23",
+      "current_qqq_rows": 101,
+      "production_changed": false,
+      "performance_emitted": false
+    }
+  ]
 }

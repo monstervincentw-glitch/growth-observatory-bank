@@ -29,6 +29,11 @@ official={h['ticker']:h for h in holdings['holdings'] if h['securityTypeCode'] i
 assert set(official)==set(pool['latestQQQSymbols'])
 with (ROOT/'results/symbol-input-coverage.csv').open() as f:coverage={r['symbol']:r for r in csv.DictReader(f)}
 with (ROOT/'results/new-financial-field-gaps.csv').open() as f:gaps={r['symbol']:r for r in csv.DictReader(f)}
+latest_path=ROOT/'results/QQQ_101_Latest_Data_Audit_20261224.csv'
+latest={}
+if latest_path.exists():
+    with latest_path.open(encoding='utf-8-sig') as f:latest={r['代號']:r for r in csv.DictReader(f)}
+    assert set(latest)==set(official) and all(r['檢查收盤']==macro['marketAsOf'] for r in latest.values())
 financial_status={'ok':'已取得可比財報','insufficient_quarterly_revenue':'可比季度不足',
                   'incomplete_financial_fields':'財報欄位不足','missing_sec_identity':'公司身分待核對'}
 windows={s['symbol']:s for s in json.loads((ROOT/'current-security-acquisition.json').read_text())['securities']}
@@ -60,6 +65,16 @@ for symbol,h in sorted(official.items()):
         '研究快取狀態說明':'檔案存在／欄位覆蓋，不代表正式資格或全歷史覆蓋',
         '先前待補原因':'；'.join(member.get('reasons',[])),
         '下一處理':'；'.join(next_actions)})
+    if symbol in latest:
+        audited=latest[symbol]
+        rows[-1].update({'最新盤點指定收盤':audited['檢查收盤'],
+                        '研究行情快取最新日':audited['研究行情快取最新日'],
+                        '正式快照同日行情可重用':audited['正式快照同日行情可重用'],
+                        '指定收盤行情已有保存來源':audited['指定收盤行情已有保存來源'],
+                        '指定收盤離線財報分類':audited['離線資料分類'],
+                        '指定收盤離線必需欄位齊全':audited['離線必需欄位齊全'],
+                        '指定收盤離線財報與股數期限':audited['財報與股數均180天內'],
+                        '指定收盤欠缺欄位':audited['本輪欠缺欄位']})
 assert len(rows)==101 and len({r['代號'] for r in rows})==101
 summary={'as_of':datetime.now(ZoneInfo('Asia/Taipei')).isoformat(),
     'input_sha256':hashlib.sha256(args.release.read_bytes()).hexdigest(),
@@ -71,6 +86,14 @@ summary={'as_of':datetime.now(ZoneInfo('Asia/Taipei')).isoformat(),
     'ranked':sum(bool(r['正式研究排名']) for r in rows),
     'new_entry_condition_passed':sum(r['正式新增條件']=='符合進場條件' for r in rows),
     'external_market_data_requests':0,'research_cache_is_not_strategy_approval':True}
+if latest:
+    summary['latest_saved_input_audit']={
+        'as_of_close':macro['marketAsOf'],
+        'fields_complete':sum(r['離線必需欄位齊全']=='是' for r in latest.values()),
+        'fields_and_age_ok':sum(r['離線資料分類']=='欄位與期限通過・仍待正式驗證' for r in latest.values()),
+        'research_price_cache_current':sum(r['研究行情到指定收盤']=='是' for r in latest.values()),
+        'same_close_quote_available_from_saved_sources':sum(r['指定收盤行情已有保存來源']=='是' for r in latest.values()),
+        'not_entry_approval':True}
 out=ROOT/'results';target=out/'QQQ_101_Readiness_20261224.csv'
 with target.open('w',encoding='utf-8-sig',newline='') as f:
     writer=csv.DictWriter(f,fieldnames=list(rows[0]));writer.writeheader();writer.writerows(rows)

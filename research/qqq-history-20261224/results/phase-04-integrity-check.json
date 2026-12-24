@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "source_cache_files_unchanged": 316,
+  "candidate_financial_event_files_unchanged": 63,
+  "frozen_extractor_sha256_matches_all_candidate_builds": true,
+  "latest_report_unique_rows": 101,
+  "offline_request_controls_and_adapter_tests_passed": 27,
+  "provider_requests_this_phase": 0,
+  "cumulative_provider_requests": 126,
+  "formal_admission_changed": false,
+  "performance_emitted": false,
+  "csv_sha256": "1df371fc26461622ec451a890f9d9ea7c7cb7439d3141359eda16be082b2c805"
+}
