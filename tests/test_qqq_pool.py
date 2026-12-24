@@ -23,6 +23,19 @@ class QQQPoolTests(unittest.TestCase):
         self.assertEqual(after['markets']['TW'],self.snapshot['markets']['TW'])
         self.assertEqual(validate_membership('US',b['stocks'],b['macro'],after['generatedAt']),89)
         self.assertEqual(next(r for r in pool_rows(b) if r['代號']=='ANT')['狀態'],'追蹤中・資料待補')
+    def test_published_pool_status_renders_when_legacy_reference_is_absent(self):
+        import importlib.util
+        from unittest.mock import Mock
+        source=ROOT/'shared/pool_check.py'
+        if not source.exists():source=ROOT/'portfolio_portal/pool_check.py'
+        spec=importlib.util.spec_from_file_location('render_pool_status',source)
+        module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+        snapshot=self.enrolled()
+        snapshot['markets']['US']['macro']['poolCheck'].pop('ruleReference',None)
+        view=Mock()
+        module.render_checks(view,snapshot)
+        self.assertTrue(view.caption.called)
+
     def test_same_day_reuses_saved_check_and_never_calls_sources(self):
         after=self.enrolled()
         fail=lambda:self.fail('duplicate source request')

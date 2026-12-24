@@ -172,7 +172,7 @@ def render_checks(st, snapshot):
         st.caption(check.get('scope', '原保存研究名單檢核'))
         st.caption(check.get('limitation', ''))
         if check.get('sourceAsOf'):
-            st.caption('名單來源版本時間：' + check['sourceAsOf'] + ' · 原規則 ' + check['ruleReference'])
+            st.caption('名單來源版本時間：' + check['sourceAsOf'] + ' · 原規則 ' + check.get('ruleReference', 'baseline-plus-qqq-v1'))
         changes = check.get('changes') or []
         if changes:
             st.dataframe([{'代號': r['symbol'], '差異': r['change'], '原因': r['reason'],
