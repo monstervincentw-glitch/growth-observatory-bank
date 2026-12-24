@@ -28,7 +28,7 @@ def initialize(source,calendar):
     sys.addaudithook(offline)
 
 def build(job):
-    path,target,source_hash,calendar_hash=job
+    path,target,source_hash,calendar_hash,window=job
     symbol=path.name.removesuffix('_facts.json')
     facts=facts_module.CompanyFacts(path)
     dates={cal[0]}
@@ -39,6 +39,10 @@ def build(job):
             if ready<=cal[0] or ready>cal[-1]:continue
             dates.add(cal[cal.searchsorted(ready)])
     rows=[]
+    if window:
+        cutoff=pd.Timestamp(window['acquire_from'])
+        dates={d for d in dates if d>=cutoff}
+        dates.add(cal[cal.searchsorted(cutoff)])
     for date in sorted(dates):
         row=facts.snapshot(date,2)
         row.update(symbol=symbol,effective_date=date)
@@ -50,7 +54,8 @@ def build(job):
         'cik':facts.cik,'company':facts.name,'source_sha256':sha(path),
         'extractor_sha256':source_hash,'calendar_sha256':calendar_hash,
         'candidate_event_sha256':sha(target),'build_schema':SCHEMA,
-        'status':'CANDIDATE_NOT_STRATEGY_APPROVED','filing_lag_days':2}
+        'status':'CANDIDATE_NOT_STRATEGY_APPROVED','filing_lag_days':2,
+        'security_window':window}
 
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('inputs',type=Path)
@@ -62,14 +67,22 @@ def main():
     out=inputs/'public-missing-prices/data/processed/financial_events';out.mkdir(parents=True,exist_ok=True)
     summary=ROOT/'results/new-financial-events-summary.json'
     old={r['symbol']:r for r in json.loads(summary.read_text())} if summary.exists() else {}
+    windows={s['symbol']:{'acquire_from':s['acquire_from'],
+                         'facts_cik':s['facts_cik'],
+                         'scope':'CURRENT_SECURITY_ONLY_NOT_FULL_HISTORY'}
+             for s in json.loads((ROOT/'current-security-acquisition.json').read_text())['securities']}
     records=[];jobs=[]
     for path in sorted((inputs/'public-missing-prices').glob('*_facts.json')):
         symbol=path.name.removesuffix('_facts.json');target=out/f'{symbol}.csv';prior=old.get(symbol,{})
+        window=windows.get(symbol)
+        if window and int(json.loads(path.read_text()).get('cik',-1))!=window['facts_cik']:
+            raise ValueError('Reviewed security facts CIK mismatch: '+symbol)
         if (target.exists() and prior.get('source_sha256')==sha(path)
             and prior.get('extractor_sha256')==source_hash and prior.get('calendar_sha256')==calendar_hash
-            and prior.get('candidate_event_sha256')==sha(target) and prior.get('build_schema')==SCHEMA):
+            and prior.get('candidate_event_sha256')==sha(target) and prior.get('build_schema')==SCHEMA
+            and prior.get('security_window')==window):
             records.append(prior);continue
-        jobs.append((path,target,source_hash,calendar_hash))
+        jobs.append((path,target,source_hash,calendar_hash,window))
     reused=len(records)
     def save():
         temporary=summary.with_suffix('.tmp')

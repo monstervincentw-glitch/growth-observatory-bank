@@ -445,6 +445,7 @@ FER,public-missing-prices/FER_chart.json,2012-08-13,2026-12-23,3612
 GEHC,public-missing-prices/GEHC_chart.json,2022-12-15,2026-12-22,1008
 GILD,public-missing-prices/GILD_chart.json,2003-01-02,2026-12-23,6033
 GM,public-missing-prices/GM_chart.json,2010-11-18,2026-12-23,4048
+GOOG,public-missing-prices/GOOG_chart.json,2015-10-05,2026-12-23,2822
 HLT,public-missing-prices/HLT_chart.json,2013-12-12,2026-12-23,3277
 HONA,public-missing-prices/HONA_chart.json,2026-06-15,2026-12-23,134
 HON,public-missing-prices/HON_chart.json,2003-01-02,2026-12-23,6033
@@ -457,6 +458,7 @@ MAR,public-missing-prices/MAR_chart.json,2003-01-02,2026-12-23,6033
 MDLN,public-missing-prices/MDLN_chart.json,2025-12-17,2026-12-23,256
 MDLZ,public-missing-prices/MDLZ_chart.json,2003-01-02,2026-12-23,6033
 MELI,public-missing-prices/MELI_chart.json,2007-08-10,2026-12-23,4874
+MNST,public-missing-prices/MNST_chart.json,2015-06-15,2026-12-23,2900
 MRNA,public-missing-prices/MRNA_chart.json,2018-12-07,2026-12-22,2021
 MSTR,public-missing-prices/MSTR_chart.json,2003-01-02,2026-12-23,6033
 NBIS,public-missing-prices/NBIS_chart.json,2024-10-21,2026-12-23,546
@@ -474,6 +476,7 @@ ROP,public-missing-prices/ROP_chart.json,2003-01-02,2026-12-23,6033
 ROST,public-missing-prices/ROST_chart.json,2003-01-02,2026-12-23,6033
 SBUX,public-missing-prices/SBUX_chart.json,2003-01-02,2026-12-23,6033
 SHOP,public-missing-prices/SHOP_chart.json,2015-05-20,2026-12-23,2917
+SNDK,public-missing-prices/SNDK_chart.json,2025-02-24,2026-12-23,462
 SPCX,public-missing-prices/SPCX_chart.json,2026-06-12,2026-12-23,135
 TMUS,public-missing-prices/TMUS_chart.json,2007-04-19,2026-12-23,4953
 TRI,public-missing-prices/TRI_chart.json,2003-01-02,2026-12-23,6033

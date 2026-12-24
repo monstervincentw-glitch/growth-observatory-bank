@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "scope": "CURRENT_SECURITY_INPUT_ACQUISITION_ONLY",
+  "historical_qqq_membership_approved": false,
+  "production_admission_approved": false,
+  "review_date": "2026-12-24",
+  "through": "2026-12-23",
+  "securities": [
+    {
+      "symbol": "GOOG",
+      "issuer": "Alphabet Inc.",
+      "class": "Class C capital stock",
+      "current_cusip": "02079K107",
+      "facts_cik": 1652044,
+      "acquire_from": "2015-10-05",
+      "reuse_facts": "Growth_Backtest_2016_2026_Reproducible/growth_backtest_2016_2026/us/data/raw/GOOGL_facts.json",
+      "facts_scope": "Same issuer consolidated financial facts only; no approval of class-specific shares or market capitalization",
+      "review": "Current GOOG is Class C; pre-April 2014 GOOG was Class A. Alphabet succeeded Google on October 2, 2015. Limit this acquisition to the following session; earlier Google/Class A periods remain unresolved.",
+      "sources": [
+        "https://www.nasdaqtrader.com/TraderNews.aspx?id=ETA2014-24",
+        "https://www.sec.gov/Archives/edgar/data/1288776/000165204416000012/goog10-k2015.htm"
+      ]
+    },
+    {
+      "symbol": "MNST",
+      "issuer": "Monster Beverage Corp",
+      "class": "Common stock",
+      "current_cusip": "61174X109",
+      "facts_cik": 865752,
+      "acquire_from": "2015-06-15",
+      "review": "HANS became beverage MNST on January 9, 2012. A holding-company reorganization occurred June 12, 2015. Acquire only following-session onward prices. Older MNST belonged to Monster Worldwide, CIK 1020416, and must not receive current beverage data. The cached SEC current-ticker mapping uses CIK 865752; this is not proof for earlier ticker episodes.",
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/865752/000110465912000837/a12-2136_18k.htm",
+        "https://www.sec.gov/Archives/edgar/data/865752/000110465916100960/a15-23471_110k.htm",
+        "https://www.sec.gov/Archives/edgar/data/1020416/000104746903015907/a2109934z8-k.htm"
+      ]
+    },
+    {
+      "symbol": "SNDK",
+      "issuer": "Sandisk Corp",
+      "class": "Common stock",
+      "current_cusip": "80004C200",
+      "facts_cik": 2023554,
+      "acquire_from": "2025-02-24",
+      "review": "Independent Sandisk began trading after separation from Western Digital on February 24, 2025. Pre-separation financial comparisons and pre-2016 SNDK are not approved as independent current-security history.",
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/2023554/000119312525033433/d849281dex991.htm"
+      ]
+    }
+  ]
+}

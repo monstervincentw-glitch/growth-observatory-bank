@@ -31,7 +31,8 @@ with (ROOT/'results/symbol-input-coverage.csv').open() as f:coverage={r['symbol'
 with (ROOT/'results/new-financial-field-gaps.csv').open() as f:gaps={r['symbol']:r for r in csv.DictReader(f)}
 financial_status={'ok':'已取得可比財報','insufficient_quarterly_revenue':'可比季度不足',
                   'incomplete_financial_fields':'財報欄位不足','missing_sec_identity':'公司身分待核對'}
-ambiguous={'GOOG','MNST','SNDK'}
+windows={s['symbol']:s for s in json.loads((ROOT/'current-security-acquisition.json').read_text())['securities']}
+ambiguous=set(windows)
 collectible={m['symbol'] for m in collectible_members(pool,macro['marketAsOf'])}
 rows=[]
 for symbol,h in sorted(official.items()):
@@ -41,7 +42,7 @@ for symbol,h in sorted(official.items()):
     next_actions=[]
     if not stock and macro['marketAsOf']<member.get('eligibleAfter','9999-12-31'):
         next_actions.append('等待首個符合可用日期的正式收盤；不倒填本收盤')
-    if symbol in ambiguous:next_actions.append('核對舊代號／股別／重組前後證券身分')
+    if symbol in ambiguous:next_actions.append('已核對現行證券限定區間；更早代號／股別歷史與估值股數仍待驗證')
     if missing:next_actions.append('研究快取缺欄位：'+missing)
     if not stock and not missing and symbol not in ambiguous:next_actions.append('核對快取完整性與資料可用日後接入')
     if stock:next_actions.append('已正式接入；依既有條件持續檢查')
@@ -54,6 +55,7 @@ for symbol,h in sorted(official.items()):
         '本收盤允許新股收集':'是' if symbol in collectible else '否',
         '先前接入檢查財報狀態':financial_status.get(member.get('financialStatus'),'既有正式資料' if stock else '尚待核對'),
         '研究快取有行情檔':'是' if cache['price_file_exists']=='True' else '否',
+        '本輪限定行情起日':windows.get(symbol,{}).get('acquire_from',''),
         '研究快取曾有完整財報事件':'是' if cache['has_complete_financial_events']=='True' else '否',
         '研究快取狀態說明':'檔案存在／欄位覆蓋，不代表正式資格或全歷史覆蓋',
         '先前待補原因':'；'.join(member.get('reasons',[])),

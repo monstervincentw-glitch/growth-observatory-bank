@@ -375,6 +375,26 @@
     "filing_lag_days": 2
   },
   {
+    "symbol": "GOOG",
+    "events": 46,
+    "financial_status_ok_events": 42,
+    "first_ok": "2016-08-08",
+    "cik": 1652044,
+    "company": "Alphabet Inc.",
+    "source_sha256": "ec4a3095d634583925b5ea450db8a5ed974dc48f6f1b4f594022310bc78d4032",
+    "extractor_sha256": "927df97f4d8b9f92e8aa401e41bb46a4e8c6312e90ec20688bb3be805d6faddc",
+    "calendar_sha256": "f6541c67ac1f61ded0feeff467b9dca4056aa5469fdfd67d089245abc3b8b7ff",
+    "candidate_event_sha256": "1937620e6990dabd9de2f9523ff9e9b0ef8394dc1d68f3b0ddd754752f82fa46",
+    "build_schema": 2,
+    "status": "CANDIDATE_NOT_STRATEGY_APPROVED",
+    "filing_lag_days": 2,
+    "security_window": {
+      "acquire_from": "2015-10-05",
+      "facts_cik": 1652044,
+      "scope": "CURRENT_SECURITY_ONLY_NOT_FULL_HISTORY"
+    }
+  },
+  {
     "symbol": "HLT",
     "events": 52,
     "financial_status_ok_events": 48,
@@ -553,6 +573,26 @@
     "build_schema": 2,
     "status": "CANDIDATE_NOT_STRATEGY_APPROVED",
     "filing_lag_days": 2
+  },
+  {
+    "symbol": "MNST",
+    "events": 47,
+    "financial_status_ok_events": 47,
+    "first_ok": "2015-06-15",
+    "cik": 865752,
+    "company": "Monster Beverage Corp",
+    "source_sha256": "8c146f270b02f9524d76c29ff719339cf38c134ee9b1ed5b36c9a047a9942382",
+    "extractor_sha256": "927df97f4d8b9f92e8aa401e41bb46a4e8c6312e90ec20688bb3be805d6faddc",
+    "calendar_sha256": "f6541c67ac1f61ded0feeff467b9dca4056aa5469fdfd67d089245abc3b8b7ff",
+    "candidate_event_sha256": "3ec895189e674dd456c55e2309855ed98e8808c9e5e8e6424d19f71ca964fb5f",
+    "build_schema": 2,
+    "status": "CANDIDATE_NOT_STRATEGY_APPROVED",
+    "filing_lag_days": 2,
+    "security_window": {
+      "acquire_from": "2015-06-15",
+      "facts_cik": 865752,
+      "scope": "CURRENT_SECURITY_ONLY_NOT_FULL_HISTORY"
+    }
   },
   {
     "symbol": "MRNA",
@@ -808,6 +848,26 @@
     "build_schema": 2,
     "status": "CANDIDATE_NOT_STRATEGY_APPROVED",
     "filing_lag_days": 2
+  },
+  {
+    "symbol": "SNDK",
+    "events": 10,
+    "financial_status_ok_events": 5,
+    "first_ok": "2025-11-10",
+    "cik": "0002023554",
+    "company": "Sandisk Corporation",
+    "source_sha256": "33374cf440b069e7563af577070e9cc66a43923f3e9b9fcf0dab800308435768",
+    "extractor_sha256": "927df97f4d8b9f92e8aa401e41bb46a4e8c6312e90ec20688bb3be805d6faddc",
+    "calendar_sha256": "f6541c67ac1f61ded0feeff467b9dca4056aa5469fdfd67d089245abc3b8b7ff",
+    "candidate_event_sha256": "af43e9492ec0968b4306fe036bf8931ebb9d1878a74fd933c05c9b3cbefae305",
+    "build_schema": 2,
+    "status": "CANDIDATE_NOT_STRATEGY_APPROVED",
+    "filing_lag_days": 2,
+    "security_window": {
+      "acquire_from": "2025-02-24",
+      "facts_cik": 2023554,
+      "scope": "CURRENT_SECURITY_ONLY_NOT_FULL_HISTORY"
+    }
   },
   {
     "symbol": "SPCX",

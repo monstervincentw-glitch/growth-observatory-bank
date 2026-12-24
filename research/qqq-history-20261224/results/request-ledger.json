@@ -4,8 +4,8 @@
   "stage": "historical-input-recovery-preflight-and-batch-01",
   "login_required": false,
   "market_data_api_requests": {
-    "price": 60,
-    "financial": 60,
+    "price": 63,
+    "financial": 62,
     "macro": 0,
     "identity": 1
   },
@@ -1509,6 +1509,119 @@
       "symbols": [],
       "blocked_providers": [],
       "successes": 0
+    },
+    {
+      "phase": "03_CURRENT_SECURITY_WINDOWS",
+      "status": "COMPLETE",
+      "symbols": [
+        "GOOG",
+        "MNST",
+        "SNDK"
+      ],
+      "request_budget": 5,
+      "external_requests": 5,
+      "requests": [
+        {
+          "symbol": "GOOG",
+          "provider": "Yahoo",
+          "kind": "price",
+          "url": "https://query1.finance.yahoo.com/v8/finance/chart/GOOG?period1=1444003200&period2=1798070400&interval=1d&events=div%2Csplits",
+          "attempts": 1,
+          "status": "SUCCESS",
+          "sha256": "bba8349cf1eefa5781917abb283e048f4f9e26ce8a6e242ab0e9bb833fb7cdb3",
+          "bytes": 311160,
+          "first": "2015-10-05",
+          "last": "2026-12-23",
+          "observations": 2822,
+          "lineage_status": "REVIEWED_CURRENT_WINDOW_ONLY_NOT_FULL_HISTORY",
+          "acquire_from": "2015-10-05",
+          "through": "2026-12-23",
+          "production_admission_approved": false
+        },
+        {
+          "symbol": "MNST",
+          "provider": "Yahoo",
+          "kind": "price",
+          "url": "https://query1.finance.yahoo.com/v8/finance/chart/MNST?period1=1434326400&period2=1798070400&interval=1d&events=div%2Csplits",
+          "attempts": 1,
+          "status": "SUCCESS",
+          "sha256": "6be20d993b7bb385cd064987c4a349d772554e60e46a2b3a793b26c85eddef8b",
+          "bytes": 320046,
+          "first": "2015-06-15",
+          "last": "2026-12-23",
+          "observations": 2900,
+          "lineage_status": "REVIEWED_CURRENT_WINDOW_ONLY_NOT_FULL_HISTORY",
+          "acquire_from": "2015-06-15",
+          "through": "2026-12-23",
+          "production_admission_approved": false
+        },
+        {
+          "symbol": "MNST",
+          "provider": "SEC",
+          "kind": "financial",
+          "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000865752.json",
+          "attempts": 1,
+          "status": "SUCCESS",
+          "sha256": "8c146f270b02f9524d76c29ff719339cf38c134ee9b1ed5b36c9a047a9942382",
+          "bytes": 3295627,
+          "cik": 865752,
+          "entity_name": "Monster Beverage Corp",
+          "lineage_status": "REVIEWED_CURRENT_WINDOW_ONLY_NOT_FULL_HISTORY",
+          "acquire_from": "2015-06-15",
+          "through": "2026-12-23",
+          "production_admission_approved": false
+        },
+        {
+          "symbol": "SNDK",
+          "provider": "Yahoo",
+          "kind": "price",
+          "url": "https://query1.finance.yahoo.com/v8/finance/chart/SNDK?period1=1740355200&period2=1798070400&interval=1d&events=div%2Csplits",
+          "attempts": 1,
+          "status": "SUCCESS",
+          "sha256": "02de64fcbf0d2322cb96434ef5ddfd22c6497a88056737d85eeabe9daca73c95",
+          "bytes": 49655,
+          "first": "2025-02-24",
+          "last": "2026-12-23",
+          "observations": 462,
+          "lineage_status": "REVIEWED_CURRENT_WINDOW_ONLY_NOT_FULL_HISTORY",
+          "acquire_from": "2025-02-24",
+          "through": "2026-12-23",
+          "production_admission_approved": false
+        },
+        {
+          "symbol": "SNDK",
+          "provider": "SEC",
+          "kind": "financial",
+          "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0002023554.json",
+          "attempts": 1,
+          "status": "SUCCESS",
+          "sha256": "33374cf440b069e7563af577070e9cc66a43923f3e9b9fcf0dab800308435768",
+          "bytes": 587614,
+          "cik": "0002023554",
+          "entity_name": "Sandisk Corporation",
+          "lineage_status": "REVIEWED_CURRENT_WINDOW_ONLY_NOT_FULL_HISTORY",
+          "acquire_from": "2025-02-24",
+          "through": "2026-12-23",
+          "production_admission_approved": false
+        }
+      ],
+      "local_reuse": [
+        {
+          "symbol": "GOOG",
+          "kind": "financial",
+          "source": "Growth_Backtest_2016_2026_Reproducible/growth_backtest_2016_2026/us/data/raw/GOOGL_facts.json",
+          "sha256": "ec4a3095d634583925b5ea450db8a5ed974dc48f6f1b4f594022310bc78d4032",
+          "scope": "Same issuer consolidated financial facts only; no approval of class-specific shares or market capitalization",
+          "cik": 1652044,
+          "entity_name": "Alphabet Inc.",
+          "production_admission_approved": false
+        }
+      ],
+      "manifest_sha256": "fa6f805b662ec8511af1c0abef5c69fdbdb860f303f79603cd5f832c245acb07",
+      "holdings_sha256": "7dff2f083e1ba4f0cb9491554a1146ecf7aab2d8b91069643f9811c40088ab52",
+      "sec_mapping_sha256": "8c18221870bf9b55a6c2492f01be1dd6213a0f4cd42c94e602ac38daea103879",
+      "blocked_providers": [],
+      "successes": 5
     }
   ],
   "new_raw_data_policy": "Current-issuer raw files acquired from official SEC mapping and current QQQ roster; historical security-lineage approval remains pending. No old/reused ticker fetched."

@@ -1,0 +1,39 @@
+{
+  "scope": "OFFLINE_TRIAGE_NOT_A_NORMALIZED_FINANCIAL_DATASET",
+  "source": "Saved SEC CompanyFacts; no additional provider requests",
+  "status": "FIELD_GAPS_RETAINED",
+  "groups": [
+    {
+      "symbols": ["ABNB", "DASH", "MSTR", "SHOP"],
+      "issue": "No usable aggregate shares across the candidate events",
+      "next": "Verify same-date all-class outstanding shares and ADS ratios in source filings; weighted-average EPS shares are not a replacement"
+    },
+    {
+      "symbols": ["ADP", "PCAR"],
+      "issue": "OperatingIncomeLoss absent from saved standard facts",
+      "next": "Locate same-filing operating profit or audited component reconciliation; do not substitute pretax income"
+    },
+    {
+      "symbols": ["GEHC"],
+      "issue": "CFO period series changes between total and continuing-operations tags",
+      "next": "Verify discontinued-operations scope and period comparability before deriving quarters"
+    },
+    {
+      "symbols": ["ASML", "CCEP", "FER", "PDD", "NBIS"],
+      "issue": "Native-currency facts and/or reporting-period continuity not handled by frozen USD-only extractor",
+      "next": "Separate financial currency, USD quote currency, reporting-period length, ADS ratios and dated FX; do not relabel native amounts as USD"
+    },
+    {
+      "symbols": ["TRI"],
+      "issue": "Saved IFRS USD Revenue / ProfitLossFromOperatingActivities / CashFlowsFromUsedInOperatingActivities tags differ from frozen extractor aliases",
+      "next": "Build an isolated IFRS adapter with exact-period and filing-time tests; confirm quarterly reporting frequency before eligibility"
+    },
+    {
+      "symbols": ["ANT", "HONA", "MDLN", "SPCX"],
+      "issue": "Insufficient standard comparable history in saved structured facts",
+      "next": "Check issuer disclosures, IPO/carve-out provenance and actual publication dates; do not treat insufficient data as failed growth"
+    }
+  ],
+  "do_not_change_strategy_gates": true,
+  "do_not_backfill_new_disclosures": true
+}

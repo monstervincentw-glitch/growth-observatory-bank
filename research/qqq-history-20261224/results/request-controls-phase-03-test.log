@@ -1,0 +1,13 @@
+test_facts_reuse_requires_same_cik_and_zero_requests (test_current_security_controls.CurrentSecurityControls.test_facts_reuse_requires_same_cik_and_zero_requests) ... ok
+test_identity_rejects_wrong_symbol_and_facts (test_current_security_controls.CurrentSecurityControls.test_identity_rejects_wrong_symbol_and_facts) ... ok
+test_rate_limit_is_not_retried (test_current_security_controls.CurrentSecurityControls.test_rate_limit_is_not_retried) ... ok
+test_request_budget_is_hard_and_rerun_reuses_cache (test_current_security_controls.CurrentSecurityControls.test_request_budget_is_hard_and_rerun_reuses_cache) ... ok
+test_window_rejects_wrong_class_era_and_future (test_current_security_controls.CurrentSecurityControls.test_window_rejects_wrong_class_era_and_future) ... ok
+test_existing_files_issue_no_requests (test_request_controls.RequestControls.test_existing_files_issue_no_requests) ... ok
+test_phase_budget_includes_identity_lookup (test_request_controls.RequestControls.test_phase_budget_includes_identity_lookup) ... ok
+test_rate_limit_stops_and_is_not_retried_next_batch (test_request_controls.RequestControls.test_rate_limit_stops_and_is_not_retried_next_batch) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 4.411s
+
+OK

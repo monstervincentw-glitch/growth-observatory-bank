@@ -1,0 +1,30 @@
+{
+  "file_name": "QQQ_Historical_Inputs_Batch03_20261224.zip",
+  "file_size_bytes": 679342,
+  "sha256": "e01164337bc4422eaa0548bb65dee6b4899b4f8d708929e7efab13d2efdcf466",
+  "phase": "03_CURRENT_SECURITY_WINDOWS",
+  "requires_overlay_in_order": [
+    "QQQ_Historical_Inputs_Batch01_20261224.zip",
+    "QQQ_Historical_Inputs_Batch02_20261224.zip"
+  ],
+  "status": "RESEARCH_INPUTS_NOT_STRATEGY_APPROVED",
+  "files": {
+    "MNST_chart.json.meta.json": "bcfa51ecff002a77d27d1c5b865721a9e00705097522c513693375943074e509",
+    "SNDK_facts.json.meta.json": "c5aeabe4e73fb93ce3f5d91e679c0a31d8b4daf6bba7f9fd61b153efa7560631",
+    "MNST_facts.json.meta.json": "369159797e88f3d708880764414855948f1c37ef5413d51434848b7e5770e936",
+    "SNDK_chart.json": "02de64fcbf0d2322cb96434ef5ddfd22c6497a88056737d85eeabe9daca73c95",
+    "SNDK_chart.json.meta.json": "94efce7228efd171a1554bcb58364a503b0c263c579e50575bae463738204695",
+    "GOOG_facts.json": "ec4a3095d634583925b5ea450db8a5ed974dc48f6f1b4f594022310bc78d4032",
+    "MNST_facts.json": "8c146f270b02f9524d76c29ff719339cf38c134ee9b1ed5b36c9a047a9942382",
+    "GOOG_chart.json.meta.json": "d78460ce9e3d55553a1a308910fdba1367b8abf8c042d8431ae1ba8ecda3086b",
+    "MNST_chart.json": "6be20d993b7bb385cd064987c4a349d772554e60e46a2b3a793b26c85eddef8b",
+    "GOOG_facts.json.meta.json": "63fd380ef1776a67eb59d99610fadfb4f728608464115ce21aa2229432fdecbf",
+    "GOOG_chart.json": "bba8349cf1eefa5781917abb283e048f4f9e26ce8a6e242ab0e9bb833fb7cdb3",
+    "SNDK_facts.json": "33374cf440b069e7563af577070e9cc66a43923f3e9b9fcf0dab800308435768",
+    "data/processed/financial_events/SNDK.csv": "af43e9492ec0968b4306fe036bf8931ebb9d1878a74fd933c05c9b3cbefae305",
+    "data/processed/financial_events/GOOG.csv": "1937620e6990dabd9de2f9523ff9e9b0ef8394dc1d68f3b0ddd754752f82fa46",
+    "data/processed/financial_events/MNST.csv": "3ec895189e674dd456c55e2309855ed98e8808c9e5e8e6424d19f71ca964fb5f"
+  },
+  "new_or_changed_files": 15,
+  "full_cache_files": 316
+}

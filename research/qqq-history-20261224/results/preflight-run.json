@@ -19,9 +19,9 @@
     "candidate_only": [],
     "qqq_only": []
   },
-  "symbols_without_any_price_file": 183,
-  "symbols_without_complete_financial_events": 206,
-  "member_sessions_missing_quotes": 263837,
+  "symbols_without_any_price_file": 180,
+  "symbols_without_complete_financial_events": 203,
+  "member_sessions_missing_quotes": 257942,
   "total_member_sessions": 536129,
   "audit_external_requests": 0,
   "session_calendar": {
@@ -41,8 +41,8 @@
     "Acquire only missing input periods with a request ledger"
   ],
   "stage_public_data_requests": {
-    "price": 60,
-    "financial": 60,
+    "price": 63,
+    "financial": 62,
     "macro": 0,
     "identity": 1
   },

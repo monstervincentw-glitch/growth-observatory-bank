@@ -291,6 +291,7 @@ FER,public-missing-prices/data/processed/financial_events/FER.csv,4,0,,
 GEHC,public-missing-prices/data/processed/financial_events/GEHC.csv,17,0,,
 GILD,public-missing-prices/data/processed/financial_events/GILD.csv,71,67,2010-05-12,2026-11-02
 GM,public-missing-prices/data/processed/financial_events/GM.csv,64,39,2013-02-19,2026-10-22
+GOOG,public-missing-prices/data/processed/financial_events/GOOG.csv,46,42,2016-08-08,2026-11-02
 HLT,public-missing-prices/data/processed/financial_events/HLT.csv,52,48,2015-02-20,2026-10-29
 HON,public-missing-prices/data/processed/financial_events/HON.csv,71,8,2025-02-18,2026-10-26
 HONA,public-missing-prices/data/processed/financial_events/HONA.csv,3,0,,
@@ -303,6 +304,7 @@ MAR,public-missing-prices/data/processed/financial_events/MAR.csv,74,70,2010-04-
 MDLN,public-missing-prices/data/processed/financial_events/MDLN.csv,5,0,,
 MDLZ,public-missing-prices/data/processed/financial_events/MDLZ.csv,71,67,2010-05-10,2026-11-02
 MELI,public-missing-prices/data/processed/financial_events/MELI.csv,68,33,2019-03-04,2026-11-09
+MNST,public-missing-prices/data/processed/financial_events/MNST.csv,47,35,2018-05-14,2026-11-09
 MRNA,public-missing-prices/data/processed/financial_events/MRNA.csv,33,29,2019-11-08,2026-11-09
 MSTR,public-missing-prices/data/processed/financial_events/MSTR.csv,63,0,,
 NBIS,public-missing-prices/data/processed/financial_events/NBIS.csv,16,0,,
@@ -320,6 +322,7 @@ ROP,public-missing-prices/data/processed/financial_events/ROP.csv,71,54,2010-05-
 ROST,public-missing-prices/data/processed/financial_events/ROST.csv,68,4,2025-12-12,2026-09-03
 SBUX,public-missing-prices/data/processed/financial_events/SBUX.csv,72,68,2010-05-06,2026-11-16
 SHOP,public-missing-prices/data/processed/financial_events/SHOP.csv,18,0,,
+SNDK,public-missing-prices/data/processed/financial_events/SNDK.csv,10,5,2025-11-10,2026-11-02
 SPCX,public-missing-prices/data/processed/financial_events/SPCX.csv,3,0,,
 TMUS,public-missing-prices/data/processed/financial_events/TMUS.csv,68,62,2011-05-09,2026-10-30
 TRI,public-missing-prices/data/processed/financial_events/TRI.csv,7,0,,

@@ -1,0 +1,32 @@
+{
+  "phase": "03_CURRENT_SECURITY_WINDOWS_COMPLETE",
+  "through": "2026-12-23",
+  "provider_requests": 5,
+  "price_requests": 3,
+  "financial_requests": 2,
+  "local_company_facts_reused": 1,
+  "successes": 5,
+  "retries": 0,
+  "rate_limits": 0,
+  "cumulative_provider_requests": 126,
+  "current_qqq_price_files": 101,
+  "current_qqq_ever_complete_financial_events": 83,
+  "candidate_event_files": 63,
+  "candidate_event_rows": 3061,
+  "new_candidate_events": 103,
+  "historical_symbols_missing_price_files": 180,
+  "historical_symbols_without_complete_financial_events": 203,
+  "field_gap_files": 17,
+  "formally_observed_qqq": 38,
+  "pending_formal_qqq": 63,
+  "formal_close": "2026-12-23",
+  "production_changed": false,
+  "performance_emitted": false,
+  "request_control_tests_passed": 8,
+  "login_required": false,
+  "next": [
+    "Validate missing financial tags, currency and all-class shares using exact-period sources",
+    "Verify historical ETF implementation dates and old security episodes",
+    "Forward-only formal onboarding after eligible close with existing budget guards"
+  ]
+}
