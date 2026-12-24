@@ -1,0 +1,10 @@
+{
+  "health": {
+    "status": 200,
+    "health_body": "ok"
+  },
+  "root": {
+    "status": 200,
+    "health_body": null
+  }
+}

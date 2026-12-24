@@ -1,0 +1,104 @@
+{
+  "date": "2026-12-24T18:27:29.872695+08:00",
+  "status": "LIVE",
+  "service": "srv-dbt82tu7bikc73datrkg",
+  "workspace": "tea-dbn81hei0phs738a1cr0",
+  "production_branch": "deployment/private-portfolio-v1",
+  "previous_live_commit": "a664aeb2d5a65ffb49d25f3030f8a366d27d6aa5",
+  "tested_branch_commit": "ac94789bbd1a7931f61bb1e2970a33227ba437f0",
+  "production_branch_now": "ac94789bbd1a7931f61bb1e2970a33227ba437f0",
+  "tests": {
+    "python": 19,
+    "node": 9,
+    "github_ci": "success"
+  },
+  "automatic_deploy_observed": false,
+  "manual_deploy_triggered": true,
+  "reason": "Single dashboard deployment completed; live commit matches tested production branch.",
+  "formal_close": "2026-12-23",
+  "pending": 63,
+  "eligible_now": 0,
+  "holdings_and_transactions_modified": false,
+  "new_qqq_backtest_completed": false,
+  "render_owner_logged_in": true,
+  "deploy_id": "dep-dcmf8ctckfvc73euer5g",
+  "trigger": "Single dashboard deploy of the production branch latest commit after confirming no pending automatic deploy",
+  "auto_deploy_setting_changed": false,
+  "current_live_commit": "ac94789bbd1a7931f61bb1e2970a33227ba437f0",
+  "deploy": {
+    "commit": {
+      "createdAt": "2026-12-24T05:41:48Z",
+      "id": "ac94789bbd1a7931f61bb1e2970a33227ba437f0",
+      "message": "[qqq-selection-only] Prepare bounded worker acquisition and historical preflight without restarting production"
+    },
+    "createdAt": "2026-12-24T10:30:11.133083Z",
+    "finishedAt": "2026-12-24T10:31:29.697723Z",
+    "id": "dep-dcmf8ctckfvc73euer5g",
+    "startedAt": "2026-12-24T10:30:11.106081Z",
+    "status": "live",
+    "trigger": "manual",
+    "updatedAt": "2026-12-24T10:31:29.697964Z"
+  },
+  "verified_at": "2026-12-24T18:32:09.433656+08:00",
+  "http": {
+    "health": {
+      "status": 200,
+      "health_body": "ok"
+    },
+    "root": {
+      "status": 200,
+      "health_body": null
+    }
+  },
+  "onboarding_eligible_at_saved_close": 0,
+  "manual_provider_acquisition_requests": 0,
+  "private_portal_ui_loaded": true,
+  "private_portal_controls_visible": true,
+  "private_portal_transactions_submitted": false,
+  "private_portal_manual_refresh_clicked": false,
+  "first_cycle": {
+    "held_update_complete": true,
+    "held_stages": {
+      "official_close": {
+        "status": "COMPLETE"
+      },
+      "prices": {
+        "status": "COMPLETE",
+        "pending": 0,
+        "nav": {
+          "added": 0,
+          "pending": [],
+          "status": "COMPLETE"
+        }
+      },
+      "financial": {
+        "status": "COMPLETE",
+        "pending": 0
+      },
+      "funding": {
+        "status": "COMPLETE",
+        "pending": 0
+      }
+    },
+    "request_counts": {
+      "networkRequests": 4,
+      "fetchAttempts": 1,
+      "cacheHits": 11,
+      "deferred": 0,
+      "rateLimited": 0,
+      "failures": 0
+    },
+    "vgt_status": {
+      "status": "WAITING_FOR_PERFORMANCE",
+      "through": "2026-12-07",
+      "requested": "2026-12-23"
+    },
+    "background_status": {
+      "background_job": "pipeline",
+      "slot": "2026-12-24-tw-18:30",
+      "status": "retry_bounded"
+    },
+    "private_balances_and_positions_omitted": true
+  },
+  "first_cycle_note": "Held update complete. VGT waits for existing upstream performance through 2026-12-07 versus requested 2026-12-23, so the overall scheduler reports retry_bounded. No new code exception or quote/financial failure appears in the observed cycle. QQQ additions remain ineligible at saved US close 2026-12-23."
+}

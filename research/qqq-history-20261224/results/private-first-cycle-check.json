@@ -1,0 +1,44 @@
+{
+  "held_update_complete": true,
+  "held_stages": {
+    "official_close": {
+      "status": "COMPLETE"
+    },
+    "prices": {
+      "status": "COMPLETE",
+      "pending": 0,
+      "nav": {
+        "added": 0,
+        "pending": [],
+        "status": "COMPLETE"
+      }
+    },
+    "financial": {
+      "status": "COMPLETE",
+      "pending": 0
+    },
+    "funding": {
+      "status": "COMPLETE",
+      "pending": 0
+    }
+  },
+  "request_counts": {
+    "networkRequests": 4,
+    "fetchAttempts": 1,
+    "cacheHits": 11,
+    "deferred": 0,
+    "rateLimited": 0,
+    "failures": 0
+  },
+  "vgt_status": {
+    "status": "WAITING_FOR_PERFORMANCE",
+    "through": "2026-12-07",
+    "requested": "2026-12-23"
+  },
+  "background_status": {
+    "background_job": "pipeline",
+    "slot": "2026-12-24-tw-18:30",
+    "status": "retry_bounded"
+  },
+  "private_balances_and_positions_omitted": true
+}
