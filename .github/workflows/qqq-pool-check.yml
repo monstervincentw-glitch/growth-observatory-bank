@@ -1,0 +1,32 @@
+name: QQQ research pool validation
+on:
+  push:
+    branches: [main, deployment/private-portfolio-v1]
+    paths:
+      - shared/**
+      - engine/pool-job.mjs
+      - engine/project.mjs
+      - engine/providers.ts
+      - engine/quality.ts
+      - portfolio_portal/pipeline_worker.py
+      - tests/*qqq*
+      - .github/workflows/qqq-pool-check.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate additive membership and failed-source preservation
+        run: python -m unittest discover -s tests -p 'test_qqq_pool.py' -v
+      - name: Validate observation promotion, unchanged entry standards and request budget
+        run: node --test tests/qqq-pool.test.mjs

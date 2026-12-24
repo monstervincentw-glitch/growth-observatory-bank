@@ -18,6 +18,7 @@ from bank_layout import (event_drawdown_chart, funding_dashboard, header, layout
 from sheets_data import BASE, SnapshotReader, fetch_rows, read_gzip
 from shared.validation import health
 from shared.pool_check import render_checks
+from shared.pool_membership import render_pool
 from shared.candidates import DIVERGENCE, SCOPES, candidate_status, in_scope
 from taiwan_fund_research import render as render_taiwan_fund_research
 from performance_view import Reader as PerformanceReader, fetch as fetch_performance, overlay as overlay_performance
@@ -118,6 +119,8 @@ def funding_details(macro):
 
 def markets(market, block, signal_available, latest_quotes=None):
     """Forward-looking market watch; historical backtests remain separate."""
+    if market == "US":
+        render_pool(st, block)
     stocks = block["stocks"]
     quotes = (latest_quotes or {}).get("quotes", {})
     macro = block["macro"]

@@ -1,3 +1,4 @@
+import {validateMembership} from '../shared/pool-membership.mjs';
 import {readFile, writeFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {gzipSync} from 'node:zlib';
@@ -47,6 +48,7 @@ function stockView(i) {
 export function macroView(m) {
   return {...pick(m,publicFields.macro),
     ...(m.poolCheck ? {poolCheck:m.poolCheck} : {}),
+    ...(m.researchPool ? {researchPool:m.researchPool} : {}),
     ...(m.quoteCoverage ? {quoteCoverage:m.quoteCoverage} : {}),
     dataBasis:m.dataBasis??'OFFICIAL_VINTAGE',researchEstimates:m.researchEstimates??[],
     categoryStates:pick(m.categoryStates,macroCategories),
@@ -58,7 +60,7 @@ export function validate(snapshot) {
   if(snapshot.schema!==1||snapshot.historyThrough!=='2026-11-04'||!dateString(snapshot.generatedAt))fail('研究資料版本或日期無效');
   for(const [market,count] of Object.entries(markets)){
     const {stocks,macro}=snapshot.markets[market];
-    if(stocks.length!==count||new Set(stocks.map(x=>x.symbol)).size!==count||!isDate(macro.marketAsOf)||
+    if(validateMembership(market,stocks,macro,snapshot.generatedAt)!==stocks.length||!isDate(macro.marketAsOf)||
        !(macro.marketComplete||validCoverage(macro,stocks))||!dateString(macro.lastMarketPublishedAt)||macro.ruleVersion!=='grouped-2of3-20261111-tristate')fail(market+' 市場快照不完整');
     const lights=macroCategories.map(k=>macro.categoryStates[k]);
     const low=lights.filter(x=>x===1).length, high=low+lights.filter(x=>x===null).length;

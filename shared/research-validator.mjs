@@ -1,3 +1,4 @@
+import {validateMembership} from './pool-membership.mjs';
 import {validCoverage, retainedQuote} from '../engine/partial-quotes.mjs';
 import contract from './research-contract.json' with { type: 'json' };
 
@@ -39,7 +40,7 @@ export function validateResearch(snapshot, clock = new Date(), expected = {}) {
       cutoff <= marketDay && ![0,6].includes(new Date(cutoff).getUTCDay()) && (!expected[market] || cutoff >= expected[market]) &&
       stamp(macro.lastMarketPublishedAt) && Date.parse(macro.lastMarketPublishedAt) <= Date.parse(snapshot.generatedAt) &&
       (signalAt === null || (stamp(signalAt) && Date.parse(signalAt) <= Date.parse(snapshot.generatedAt))) &&
-      Array.isArray(stocks) && stocks.length === contract.counts[market] &&
+      Array.isArray(stocks) && validateMembership(market,stocks,macro,snapshot.generatedAt) === stocks.length &&
       new Set(stocks.map(s => s.symbol)).size === stocks.length, market+' 市場快照不完整或交易日不符');
     const categories = ['rates','conditions','inflation'];
     ensure(exact(macro.categoryStates, categories), market+' 資金類別不符');

@@ -17,7 +17,7 @@ from urllib.request import urlopen
 BASE = Path(__file__).resolve().parent
 HEADER = ["batch_id", "part", "parts", "sha256", "payload_json"]
 SHEET_ID = "1I9Alvyhg4UZXi-AdylJN0pjiLHSMzZUleFK0vsXG1K0"
-COUNTS = {"US": 89, "TW": 80}
+
 
 
 def read_gzip(path):

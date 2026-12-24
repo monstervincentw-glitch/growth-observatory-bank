@@ -50,7 +50,7 @@ async function corroborateYahooBounds(ticker:string,bar:Bar,diagnostic?:Diagnost
  return confirmed;
 }
 
-export async function yahoo(ticker:string,market:Market,cutoff:string,diagnostic?:Diagnostic):Promise<Bar[]>{
+export async function yahoo(ticker:string,market:Market,cutoff:string,diagnostic?:Diagnostic,minimumSessions=252):Promise<Bar[]>{
  const end=Math.floor((ms(cutoff)+2*dayms)/1000),start=Math.floor((ms(cutoff)-850*dayms)/1000);
  const obj=await readJSON(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(ticker)}?period1=${start}&period2=${end}&interval=1d&events=div%2Csplits`,{},diagnostic);
  const x=obj.chart?.result?.[0];if(!x)throw new Error('行情來源沒有有效結果');
@@ -74,7 +74,7 @@ export async function yahoo(ticker:string,market:Market,cutoff:string,diagnostic
    rows[i]=await corroborateYahooBounds(ticker,bar,diagnostic);
   }
  }
- return validateBars(rows).bars;
+ return validateBars(rows,minimumSessions).bars;
 }
 export async function finmind(dataset:string,symbol?:string,start='2018-01-01',end=iso(Date.now()),diagnostic?:Diagnostic){
  const q=new URLSearchParams({dataset,start_date:start,end_date:end});if(symbol)q.set('data_id',symbol);
@@ -279,4 +279,47 @@ export async function refreshInstrument(old:Instrument,context:RefreshContext,re
  const result={...old,priceDate:bars.at(-1)!.date,close:bars.at(-1)!.close,history:bars.slice(-90).map(b=>({date:b.date,close:b.adjClose})),features:features as any,financial,three_report_entry:entryGate,observedAt:stamp,financialObservedAt:reuseFinancial||financialError?old.financialObservedAt:stamp,sourceError:null,integrity:true,priceSource,sourceWarning:[...(primaryError?[`主來源未完整，已由備援核對：${primaryError}`]:[]),...validated.warnings].join('；')||null,lastAttemptAt:stamp,priceValidation:{cutoff:context.cutoff,validatedAt:stamp,mode:priceSource==='Yahoo'?'source_verified':'fallback_verified'},_bars:bars.slice(-320),_financialError:financialError,_financialAudit:financialAudit};
  if(result.priceDate!==context.cutoff)throw new Error(`個股收盤資料尚未到齊：${result.priceDate} / ${context.cutoff}`);
  return result;
+}
+
+// Inspect a newly enrolled member without inventing a price or weakening entry rules.
+export async function inspectPoolMember(member:any,context:RefreshContext){
+ const bars=await yahoo(member.symbol,'US',context.cutoff,undefined,1);
+ const at=new Date().toISOString(),last=bars.at(-1)!;
+ const quote={priceDate:last.date,close:last.close,history_sessions:bars.length};
+ let financial:Financial|undefined,entryGate:any,industry:string|undefined;
+ try{
+ if(member.cik){
+  const root=`https://data.sec.gov`;
+  const facts=await readJSON(`${root}/api/xbrl/companyfacts/CIK${String(member.cik).padStart(10,'0')}.json`);
+  financial=secFinancial(facts,context.cutoff);
+  entryGate=secThreeReportEntry(facts,context.cutoff,financial.latest_period);
+  if(member.industry)industry=member.industry;
+  else{
+   const identity=await readJSON(`${root}/submissions/CIK${String(member.cik).padStart(10,'0')}.json`);
+   if(Number(identity.cik)!==Number(member.cik))throw Error('SEC 公司身分不符');
+   if(identity.sic)industry='sic:'+String(identity.sic);
+  }
+ }
+ }catch(error){throw Object.assign(error as Error,{poolQuote:quote});}
+ const reasons:string[]=[];
+ if(last.date!==context.cutoff)reasons.push(`最新完整行情 ${last.date}，目標 ${context.cutoff} 尚待補齊`);
+ if(context.benchmarks.QQQ.at(-1)?.date!==context.cutoff)reasons.push('QQQ 基準行情尚待補齊');
+ if(bars.length<252)reasons.push(`有效行情 ${bars.length} 個交易日，未達原有 252 日門檻`);
+ if(!financial?.latest_period||!financial?.max_input_filed)reasons.push('財報期別或可比資料不足');
+ if(!industry)reasons.push('官方產業分類待核對');
+ if(context.cutoff<member.eligibleAfter)reasons.push('尚未到首次納入後可參與選股的交易日');
+ const summary={quote,financialStatus:financial?.financial_status||'missing_sec_identity',
+  threeReportStatus:entryGate?.status||'insufficient',industry,reasons,inspectedAt:at};
+ if(reasons.length)return {summary,instrument:null};
+ const f=financial!;
+ const features={...priceFeatures(bars,context.benchmarks.QQQ),
+  market_cap_estimate:finite(f.shares)?f.shares*last.close:null,
+  price_sales:finite(f.shares)&&f.revenue_ttm?f.shares*last.close/f.revenue_ttm:null};
+ const instrument:any={key:'US:'+member.symbol,market:'US',symbol:member.symbol,ticker:member.symbol,
+  name:member.name,industry,cik:member.cik,benchmark:'QQQ',currency:'USD',priceDate:last.date,close:last.close,
+  history:bars.slice(-90).map(b=>({date:b.date,close:b.adjClose})),financial:f,three_report_entry:entryGate,
+  features,rankScore:null,observedAt:at,financialObservedAt:at,sourceQuality:'official_sec_and_yahoo',
+  integrity:true,sourceError:null,marketEvent:null,priceSource:'Yahoo',lastAttemptAt:at,
+  priceValidation:{cutoff:context.cutoff,validatedAt:at,mode:'source_verified'}};
+ return {summary,instrument};
 }

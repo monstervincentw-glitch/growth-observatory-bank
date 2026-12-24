@@ -1,3 +1,5 @@
+import {BASE_US} from '../shared/pool-membership.mjs';
+import {coverageFor} from './partial-quotes.mjs';
 import {randomUUID} from 'node:crypto';
 import {readFile,writeFile} from 'node:fs/promises';
 import {makeContext,refreshInstrument,latestClosedDate} from './providers.ts';
@@ -16,7 +18,7 @@ const old=validate(prior.snapshot);
 const clock=()=>new Date().toISOString();
 const runId=process.env.GITHUB_RUN_ID
   ? `${process.env.GITHUB_RUN_ID}:${process.env.GITHUB_RUN_ATTEMPT||'1'}:${market}` : randomUUID();
-const attempt={at:clock(),runId,market,status:'started',detail:'',expected:markets[market],updated:0,failed:0};
+const attempt={at:clock(),runId,market,status:'started',detail:'',expected:old.markets[market].stocks.length,updated:0,failed:0};
 const diagnostics=createDiagnostics(clock,runId);
 const affected=new Set();
 const financialFailed=new Set();
@@ -42,6 +44,7 @@ try{
   }else{
   const context=await makeContext(market,undefined,false,report,true);
   if(before.macro.poolCheck)context.macro.poolCheck=before.macro.poolCheck;
+  if(before.macro.researchPool)context.macro.researchPool=before.macro.researchPool;
   replayContext=context;
   if(context.cutoff<before.macro.marketAsOf)throw Error('基準行情日期倒退，保留前批');
   if(!['vintage_verified','macro_incomplete'].includes(context.macro.status)||
@@ -59,7 +62,7 @@ try{
       block.stocks=block.stocks.map(stock=>({...stock,evaluation:evaluate(stock,block.macro)}));
       block.signalAt=now;snapshot.generatedAt=now;
       validate(snapshot);
-      attempt.status='published';attempt.updated=markets[market];
+      attempt.status='published';attempt.updated=old.markets[market].stocks.length;
       attempt.detail='同一收盤日重新核對總經與通膨研究補值；行情與排名保留已驗證資料。';
     }else{
       attempt.status='same_close';
@@ -70,8 +73,9 @@ try{
     const bars={};
     const errors=[];
     observations={market,context,stocks,previous:before.stocks,bars,financialAudit:{}};
-    for(let n=0;n<before.stocks.length;n+=3){
-      const group=before.stocks.slice(n,n+3);
+    const coreStocks=before.stocks.filter(s=>market!=="US"||BASE_US.includes(s.symbol));
+    for(let n=0;n<coreStocks.length;n+=3){
+      const group=coreStocks.slice(n,n+3);
       const results=await Promise.allSettled(group.map(stock=>refreshInstrument(stock,context,false,[],type=>report(type,stock.symbol),market==='TW')));
       for(const [i,result] of results.entries()){
         if(result.status==='fulfilled'){
@@ -97,12 +101,17 @@ try{
     }
     if(errors.length)throw Error('部分標的未通過驗證，保留全批：'+errors.join('｜'));
     const now=clock();
+    if(market==='US')for(const old of before.stocks.filter(s=>!BASE_US.includes(s.symbol))){
+      stocks.push(old.priceDate===context.cutoff?old:{...old,integrity:false,sourceError:'QQQ 新增股票本日行情待補',researchRank:null});
+    }
     const macro={...context.macro,marketComplete:true,lastMarketPublishedAt:now};
+    macro.quoteCoverage=coverageFor(stocks,context.cutoff,before.macro.quoteCoverage?.lastCompleteDate||before.macro.marketAsOf);
+    macro.marketComplete=macro.quoteCoverage.retained===0;
     const scores=rankInstruments(stocks,macro,context.cutoff).filter(x=>x.rankScore!==null)
       .sort((a,b)=>b.rankScore-a.rankScore||a.key.localeCompare(b.key));
     const ranks=new Map(scores.map((s,i)=>[s.key,{rank:i+1,score:s.rankScore,detail:s.rankDetail,date:context.cutoff,archived:false,divergence:evaluate(s,macro).divergence}]));
     const instruments=stocks.map(s=>({...s,evaluation:evaluate(s,macro),researchRank:ranks.get(s.key)||null}));
-    const financialReview=verifyMarketInputs(instruments,before.stocks);
+    const financialReview=verifyMarketInputs(instruments.filter(s=>!s.sourceError),before.stocks);
     attempt.health={...financialReview.counts,
       liveOnlyFinance:financialReview.warnings.length,macro:macro.status};
     attempt.publicationBasis=market==='TW'&&financialReview.counts.filingPending>0
@@ -115,7 +124,7 @@ try{
     replayResearch={market,context,bars,instruments};
     requirePublishable(financialReview);
     if(financialFailed.size)throw Error('財報來源未驗證，保留上一個正式策略批次');
-    const newJob={market,status:'done',total:markets[market],updated:attempt.updated,failed:0,created_at:attempt.at,updated_at:now,retained:0,
+    const newJob={market,status:'done',total:instruments.length,updated:attempt.updated,failed:0,created_at:attempt.at,updated_at:now,retained:0,
       fallback:stocks.filter(s=>s.priceValidation?.mode==='fallback_verified').length};
     const dashboard={authenticated:false,storageReady:true,serverTime:now,jobs:[newJob,...old.jobs],
       instruments:[...instruments,...Object.entries(old.markets).filter(([k])=>k!==market).flatMap(([,v])=>v.stocks)],
