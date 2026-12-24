@@ -561,6 +561,8 @@ def backtest(research, nav):
             report_file("2006 發布時點敏感度 CSV", "us-2006-release-delay.csv")
 
 def legacy_backtest(market):
+    if market == "US":
+        st.warning("舊股票池研究封存：尚未以各歷史日期的 QQQ 成分股重新驗證。")
     with st.expander("歷史研究存檔、比較基準與逐筆出場"):
         old = read_gzip("data/legacy-research.json.gz")
         basis = st.selectbox("美股回測版本",["拆股尺度修正版","同條件原算法"]) if market=="US" else None

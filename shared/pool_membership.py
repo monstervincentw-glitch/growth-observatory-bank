@@ -29,6 +29,13 @@ def validate_membership(market, stocks, macro, generated):
             or not base.issubset(symbols) or not set(symbols).issubset(all_symbols)
             or pool.get("observationSymbols")!=sorted(symbols)):
         raise ValueError("研究池版本或完整名單不符")
+    if pool.get("selectionPolicy"):
+        selected=pool.get("latestQQQSymbols",[])
+        if (pool["selectionPolicy"]!=SELECTION_POLICY or not 95<=len(selected)<=120
+                or len(set(selected))!=len(selected) or not set(selected).issubset(all_symbols)
+                or pool.get("universeVersion")!=pool_version(selected)
+                or not pool.get("selectionConfiguredAt") or not pool.get("sourceHash")):
+            raise ValueError("QQQ選股名單版本不符")
     for item in members:
         if not item.get("name") or not item.get("sourceAsOf") or item.get("source")!="Invesco QQQ":
             raise ValueError("新增股票缺少來源")
@@ -47,16 +54,25 @@ def pool_rows(block):
     rows=[]
     status_names={"ok":"已取得可比財報","insufficient_quarterly_revenue":"可比季度不足",
                   "incomplete_financial_fields":"財報欄位不足","missing_sec_identity":"公司資料待核對"}
-    for item in pool.get("members",[]):
+    items={m["symbol"]:m for m in pool.get("members",[])}
+    if pool.get("selectionPolicy")==SELECTION_POLICY:
+        for symbol in pool.get("latestQQQSymbols",[]):
+            if symbol not in items:
+                stock=observed.get(symbol) or {}
+                items[symbol]={"symbol":symbol,"name":stock.get("name",symbol),
+                    "sourceAsOf":pool.get("sourceAsOf"),"firstSeenAt":pool.get("verifiedAt"),
+                    "eligibleAfter":None,"financialStatus":stock.get("financial",{}).get("financial_status"),"reasons":[]}
+    for item in sorted(items.values(),key=lambda m:m["symbol"]):
         s=observed.get(item["symbol"])
         q=item.get("quote") or {}
         rows.append({"代號":item["symbol"],"公司":item["name"],
-            "狀態":"已接入研究計算" if s else "追蹤中・資料待補",
+            "狀態":("池外追蹤・不參與QQQ選股" if pool.get("selectionPolicy") and item["symbol"] not in pool.get("latestQQQSymbols",[])
+                   else "已接入研究計算" if s else "追蹤中・資料待補"),
             "行情日":s["priceDate"] if s else q.get("priceDate"),
             "收盤":s["close"] if s else q.get("close"),
             "可用交易日":s["features"]["history_sessions"] if s else q.get("history_sessions"),
             "財報狀態":status_names.get(item.get("financialStatus"),"待取得／核對"),
-            "最早參與選股日期":item["eligibleAfter"],
+            "最早參與選股日期":item.get("eligibleAfter"),
             "原因":"｜".join(item.get("reasons") or []),
             "首次納入追蹤":item["firstSeenAt"],"QQQ名單日期":item["sourceAsOf"]})
     return rows
@@ -65,8 +81,46 @@ def render_pool(st, block):
     pool=block.get("macro",{}).get("researchPool") or {}
     if not pool:return
     count=len(CONTRACT["baselineSymbols"]["US"])+len(pool["members"])
-    st.caption(f"研究池 {count} 檔・已接入行情／財報計算 {len(block['stocks'])} 檔・QQQ 名單 {pool.get('sourceAsOf','待確認')}")
+    if pool.get("selectionPolicy")==SELECTION_POLICY:
+        selected=set(pool["latestQQQSymbols"])
+        observed=sum(s["symbol"] in selected for s in block["stocks"])
+        st.caption(f"QQQ 研究池 {len(selected)} 檔・已接入行情／財報 {observed} 檔・另保留池外追蹤 {len(block['stocks'])-observed} 檔・名單日期 {pool.get('sourceAsOf','待確認')}")
+    else:
+        st.caption(f"舊聯集追蹤名冊 {count} 檔・尚未完成 QQQ 選股母體修正")
     if pool.get("sourceError"):st.caption("QQQ 名單來源待更新，保留原追蹤名單。")
-    with st.expander("QQQ 新增股票追蹤與資料狀態",expanded=False):
-        st.caption("保留原研究池；新增股票資料補齊後依既有標準判斷，不回填歷史交易。")
+    with st.expander("QQQ 成分股與資料狀態",expanded=False):
+        st.caption("當期排名只接受 QQQ 股票成分；池外資料保留追蹤。名單首次觀測時間不視為歷史納入日期。")
         st.dataframe(pool_rows(block),hide_index=True,use_container_width=True)
+
+SELECTION_POLICY = "qqq-current-v1"
+
+def selection_allowed(stock, macro):
+    pool=macro.get("researchPool") or {}
+    if stock.get("market")!="US" or not pool.get("selectionPolicy"):
+        return True  # Archived pre-migration publication, not QQQ validation.
+    selected=pool.get("latestQQQSymbols")
+    source,cutoff=pool.get("sourceAsOf"),macro.get("marketAsOf")
+    if (pool.get("selectionPolicy")!=SELECTION_POLICY or not isinstance(selected,list)
+            or not source or not cutoff or source>cutoff
+            or (datetime.fromisoformat(cutoff)-datetime.fromisoformat(source)).days>7):
+        return False
+    member=next((m for m in pool.get("members",[]) if m["symbol"]==stock["symbol"]),None)
+    return stock["symbol"] in selected and (not member or cutoff>=member["eligibleAfter"])
+
+def enable_qqq_selection(pool, instant):
+    selected=pool.get("latestQQQSymbols")
+    if (not isinstance(selected,list) or not 95<=len(selected)<=120 or len(set(selected))!=len(selected)
+            or not pool.get("sourceHash") or not pool.get("verifiedAt") or not pool.get("sourceAsOf")):
+        raise ValueError("缺少已驗證完整QQQ名單；禁止推測股票池")
+    version=pool_version(selected)
+    if pool.get("universeVersion")!=version:
+        previous=set(pool.get("selectionSymbols") or (list(CONTRACT["baselineSymbols"]["US"])+[m["symbol"] for m in pool.get("members",[])]))
+        event={"observedAt":instant,"sourceAsOf":pool["sourceAsOf"],"sourceHash":pool["sourceHash"],
+               "universeVersion":version,"added":sorted(set(selected)-previous),
+               "removed":sorted(previous-set(selected)),"historicalEffectiveDate":None}
+        pool["selectionHistory"]=(pool.get("selectionHistory",[])+[event])[-128:]
+    pool["selectionSymbols"]=sorted(selected)
+    pool.update(selectionPolicy=SELECTION_POLICY,universeVersion=version,
+                selectionConfiguredAt=pool.get("selectionConfiguredAt") or instant,
+                historicalMembershipVerified=False,selectionBasis="LIVE_OBSERVED_QQQ_NOT_HISTORICAL_MEMBERSHIP")
+    return pool

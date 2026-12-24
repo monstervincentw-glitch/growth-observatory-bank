@@ -17,5 +17,22 @@ export function validateMembership(market,stocks,macro,generated){
   if(!m.name||!m.sourceAsOf||m.source!=='Invesco QQQ'||!Number.isFinite(seen)||seen>at||m.eligibleAfter<=day||
     (symbols.includes(m.symbol)&&macro.marketAsOf<m.eligibleAfter))fail();
  }
+ if(pool.selectionPolicy){
+  const selected=pool.latestQQQSymbols;
+  if(pool.selectionPolicy!==SELECTION_POLICY||!Array.isArray(selected)||selected.length<95||selected.length>120||
+     new Set(selected).size!==selected.length||!selected.every(s=>all.includes(s))||
+     pool.universeVersion!==poolVersion(selected)||!pool.selectionConfiguredAt||!pool.sourceHash)fail();
+ }
  return symbols.length;
+}
+
+export const SELECTION_POLICY='qqq-current-v1';
+export function selectionAllowed(instrument,macro){
+ const pool=macro?.researchPool;
+ if(instrument.market!=='US'||!pool?.selectionPolicy)return true; // archived pre-migration batches
+ if(pool.selectionPolicy!==SELECTION_POLICY||!Array.isArray(pool.latestQQQSymbols))return false;
+ const source=pool.sourceAsOf,cutoff=macro.marketAsOf;
+ if(!source||!cutoff||source>cutoff||(Date.parse(cutoff)-Date.parse(source))/86400000>7)return false;
+ const member=pool.members?.find(m=>m.symbol===instrument.symbol);
+ return pool.latestQQQSymbols.includes(instrument.symbol)&&(!member||cutoff>=member.eligibleAfter);
 }

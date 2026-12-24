@@ -76,6 +76,7 @@ def statistics(frame, plan):
 
 
 def render(st, chart, table, legacy, *, revision='performance-data'):
+    st.warning("舊研究使用固定科技股池；尚未完成歷史 QQQ 成分股驗證。以下績效不能視為 QQQ 成分股策略的有效性證據。")
     data = load(revision)
     controls = st.columns(2)
     year = controls[0].selectbox("歷史淨值起始年", list(range(2026, 2005, -1)), key="three-start-US")

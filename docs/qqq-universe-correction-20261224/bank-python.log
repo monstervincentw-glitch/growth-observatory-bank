@@ -1,0 +1,17 @@
+test_dated_complete_membership_is_used_on_each_requested_session (test_qqq_history.HistoryGateTests.test_dated_complete_membership_is_used_on_each_requested_session) ... ok
+test_gap_and_lookahead_are_blocking (test_qqq_history.HistoryGateTests.test_gap_and_lookahead_are_blocking) ... ok
+test_unknown_history_and_live_snapshot_cannot_pass (test_qqq_history.HistoryGateTests.test_unknown_history_and_live_snapshot_cannot_pass) ... ok
+test_duplicate_partial_wrong_fund_and_future_sources_rejected (test_qqq_pool.QQQPoolTests.test_duplicate_partial_wrong_fund_and_future_sources_rejected) ... ok
+test_failed_or_stale_source_preserves_all_members (test_qqq_pool.QQQPoolTests.test_failed_or_stale_source_preserves_all_members) ... ok
+test_issuer_batch_filters_cash_futures_and_enrolls_all_missing_stocks (test_qqq_pool.QQQPoolTests.test_issuer_batch_filters_cash_futures_and_enrolls_all_missing_stocks) ... ok
+test_manifest_cannot_hide_missing_baseline_or_backfill_new_stock (test_qqq_pool.QQQPoolTests.test_manifest_cannot_hide_missing_baseline_or_backfill_new_stock) ... ok
+test_published_pool_status_renders_when_legacy_reference_is_absent (test_qqq_pool.QQQPoolTests.test_published_pool_status_renders_when_legacy_reference_is_absent) ... ok
+test_removed_source_constituent_remains_tracked (test_qqq_pool.QQQPoolTests.test_removed_source_constituent_remains_tracked) ... ok
+test_same_day_reuses_saved_check_and_never_calls_sources (test_qqq_pool.QQQPoolTests.test_same_day_reuses_saved_check_and_never_calls_sources) ... ok
+test_failed_initial_source_does_not_repeat_same_day (test_qqq_selection.SelectionTests.test_failed_initial_source_does_not_repeat_same_day) ... ok
+test_same_day_migration_reuses_verified_list_without_network (test_qqq_selection.SelectionTests.test_same_day_migration_reuses_verified_list_without_network) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.853s
+
+OK

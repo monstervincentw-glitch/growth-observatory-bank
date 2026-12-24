@@ -9,7 +9,7 @@ import {coverageFor} from './partial-quotes.mjs';
 import {project,envelope} from './project.mjs';
 
 export function eligibleMembers(pool,day,limit=8){
- return pool.members.filter(m=>m.lastAttemptDay!==day)
+ return pool.members.filter(m=>m.lastAttemptDay!==day&&(!pool.selectionPolicy||pool.latestQQQSymbols.includes(m.symbol)))
   .sort((a,b)=>(a.symbol==='ANT'?-1:b.symbol==='ANT'?1:0)||
     (a.inspectedAt||'').localeCompare(b.inspectedAt||'')||(b.weight||0)-(a.weight||0)||a.symbol.localeCompare(b.symbol))
   .slice(0,limit);
@@ -17,7 +17,7 @@ export function eligibleMembers(pool,day,limit=8){
 export async function refreshPool(snapshot,{inspect=inspectPoolMember,benchmark=yahoo,clock=()=>new Date().toISOString(),limit=8,reservedSymbols}={}){
  const before=snapshot.markets.US,pool=before.macro.researchPool;
  if(!pool)return {unchanged:true};
- const day=before.macro.marketAsOf,work=reservedSymbols?pool.members.filter(m=>reservedSymbols.includes(m.symbol)).slice(0,8):eligibleMembers(pool,day,limit);
+ const day=before.macro.marketAsOf,work=reservedSymbols?pool.members.filter(m=>reservedSymbols.includes(m.symbol)&&(!pool.selectionPolicy||pool.latestQQQSymbols.includes(m.symbol))).slice(0,8):eligibleMembers(pool,day,limit);
  if(!work.length)return {unchanged:true};
  const next=structuredClone(snapshot),block=next.markets.US,p=block.macro.researchPool;
  const observations=new Map(block.stocks.map(s=>[s.symbol,s]));

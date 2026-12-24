@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "scope": "QQQ equity constituent strategy; NDX change events may support but do not by themselves establish ETF membership",
+  "requestedStart": "2006-01-01",
+  "requestedThrough": "2026-12-23",
+  "status": "BLOCKED_MISSING_VERIFIED_HISTORICAL_MEMBERSHIP",
+  "verifiedFullMembershipIntervals": [],
+  "knownLiveSnapshots": [
+    {
+      "asOf": "2026-12-22",
+      "file": "docs/qqq-holdings-20261222.json",
+      "equities": 101,
+      "basis": "LIVE_OBSERVED_NOT_HISTORICAL_PIT"
+    }
+  ],
+  "verifiedEventsFile": "verified-index-events.json",
+  "remaining": [
+    "Complete initial 2006 roster with security identifiers",
+    "All intervening effective additions/removals including intra-year replacements and temporary spin-offs",
+    "ETF-versus-index reconciliation and ticker/CIK lineage",
+    "Delisted/acquired security prices and contemporaneously available financial facts"
+  ],
+  "officialHistoricalEndpoint": "https://indexes.nasdaqomx.com/Index/Weighting/NDX",
+  "observedAccess": "Public view says login for full access; no authenticated historical export obtained in this task",
+  "accessDocumentation": "https://indexes.nasdaqomx.com/docs/Tips%20to%20Navigate%20Your%20New%20Global%20Index%20Watch%20Access.pdf",
+  "dataRequestsThisStage": {
+    "price": 0,
+    "financial": 0,
+    "membershipApi": 0
+  },
+  "nextAction": "Obtain an authorized dated history export or verified reconstruction with complete event coverage; run membership preflight before any price/financial backfill."
+}

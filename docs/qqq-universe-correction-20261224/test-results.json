@@ -1,0 +1,27 @@
+[
+  {
+    "check": "bank-python",
+    "exitCode": 0,
+    "log": "bank-python.log"
+  },
+  {
+    "check": "bank-node",
+    "exitCode": 0,
+    "log": "bank-node.log"
+  },
+  {
+    "check": "private-python",
+    "exitCode": 0,
+    "log": "private-python.log"
+  },
+  {
+    "check": "private-worker-budget",
+    "exitCode": 0,
+    "log": "private-worker-budget.log"
+  },
+  {
+    "check": "private-node",
+    "exitCode": 0,
+    "log": "private-node.log"
+  }
+]
