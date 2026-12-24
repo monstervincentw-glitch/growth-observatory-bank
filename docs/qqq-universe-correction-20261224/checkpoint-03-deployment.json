@@ -1,10 +1,10 @@
 {
-  "bankCodeCommit": "3b5dc3ecf175b76b843133f624faaf44985ae888",
+  "bankCodeCommit": "3e9669bc98b0a8370d1de3f09574e375d138ca67",
   "privateCodeCommit": "a664aeb2d5a65ffb49d25f3030f8a366d27d6aa5",
-  "dataPublication": "PENDING_BOTH_READERS_READY",
+  "dataPublication": "SHEETS_AND_GITHUB_VERIFIED_MATCH",
   "tests": "all five test groups passed",
   "financialAndPriceRequests": 0,
-  "render": "No automatic deployment appeared in repeated checks after the API branch update; issued one explicit deploy after verifying no queued/running deployment.",
+  "render": "live",
   "renderDeployment": "dep-dcmaiqv40ujc73a9n4s0",
   "unintendedRuns": {
     "51515072590": {
@@ -22,5 +22,6 @@
       ],
       "reason": "existing broad push triggers; no changes to TW research snapshot or historical return curves from the correction"
     }
-  }
+  },
+  "bankVisualVerification": "BLOCKED_STALE_RUNNING_HELPERS_AND_NO_COMMUNITY_CLOUD_OWNER_LOGIN"
 }
