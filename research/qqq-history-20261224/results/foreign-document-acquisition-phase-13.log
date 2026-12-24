@@ -1,0 +1,38 @@
+[
+  {
+    "symbol": "NBIS",
+    "reportDate": "2026-11-12",
+    "primaryDocument": "nbis-20261112x6k.htm",
+    "saved": true
+  },
+  {
+    "symbol": "NBIS",
+    "reportDate": "2026-08-12",
+    "primaryDocument": "nbis-20260812x6k.htm",
+    "saved": true
+  },
+  {
+    "symbol": "NBIS",
+    "reportDate": "2025-12-31",
+    "primaryDocument": "nbis-20251231x20f.htm",
+    "saved": true
+  },
+  {
+    "symbol": "TRI",
+    "reportDate": "2026-09-30",
+    "primaryDocument": "q3_2026_interim_report.htm",
+    "saved": true
+  },
+  {
+    "symbol": "TRI",
+    "reportDate": "2026-06-30",
+    "primaryDocument": "tri-20260630.htm",
+    "saved": true
+  },
+  {
+    "symbol": "TRI",
+    "reportDate": "2026-03-31",
+    "primaryDocument": "q1_2026_interim_report.htm",
+    "saved": true
+  }
+]

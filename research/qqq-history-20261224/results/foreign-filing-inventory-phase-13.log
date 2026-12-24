@@ -1,0 +1,446 @@
+[
+  {
+    "symbol": "NBIS",
+    "cik": 1513845,
+    "recent_reports": [
+      {
+        "accessionNumber": "0001104659-26-126238",
+        "filingDate": "2026-11-12",
+        "reportDate": "2026-11-12",
+        "form": "6-K",
+        "primaryDocument": "nbis-20261112x6k.htm",
+        "primaryDocDescription": "6-K",
+        "acceptanceDateTime": "2026-11-12T21:10:13.000Z"
+      },
+      {
+        "accessionNumber": "0001104659-26-126008",
+        "filingDate": "2026-11-12",
+        "reportDate": "2026-11-12",
+        "form": "6-K",
+        "primaryDocument": "tm2629571d1_6k.htm",
+        "primaryDocDescription": "FORM 6-K",
+        "acceptanceDateTime": "2026-11-12T14:22:11.000Z"
+      },
+      {
+        "accessionNumber": "0001104659-26-117978",
+        "filingDate": "2026-10-22",
+        "reportDate": "2026-10-22",
+        "form": "6-K",
+        "primaryDocument": "tm2628078d1_6k.htm",
+        "primaryDocDescription": "FORM 6-K",
+        "acceptanceDateTime": "2026-10-22T12:03:02.000Z"
+      },
+      {
+        "accessionNumber": "0001104659-26-112824",
+        "filingDate": "2026-10-01",
+        "reportDate": "2026-10-01",
+        "form": "6-K",
+        "primaryDocument": "tm2626792d1_6k.htm",
+        "primaryDocDescription": "FORM 6-K",
+        "acceptanceDateTime": "2026-10-01T20:05:08.000Z"
+      },
+      {
+        "accessionNumber": "0001104659-26-105749",
+        "filingDate": "2026-09-08",
+        "reportDate": "2026-09-08",
+        "form": "6-K",
+        "primaryDocument": "tm2624958d1_6k.htm",
+        "primaryDocDescription": "FORM 6-K",
+        "acceptanceDateTime": "2026-09-08T14:02:31.000Z"
+      },
+      {
+        "accessionNumber": "0001104659-26-101076",
+        "filingDate": "2026-08-26",
+        "reportDate": "2026-08-26",
+        "form": "6-K",
+        "primaryDocument": "tm2624077d1_6k.htm",
+        "primaryDocDescription": "FORM 6-K",
+        "acceptanceDateTime": "2026-08-26T12:32:08.000Z"
+      },
+      {
+        "accessionNumber": "0001104659-26-100347",
+        "filingDate": "2026-08-24",
+        "reportDate": "2026-08-24",
+        "form": "6-K",
+        "primaryDocument": "tm2623863d1_6k.htm",
+        "primaryDocDescription": "FORM 6-K",
+        "acceptanceDateTime": "2026-08-24T21:07:32.000Z"
+      },
+      {
+        "accessionNumber": "0001104659-26-098924",
+        "filingDate": "2026-08-20",
+        "reportDate": "2026-08-20",
+        "form": "6-K",
+        "primaryDocument": "tm2623617d1_6k.htm",
+        "primaryDocDescription": "FORM 6-K",
+        "acceptanceDateTime": "2026-08-20T10:04:06.000Z"
+      },
+      {
+        "accessionNumber": "0001104659-26-098590",
+        "filingDate": "2026-08-19",
+        "reportDate": "2026-08-19",
+        "form": "6-K",
+        "primaryDocument": "tm2623513d1_6k.htm",
+        "primaryDocDescription": "FORM 6-K",
+        "acceptanceDateTime": "2026-08-19T11:48:10.000Z"
+      },
+      {
+        "accessionNumber": "0001104659-26-094844",
+        "filingDate": "2026-08-12",
+        "reportDate": "2026-08-12",
+        "form": "6-K",
+        "primaryDocument": "nbis-20260812x6k.htm",
+        "primaryDocDescription": "6-K",
+        "acceptanceDateTime": "2026-08-12T20:01:08.000Z"
+      },
+      {
+        "accessionNumber": "0001104659-26-094568",
+        "filingDate": "2026-08-12",
+        "reportDate": "2026-08-12",
+        "form": "6-K",
+        "primaryDocument": "tm2622968d1_6k.htm",
+        "primaryDocDescription": "FORM 6-K",
+        "acceptanceDateTime": "2026-08-12T13:15:23.000Z"
+      },
+      {
+        "accessionNumber": "0001104659-26-087080",
+        "filingDate": "2026-07-27",
+        "reportDate": "2026-07-27",
+        "form": "6-K",
+        "primaryDocument": "tm2621374d1_6k.htm",
+        "primaryDocDescription": "FORM 6-K",
+        "acceptanceDateTime": "2026-07-27T20:01:28.000Z"
+      },
+      {
+        "accessionNumber": "0001104659-26-084452",
+        "filingDate": "2026-07-17",
+        "reportDate": "2026-07-17",
+        "form": "6-K",
+        "primaryDocument": "tm2620683d1_6k.htm",
+        "primaryDocDescription": "FORM 6-K",
+        "acceptanceDateTime": "2026-07-17T13:29:13.000Z"
+      },
+      {
+        "accessionNumber": "0001104659-26-074352",
+        "filingDate": "2026-06-16",
+        "reportDate": "2026-06-16",
+        "form": "6-K",
+        "primaryDocument": "tm2618059d1_6k.htm",
+        "primaryDocDescription": "FORM 6-K",
+        "acceptanceDateTime": "2026-06-16T12:58:10.000Z"
+      },
+      {
+        "accessionNumber": "0001104659-26-064092",
+        "filingDate": "2026-05-20",
+        "reportDate": "2026-03-31",
+        "form": "6-K",
+        "primaryDocument": "nbis-20260331x6k.htm",
+        "primaryDocDescription": "6-K",
+        "acceptanceDateTime": "2026-05-20T10:28:13.000Z"
+      },
+      {
+        "accessionNumber": "0001104659-26-059872",
+        "filingDate": "2026-05-13",
+        "reportDate": "2026-05-13",
+        "form": "6-K",
+        "primaryDocument": "tm2614392d1_6k.htm",
+        "primaryDocDescription": "FORM 6-K",
+        "acceptanceDateTime": "2026-05-13T13:37:16.000Z"
+      },
+      {
+        "accessionNumber": "0001104659-26-053464",
+        "filingDate": "2026-05-01",
+        "reportDate": "2026-05-01",
+        "form": "6-K",
+        "primaryDocument": "tm2613296d1_6k.htm",
+        "primaryDocDescription": "FORM 6-K",
+        "acceptanceDateTime": "2026-05-01T11:32:50.000Z"
+      },
+      {
+        "accessionNumber": "0001104659-26-052948",
+        "filingDate": "2026-04-30",
+        "reportDate": "2025-12-31",
+        "form": "20-F",
+        "primaryDocument": "nbis-20251231x20f.htm",
+        "primaryDocDescription": "20-F",
+        "acceptanceDateTime": "2026-04-30T20:16:27.000Z"
+      },
+      {
+        "accessionNumber": "0001104659-26-032735",
+        "filingDate": "2026-03-20",
+        "reportDate": "2026-03-20",
+        "form": "6-K",
+        "primaryDocument": "tm268409d4_6k.htm",
+        "primaryDocDescription": "FORM 6-K",
+        "acceptanceDateTime": "2026-03-20T20:19:59.000Z"
+      },
+      {
+        "accessionNumber": "0001104659-26-029863",
+        "filingDate": "2026-03-18",
+        "reportDate": "2026-03-18",
+        "form": "6-K",
+        "primaryDocument": "tm268409d3_6k.htm",
+        "primaryDocDescription": "FORM 6-K",
+        "acceptanceDateTime": "2026-03-18T11:14:51.000Z"
+      },
+      {
+        "accessionNumber": "0001104659-26-029074",
+        "filingDate": "2026-03-17",
+        "reportDate": "2026-03-17",
+        "form": "6-K",
+        "primaryDocument": "tm268409d2_6k.htm",
+        "primaryDocDescription": "FORM 6-K",
+        "acceptanceDateTime": "2026-03-17T13:19:24.000Z"
+      },
+      {
+        "accessionNumber": "0001104659-26-027886",
+        "filingDate": "2026-03-16",
+        "reportDate": "2026-03-16",
+        "form": "6-K",
+        "primaryDocument": "tm268879d1_6k.htm",
+        "primaryDocDescription": "FORM 6-K",
+        "acceptanceDateTime": "2026-03-16T10:18:17.000Z"
+      },
+      {
+        "accessionNumber": "0001104659-26-026163",
+        "filingDate": "2026-03-11",
+        "reportDate": "2026-03-11",
+        "form": "6-K",
+        "primaryDocument": "tm268532d1_6k.htm",
+        "primaryDocDescription": "FORM 6-K",
+        "acceptanceDateTime": "2026-03-11T12:15:28.000Z"
+      },
+      {
+        "accessionNumber": "0001104659-26-013947",
+        "filingDate": "2026-02-12",
+        "reportDate": "2026-02-12",
+        "form": "6-K",
+        "primaryDocument": "tm266173d2_6k.htm",
+        "primaryDocDescription": "FORM 6-K",
+        "acceptanceDateTime": "2026-02-12T13:59:00.000Z"
+      }
+    ]
+  },
+  {
+    "symbol": "TRI",
+    "cik": 1075124,
+    "recent_reports": [
+      {
+        "accessionNumber": "0001193125-26-456883",
+        "filingDate": "2026-11-12",
+        "reportDate": "2026-11-12",
+        "form": "6-K",
+        "primaryDocument": "d129320d6k.htm",
+        "primaryDocDescription": "6-K",
+        "acceptanceDateTime": "2026-11-12T12:01:22.000Z"
+      },
+      {
+        "accessionNumber": "0001193125-26-447349",
+        "filingDate": "2026-11-04",
+        "reportDate": "2026-09-30",
+        "form": "6-K",
+        "primaryDocument": "q3_2026_interim_report.htm",
+        "primaryDocDescription": "6-K",
+        "acceptanceDateTime": "2026-11-04T21:22:08.000Z"
+      },
+      {
+        "accessionNumber": "0001193125-26-444408",
+        "filingDate": "2026-11-03",
+        "reportDate": "2026-11-03",
+        "form": "6-K",
+        "primaryDocument": "d65855d6k.htm",
+        "primaryDocDescription": "FORM 6-K",
+        "acceptanceDateTime": "2026-11-03T13:13:23.000Z"
+      },
+      {
+        "accessionNumber": "0001193125-26-425302",
+        "filingDate": "2026-10-19",
+        "reportDate": "2026-10-19",
+        "form": "6-K",
+        "primaryDocument": "d309783d6k.htm",
+        "primaryDocDescription": "6-K",
+        "acceptanceDateTime": "2026-10-19T20:30:11.000Z"
+      },
+      {
+        "accessionNumber": "0001193125-26-394426",
+        "filingDate": "2026-09-17",
+        "reportDate": "2026-09-17",
+        "form": "6-K",
+        "primaryDocument": "d528636d6k.htm",
+        "primaryDocDescription": "6-K",
+        "acceptanceDateTime": "2026-09-17T20:42:48.000Z"
+      },
+      {
+        "accessionNumber": "0001193125-26-393817",
+        "filingDate": "2026-09-17",
+        "reportDate": "2026-09-17",
+        "form": "6-K",
+        "primaryDocument": "d128871d6k.htm",
+        "primaryDocDescription": "6-K",
+        "acceptanceDateTime": "2026-09-17T12:26:55.000Z"
+      },
+      {
+        "accessionNumber": "0001193125-26-389596",
+        "filingDate": "2026-09-14",
+        "reportDate": "2026-09-11",
+        "form": "6-K",
+        "primaryDocument": "d127937d6k.htm",
+        "primaryDocDescription": "6-K",
+        "acceptanceDateTime": "2026-09-12T01:20:47.000Z"
+      },
+      {
+        "accessionNumber": "0001193125-26-388279",
+        "filingDate": "2026-09-11",
+        "reportDate": "2026-09-10",
+        "form": "6-K",
+        "primaryDocument": "d131394d6k.htm",
+        "primaryDocDescription": "6-K",
+        "acceptanceDateTime": "2026-09-11T00:11:31.000Z"
+      },
+      {
+        "accessionNumber": "0001193125-26-338256",
+        "filingDate": "2026-08-06",
+        "reportDate": "2026-06-30",
+        "form": "6-K",
+        "primaryDocument": "tri-20260630.htm",
+        "primaryDocDescription": "6-K",
+        "acceptanceDateTime": "2026-08-06T20:33:17.000Z"
+      },
+      {
+        "accessionNumber": "0001193125-26-333835",
+        "filingDate": "2026-08-05",
+        "reportDate": "2026-08-05",
+        "form": "6-K",
+        "primaryDocument": "d125343d6k.htm",
+        "primaryDocDescription": "FORM 6-K",
+        "acceptanceDateTime": "2026-08-05T11:10:14.000Z"
+      },
+      {
+        "accessionNumber": "0001193125-26-302509",
+        "filingDate": "2026-07-14",
+        "reportDate": "2026-07-14",
+        "form": "6-K",
+        "primaryDocument": "d85800d6k.htm",
+        "primaryDocDescription": "6-K",
+        "acceptanceDateTime": "2026-07-14T11:15:59.000Z"
+      },
+      {
+        "accessionNumber": "0001193125-26-266708",
+        "filingDate": "2026-06-11",
+        "reportDate": "2026-06-11",
+        "form": "6-K",
+        "primaryDocument": "d78312d6k.htm",
+        "primaryDocDescription": "6-K",
+        "acceptanceDateTime": "2026-06-11T11:38:58.000Z"
+      },
+      {
+        "accessionNumber": "0001193125-26-209082",
+        "filingDate": "2026-05-06",
+        "reportDate": "2026-03-31",
+        "form": "6-K",
+        "primaryDocument": "q1_2026_interim_report.htm",
+        "primaryDocDescription": "6-K",
+        "acceptanceDateTime": "2026-05-06T20:23:56.000Z"
+      },
+      {
+        "accessionNumber": "0001193125-26-205012",
+        "filingDate": "2026-05-05",
+        "reportDate": "2026-05-05",
+        "form": "6-K",
+        "primaryDocument": "d116991d6k.htm",
+        "primaryDocDescription": "FORM 6-K",
+        "acceptanceDateTime": "2026-05-05T11:07:25.000Z"
+      },
+      {
+        "accessionNumber": "0001193125-26-204000",
+        "filingDate": "2026-05-04",
+        "reportDate": "2026-05-04",
+        "form": "6-K",
+        "primaryDocument": "d336358d6k.htm",
+        "primaryDocDescription": "6-K",
+        "acceptanceDateTime": "2026-05-04T20:10:57.000Z"
+      },
+      {
+        "accessionNumber": "0001193125-26-201824",
+        "filingDate": "2026-05-04",
+        "reportDate": "2026-05-01",
+        "form": "6-K",
+        "primaryDocument": "d139216d6k.htm",
+        "primaryDocDescription": "6-K",
+        "acceptanceDateTime": "2026-05-01T22:00:24.000Z"
+      },
+      {
+        "accessionNumber": "0001193125-26-197766",
+        "filingDate": "2026-04-30",
+        "reportDate": "2026-04-30",
+        "form": "6-K",
+        "primaryDocument": "d105365d6k.htm",
+        "primaryDocDescription": "6-K",
+        "acceptanceDateTime": "2026-04-30T21:02:32.000Z"
+      },
+      {
+        "accessionNumber": "0001193125-26-187964",
+        "filingDate": "2026-04-29",
+        "reportDate": "2026-04-28",
+        "form": "6-K",
+        "primaryDocument": "d130574d6k.htm",
+        "primaryDocDescription": "6-K",
+        "acceptanceDateTime": "2026-04-28T22:02:37.000Z"
+      },
+      {
+        "accessionNumber": "0001193125-26-157451",
+        "filingDate": "2026-04-16",
+        "reportDate": "2026-04-15",
+        "form": "6-K",
+        "primaryDocument": "d100511d6k.htm",
+        "primaryDocDescription": "FORM 6-K",
+        "acceptanceDateTime": "2026-04-15T23:44:52.000Z"
+      },
+      {
+        "accessionNumber": "0001193125-26-155046",
+        "filingDate": "2026-04-14",
+        "reportDate": "2026-04-14",
+        "form": "6-K",
+        "primaryDocument": "d136508d6k.htm",
+        "primaryDocDescription": "6-K",
+        "acceptanceDateTime": "2026-04-14T20:56:52.000Z"
+      },
+      {
+        "accessionNumber": "0001193125-26-106711",
+        "filingDate": "2026-03-16",
+        "reportDate": "2026-03-13",
+        "form": "6-K",
+        "primaryDocument": "d248976d6k.htm",
+        "primaryDocDescription": "6-K",
+        "acceptanceDateTime": "2026-03-14T00:11:06.000Z"
+      },
+      {
+        "accessionNumber": "0001193125-26-094273",
+        "filingDate": "2026-03-05",
+        "reportDate": "2026-03-05",
+        "form": "6-K",
+        "primaryDocument": "d262639d6k.htm",
+        "primaryDocDescription": "6-K",
+        "acceptanceDateTime": "2026-03-05T22:18:43.000Z"
+      },
+      {
+        "accessionNumber": "0001193125-26-091742",
+        "filingDate": "2026-03-04",
+        "reportDate": "2026-03-04",
+        "form": "6-K",
+        "primaryDocument": "d50825d6k.htm",
+        "primaryDocDescription": "6-K",
+        "acceptanceDateTime": "2026-03-04T21:52:10.000Z"
+      },
+      {
+        "accessionNumber": "0001193125-26-084184",
+        "filingDate": "2026-03-02",
+        "reportDate": "2026-03-02",
+        "form": "6-K",
+        "primaryDocument": "d86793d6k.htm",
+        "primaryDocDescription": "FORM 6-K",
+        "acceptanceDateTime": "2026-03-02T12:21:38.000Z"
+      }
+    ]
+  }
+]

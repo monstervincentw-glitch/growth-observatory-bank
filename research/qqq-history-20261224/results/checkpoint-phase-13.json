@@ -1,0 +1,27 @@
+{
+  "stage": "13",
+  "file_name": "QQQ_Historical_Inputs_Batch12_20261225.zip",
+  "bytes": 494264,
+  "sha256": "303d913f040637f4980b88c9676da28b70e84990d6bc25abc29eec64167cadd5",
+  "requests": 8,
+  "successes": 8,
+  "files": {
+    "public-missing-prices/sec-submissions/NBIS.json": "40c90a801c904e50bd1082e53332ff784f6cf988285c2d02b3f1455a7bf215d9",
+    "public-missing-prices/sec-submissions/NBIS.json.meta.json": "bd0ffc667b98bf6e7c856aee21339ec08bc19133d20d3a28548cf9642bfba7db",
+    "public-missing-prices/sec-submissions/TRI.json": "824afa723bb1cab02e7e4d4b3efe2f132225d8bfe0b515f12642819ec221428f",
+    "public-missing-prices/sec-submissions/TRI.json.meta.json": "84ebe82c9b8e9f6c1f325d2e24bd432d7412bbd87ac4afd3bc8975436d5ce99f",
+    "public-missing-prices/sec-filings/1513845/000110465926126238/nbis-20261112x6k.htm": "165fa55f38c7b94f7ca93fb5ee2e72b8e581b7f4fd280dbe7d8779ce9245383f",
+    "public-missing-prices/sec-filings/1513845/000110465926126238/nbis-20261112x6k.htm.meta.json": "8893e21a653bb0a70e15156ed62e73447826b2c627c569300328bf945bc373f6",
+    "public-missing-prices/sec-filings/1513845/000110465926094844/nbis-20260812x6k.htm": "a58dfdf21e3a1df50155d06e62b8f7410bc7911cde8ca560c178be00d82da17f",
+    "public-missing-prices/sec-filings/1513845/000110465926094844/nbis-20260812x6k.htm.meta.json": "90bde471ad6428d416b46beb8944cb42c50b5a5cfab26cc2e6fc7ec51abc44d9",
+    "public-missing-prices/sec-filings/1513845/000110465926052948/nbis-20251231x20f.htm": "18f3bd4797c9c86ccd37321ac3876015eb6ae83d5a33fdaa524fc9519c364433",
+    "public-missing-prices/sec-filings/1513845/000110465926052948/nbis-20251231x20f.htm.meta.json": "84036dda13fd5e8f21a6a06cf5b16ce7334137d8838060757a6fc7f34afab00d",
+    "public-missing-prices/sec-filings/1075124/000119312526447349/q3_2026_interim_report.htm": "80804b82f609f117411c870b9faec221a2d8e96c3a4cd94ac93086d341602068",
+    "public-missing-prices/sec-filings/1075124/000119312526447349/q3_2026_interim_report.htm.meta.json": "c4398a874969795e4b619e6d624c315061f5c812ddda89c8a6f5769caa6fdb70",
+    "public-missing-prices/sec-filings/1075124/000119312526338256/tri-20260630.htm": "4acfd1c7b4031dd295d0b9ab92d92de33cc470ea61d1546f1f53a084d6f10f60",
+    "public-missing-prices/sec-filings/1075124/000119312526338256/tri-20260630.htm.meta.json": "7939e6869873dab48cc7477661e308f6ed3cd94c59fe754ec09e067530c1ef7e",
+    "public-missing-prices/sec-filings/1075124/000119312526209082/q1_2026_interim_report.htm": "0faee662b9fd00985f9cfc8d009acbdd749dbdf0f8f539fc0bca09ff95dd84f0",
+    "public-missing-prices/sec-filings/1075124/000119312526209082/q1_2026_interim_report.htm.meta.json": "8a42e821198ad2b8d0a4b7153a94c056199a2860736e68a30619b280eb3ee028"
+  },
+  "research_only": true
+}

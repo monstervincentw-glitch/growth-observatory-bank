@@ -1,0 +1,119 @@
+{
+  "workflowRun": 51628332790,
+  "conclusion": "success",
+  "researchDataCommit": "905c56c7bace6c3caf94a678ce308d576e3ab14a",
+  "performanceCommit": "66d8bbc8a40e9bca4eb60699b9878b6f41ce6afb",
+  "sourceRequests": 60,
+  "phases": 8,
+  "failures": 0,
+  "retries": 0,
+  "TWFileHashesUnchanged": true,
+  "through": "2026-12-23",
+  "sourceResult": {
+    "schema": 1,
+    "run": "us-recovery-51628332790-1",
+    "scope": "US",
+    "through": "2026-12-23",
+    "source_batch": "v29-dcd350d162b7d73f",
+    "TW_changed": false,
+    "phases": [
+      {
+        "phase": 1,
+        "errors": {
+          "US": "US_RECOVERY_BATCH_BUDGET"
+        }
+      },
+      {
+        "phase": 2,
+        "errors": {
+          "US": "US_RECOVERY_BATCH_BUDGET"
+        }
+      },
+      {
+        "phase": 3,
+        "errors": {
+          "US": "US_RECOVERY_BATCH_BUDGET"
+        }
+      },
+      {
+        "phase": 4,
+        "errors": {
+          "US": "US_RECOVERY_BATCH_BUDGET"
+        }
+      },
+      {
+        "phase": 5,
+        "errors": {
+          "US": "US_RECOVERY_BATCH_BUDGET"
+        }
+      },
+      {
+        "phase": 6,
+        "errors": {
+          "US": "US_RECOVERY_BATCH_BUDGET"
+        }
+      },
+      {
+        "phase": 7,
+        "errors": {
+          "US": "US_RECOVERY_BATCH_BUDGET"
+        }
+      },
+      {
+        "phase": 8,
+        "errors": {}
+      }
+    ],
+    "status": "COMPLETE",
+    "US": {
+      "status": "VERIFIED",
+      "through": "2026-12-23",
+      "requested": "2026-12-23",
+      "cohorts": 42,
+      "detail": "",
+      "macroBasis": {
+        "dataBasis": "OFFICIAL_VINTAGES",
+        "researchEstimates": []
+      },
+      "valuationThrough": "2026-12-23"
+    },
+    "three_report": {
+      "status": "VERIFIED",
+      "through": "2026-12-23",
+      "requested": "2026-12-23",
+      "strategy": "three-report-main-ab",
+      "cohorts": 42,
+      "added_sessions": 1,
+      "updatedAt": "2026-12-24T16:50:32.764710+00:00",
+      "macroBasis": {
+        "dataBasis": "RESEARCH_ESTIMATED",
+        "researchEstimates": [
+          {
+            "series": "CPIAUCSL",
+            "date": "2025-10-01",
+            "value": 324.65374237023667,
+            "dataStatus": "ESTIMATED_INTERPOLATED",
+            "method": "geometric_interpolation",
+            "seasonalAdjustment": "SA",
+            "vintageDate": "2026-12-04",
+            "availableAt": "2026-11-19T13:36:12.033615Z",
+            "neighbours": [
+              {
+                "date": "2025-09-01",
+                "value": 324.245
+              },
+              {
+                "date": "2025-11-01",
+                "value": 325.063
+              }
+            ],
+            "officialValue": null,
+            "usage": "ACCEPTED_PRIMARY_CONTINUATION_OVERLAY"
+          }
+        ]
+      }
+    },
+    "source_requests": 60,
+    "cache_hits": 7
+  }
+}

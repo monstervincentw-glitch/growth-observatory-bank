@@ -1,0 +1,25 @@
+{
+  "stage": "14",
+  "file_name": "QQQ_Historical_Inputs_Batch13_20261225.zip",
+  "bytes": 619296,
+  "sha256": "005614bcded1668779411ec1b9b10d73b47cd6cc8cd06ebaaccb8b2a2754fcae",
+  "requests": 7,
+  "successes": 7,
+  "files": {
+    "public-missing-prices/sec-filings/1513845/000110465926126238/nbis-ex99d2.htm": "d8a3f9f52d5e8245ec38685942634b58dbe0022cd66bc68995a61574609243bb",
+    "public-missing-prices/sec-filings/1513845/000110465926126238/nbis-ex99d2.htm.meta.json": "f16d378af37b6a421dcf160641a3f6dc8802f7e0642a5ac2703c50bf82c2703c",
+    "public-missing-prices/sec-filings/1513845/000110465926126238/nbis-ex99d1.htm": "21aa9d418b10099d077d5446dcd74cd015cf83ac1e6a3453aea0fdd221972c09",
+    "public-missing-prices/sec-filings/1513845/000110465926126238/nbis-ex99d1.htm.meta.json": "519b59f091413a273419dd65ed045a9dc5ecdff7fd57eff31c1284e2b54a22c4",
+    "public-missing-prices/sec-filings/1513845/000110465926094844/nbis-20260812xex99d2.htm": "5150e08c82016e2837d0e993dd519b194f392ac9d4afa10edc7f09313436f173",
+    "public-missing-prices/sec-filings/1513845/000110465926094844/nbis-20260812xex99d2.htm.meta.json": "b558cc8580c921194cdf7dcd6f112133c296cc7165f6c1f3cd7a8c1db256f909",
+    "public-missing-prices/sec-filings/1075124/000119312526447349/tri-ex99_2.htm": "59e6520fe5b9a435ed9f9b2d53ed4fc264dcceaae20d51d9d3f5c0c43a92de98",
+    "public-missing-prices/sec-filings/1075124/000119312526447349/tri-ex99_2.htm.meta.json": "06a09dc498f7a2e41f060aa3fdea7a8f1edf2de92ef1c347057d47db0ddabf8c",
+    "public-missing-prices/sec-filings/1075124/000119312526447349/tri-ex99_1.htm": "2de576fd0cdf0fd7d58bddf5451a8c09aeca8a7ef8765e83a147da1335e9c9a4",
+    "public-missing-prices/sec-filings/1075124/000119312526447349/tri-ex99_1.htm.meta.json": "a2086c3055b4961486d37fc8b28369215e5cc3f3299d7427e79c0e452d10da9d",
+    "public-missing-prices/sec-filings/1075124/000119312526338256/tri-ex99_2.htm": "a6b9a521589412560117712747f03f0a7eba096bb2ffa8a25046b07737b6a8aa",
+    "public-missing-prices/sec-filings/1075124/000119312526338256/tri-ex99_2.htm.meta.json": "7656303bdb4d67aa77deca2cdd28771bbf6e7e640fe78b56eced5caea39945c0",
+    "public-missing-prices/sec-filings/1075124/000119312526209082/tri-ex99_2.htm": "4794185a394c87769cea6013b99e24d73b6f593842fb727cd292c3f53c2417a4",
+    "public-missing-prices/sec-filings/1075124/000119312526209082/tri-ex99_2.htm.meta.json": "16d2eb8ed13268aa0bcdf4b7f1e4eb8c5fe1b1e6cfd5d1a7504c77f914ff7010"
+  },
+  "research_only": true
+}

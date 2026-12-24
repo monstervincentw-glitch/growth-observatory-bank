@@ -1,0 +1,107 @@
+{
+  "phase": "13_FOREIGN_CURRENT_REPORTS",
+  "request_budget": 8,
+  "external_requests": 8,
+  "requests": [
+    {
+      "url": "https://data.sec.gov/submissions/CIK0001513845.json",
+      "provider": "SEC",
+      "kind": "identity",
+      "attempts": 1,
+      "started_at": "2026-12-24T16:52:43.697218+00:00",
+      "status": "SUCCESS",
+      "sha256": "40c90a801c904e50bd1082e53332ff784f6cf988285c2d02b3f1455a7bf215d9",
+      "bytes": 85802,
+      "research_path": "public-missing-prices/sec-submissions/NBIS.json",
+      "production_admission_approved": false
+    },
+    {
+      "url": "https://data.sec.gov/submissions/CIK0001075124.json",
+      "provider": "SEC",
+      "kind": "identity",
+      "attempts": 1,
+      "started_at": "2026-12-24T16:52:47.314414+00:00",
+      "status": "SUCCESS",
+      "sha256": "824afa723bb1cab02e7e4d4b3efe2f132225d8bfe0b515f12642819ec221428f",
+      "bytes": 160643,
+      "research_path": "public-missing-prices/sec-submissions/TRI.json",
+      "production_admission_approved": false
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1513845/000110465926126238/nbis-20261112x6k.htm",
+      "provider": "SEC",
+      "kind": "financial",
+      "attempts": 1,
+      "started_at": "2026-12-24T16:53:39.063954+00:00",
+      "status": "SUCCESS",
+      "sha256": "165fa55f38c7b94f7ca93fb5ee2e72b8e581b7f4fd280dbe7d8779ce9245383f",
+      "bytes": 19336,
+      "research_path": "public-missing-prices/sec-filings/1513845/000110465926126238/nbis-20261112x6k.htm",
+      "production_admission_approved": false
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1513845/000110465926094844/nbis-20260812x6k.htm",
+      "provider": "SEC",
+      "kind": "financial",
+      "attempts": 1,
+      "started_at": "2026-12-24T16:53:42.686484+00:00",
+      "status": "SUCCESS",
+      "sha256": "a58dfdf21e3a1df50155d06e62b8f7410bc7911cde8ca560c178be00d82da17f",
+      "bytes": 19281,
+      "research_path": "public-missing-prices/sec-filings/1513845/000110465926094844/nbis-20260812x6k.htm",
+      "production_admission_approved": false
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1513845/000110465926052948/nbis-20251231x20f.htm",
+      "provider": "SEC",
+      "kind": "financial",
+      "attempts": 1,
+      "started_at": "2026-12-24T16:53:46.216215+00:00",
+      "status": "SUCCESS",
+      "sha256": "18f3bd4797c9c86ccd37321ac3876015eb6ae83d5a33fdaa524fc9519c364433",
+      "bytes": 4251773,
+      "research_path": "public-missing-prices/sec-filings/1513845/000110465926052948/nbis-20251231x20f.htm",
+      "production_admission_approved": false
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1075124/000119312526447349/q3_2026_interim_report.htm",
+      "provider": "SEC",
+      "kind": "financial",
+      "attempts": 1,
+      "started_at": "2026-12-24T16:53:50.366338+00:00",
+      "status": "SUCCESS",
+      "sha256": "80804b82f609f117411c870b9faec221a2d8e96c3a4cd94ac93086d341602068",
+      "bytes": 43942,
+      "research_path": "public-missing-prices/sec-filings/1075124/000119312526447349/q3_2026_interim_report.htm",
+      "production_admission_approved": false
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1075124/000119312526338256/tri-20260630.htm",
+      "provider": "SEC",
+      "kind": "financial",
+      "attempts": 1,
+      "started_at": "2026-12-24T16:53:53.061785+00:00",
+      "status": "SUCCESS",
+      "sha256": "4acfd1c7b4031dd295d0b9ab92d92de33cc470ea61d1546f1f53a084d6f10f60",
+      "bytes": 368271,
+      "research_path": "public-missing-prices/sec-filings/1075124/000119312526338256/tri-20260630.htm",
+      "production_admission_approved": false
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1075124/000119312526209082/q1_2026_interim_report.htm",
+      "provider": "SEC",
+      "kind": "financial",
+      "attempts": 1,
+      "started_at": "2026-12-24T16:53:56.566622+00:00",
+      "status": "SUCCESS",
+      "sha256": "0faee662b9fd00985f9cfc8d009acbdd749dbdf0f8f539fc0bca09ff95dd84f0",
+      "bytes": 43692,
+      "research_path": "public-missing-prices/sec-filings/1075124/000119312526209082/q1_2026_interim_report.htm",
+      "production_admission_approved": false
+    }
+  ],
+  "cache_reused": [],
+  "deferred": [],
+  "status": "COMPLETE",
+  "successes": 8
+}

@@ -1,0 +1,21 @@
+{
+  "TRI": {
+    "financial_status": "ok",
+    "financial_currency": "USD",
+    "latest_period": "2026-09-30",
+    "financial_age_days": 84,
+    "revenue_ttm": 7524000000.0,
+    "revenue_growth": 0.09392265193370175,
+    "quarterly_growth": 0.10554885404101322,
+    "growth_acceleration": 0.0026164782181525847,
+    "operating_income_ttm": 1924000000.0,
+    "operating_margin": 0.2557150451887294,
+    "cfo_ttm": 2780000000.0,
+    "cfo_margin": 0.3694843168527379,
+    "shares": 433458865,
+    "shares_date": "2026-11-02",
+    "shares_filed": "2026-11-04",
+    "max_input_filed": "2026-11-04"
+  },
+  "fields_and_age_ok": true
+}
