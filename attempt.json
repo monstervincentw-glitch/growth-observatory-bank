@@ -1,1 +1,1 @@
-{"status":"published","market":"US","batch":"v29-063b37c8d07d1b66","at":"2026-12-23T23:12:01Z","detail":"US-only synchronization of original-engine verified Sheets retry 2; PARTIAL updated86 retainedETSY/SITM inactiveROKU. No recollection or Sheets/NAV writes.","runId":"assistant-sync-2026-12-23-retry2"}
+{"status":"published","batch":"v29-8ad755b7f6d1a490","at":"2026-12-24T02:35:48.793927+00:00","detail":"Completed shared Sheets batch","runId":"sheets-continuation"}
