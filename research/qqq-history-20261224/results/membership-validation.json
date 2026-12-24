@@ -1,0 +1,12 @@
+{
+  "errors": [],
+  "current_qqq_comparison": {
+    "date": "2026-12-22",
+    "candidate_lines": 101,
+    "qqq_equity_lines": 101,
+    "candidate_only": [],
+    "qqq_only": []
+  },
+  "official_event_checks_passed": 7,
+  "official_event_checks_total": 7
+}

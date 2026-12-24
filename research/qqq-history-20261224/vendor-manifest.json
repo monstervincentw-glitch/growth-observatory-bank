@@ -1,0 +1,254 @@
+{
+  "repository": "jmccarrell/n100tickers",
+  "treeSha": "aaee51e56dc31525dc521e0851acf364b513767d",
+  "files": [
+    {
+      "path": "LICENSE",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9a319014fc829ef24614b7b49ff84c7ea75f8d35",
+      "size": 1078,
+      "url": "https://api.github.com/repos/jmccarrell/n100tickers/git/blobs/9a319014fc829ef24614b7b49ff84c7ea75f8d35"
+    },
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a5748a7b544308015027f22ac1d4f0b270d7ee8d",
+      "size": 2286,
+      "url": "https://api.github.com/repos/jmccarrell/n100tickers/git/blobs/a5748a7b544308015027f22ac1d4f0b270d7ee8d"
+    },
+    {
+      "path": "docs/adr/0002-membership-dates-follow-nasdaq-index-effective-date.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fbfa8a5021b2a108fe7a985fb6155cc5b42111e3",
+      "size": 1470,
+      "url": "https://api.github.com/repos/jmccarrell/n100tickers/git/blobs/fbfa8a5021b2a108fe7a985fb6155cc5b42111e3"
+    },
+    {
+      "path": "docs/adr/0004-nasdaq-endpoint-is-the-membership-authority.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a215afefe299d6b68955efceaeee97556fc582b7",
+      "size": 2118,
+      "url": "https://api.github.com/repos/jmccarrell/n100tickers/git/blobs/a215afefe299d6b68955efceaeee97556fc582b7"
+    },
+    {
+      "path": "src/nasdaq_100_ticker_history/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4dcd41c0e253be723dfb15bc9caf2e4dcefde8e4",
+      "size": 68,
+      "url": "https://api.github.com/repos/jmccarrell/n100tickers/git/blobs/4dcd41c0e253be723dfb15bc9caf2e4dcefde8e4"
+    },
+    {
+      "path": "src/nasdaq_100_ticker_history/changes.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "79f3bf8eb7ba11fc319fa59ce10e8f485ad8dd85",
+      "size": 6862,
+      "url": "https://api.github.com/repos/jmccarrell/n100tickers/git/blobs/79f3bf8eb7ba11fc319fa59ce10e8f485ad8dd85"
+    },
+    {
+      "path": "src/nasdaq_100_ticker_history/n100-ticker-changes-2003.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "14054ca80212cb10d94f8db0ff6edbfa8178a179",
+      "size": 2708,
+      "url": "https://api.github.com/repos/jmccarrell/n100tickers/git/blobs/14054ca80212cb10d94f8db0ff6edbfa8178a179"
+    },
+    {
+      "path": "src/nasdaq_100_ticker_history/n100-ticker-changes-2004.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8254696dec680f2bf1c78b5c78405d145c680d93",
+      "size": 1978,
+      "url": "https://api.github.com/repos/jmccarrell/n100tickers/git/blobs/8254696dec680f2bf1c78b5c78405d145c680d93"
+    },
+    {
+      "path": "src/nasdaq_100_ticker_history/n100-ticker-changes-2005.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b828aa3e3227f5ce0725cc09848ce37cd9f35ec8",
+      "size": 2423,
+      "url": "https://api.github.com/repos/jmccarrell/n100tickers/git/blobs/b828aa3e3227f5ce0725cc09848ce37cd9f35ec8"
+    },
+    {
+      "path": "src/nasdaq_100_ticker_history/n100-ticker-changes-2006.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "00374adeadb97d008db5cabb23aa5a753aabb094",
+      "size": 3477,
+      "url": "https://api.github.com/repos/jmccarrell/n100tickers/git/blobs/00374adeadb97d008db5cabb23aa5a753aabb094"
+    },
+    {
+      "path": "src/nasdaq_100_ticker_history/n100-ticker-changes-2007.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cd3579e5a91e6d78151efbcb04b2088f4a48b619",
+      "size": 4111,
+      "url": "https://api.github.com/repos/jmccarrell/n100tickers/git/blobs/cd3579e5a91e6d78151efbcb04b2088f4a48b619"
+    },
+    {
+      "path": "src/nasdaq_100_ticker_history/n100-ticker-changes-2008.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1a87d00c4da513eb29db63b9f5427ae3c482f33e",
+      "size": 1736,
+      "url": "https://api.github.com/repos/jmccarrell/n100tickers/git/blobs/1a87d00c4da513eb29db63b9f5427ae3c482f33e"
+    },
+    {
+      "path": "src/nasdaq_100_ticker_history/n100-ticker-changes-2009.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f1e663d514c42084263125e5455782045d22416d",
+      "size": 1558,
+      "url": "https://api.github.com/repos/jmccarrell/n100tickers/git/blobs/f1e663d514c42084263125e5455782045d22416d"
+    },
+    {
+      "path": "src/nasdaq_100_ticker_history/n100-ticker-changes-2010.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "63d1d9d7a4d57ef566dec6f3e01d63593f5e192d",
+      "size": 1342,
+      "url": "https://api.github.com/repos/jmccarrell/n100tickers/git/blobs/63d1d9d7a4d57ef566dec6f3e01d63593f5e192d"
+    },
+    {
+      "path": "src/nasdaq_100_ticker_history/n100-ticker-changes-2011.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0d4c77fbbe4d2bffa44f8ed498e1ad9d31c15f36",
+      "size": 1745,
+      "url": "https://api.github.com/repos/jmccarrell/n100tickers/git/blobs/0d4c77fbbe4d2bffa44f8ed498e1ad9d31c15f36"
+    },
+    {
+      "path": "src/nasdaq_100_ticker_history/n100-ticker-changes-2012.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "502ced85a3dcca3648b46b84aaaa6e407a384fbd",
+      "size": 1986,
+      "url": "https://api.github.com/repos/jmccarrell/n100tickers/git/blobs/502ced85a3dcca3648b46b84aaaa6e407a384fbd"
+    },
+    {
+      "path": "src/nasdaq_100_ticker_history/n100-ticker-changes-2013.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "29f7b735dfdd5c56a92808227f704dab205cd0e9",
+      "size": 2100,
+      "url": "https://api.github.com/repos/jmccarrell/n100tickers/git/blobs/29f7b735dfdd5c56a92808227f704dab205cd0e9"
+    },
+    {
+      "path": "src/nasdaq_100_ticker_history/n100-ticker-changes-2014.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ed1f86b301fcb477afcee0375a1e7f5aff5628f5",
+      "size": 2013,
+      "url": "https://api.github.com/repos/jmccarrell/n100tickers/git/blobs/ed1f86b301fcb477afcee0375a1e7f5aff5628f5"
+    },
+    {
+      "path": "src/nasdaq_100_ticker_history/n100-ticker-changes-2015.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "790ef3beaa2436bb564ed898380790a1e7257099",
+      "size": 2101,
+      "url": "https://api.github.com/repos/jmccarrell/n100tickers/git/blobs/790ef3beaa2436bb564ed898380790a1e7257099"
+    },
+    {
+      "path": "src/nasdaq_100_ticker_history/n100-ticker-changes-2016.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ba6231ca5cbe54664b7b62b06fe3d573e1e4148b",
+      "size": 2051,
+      "url": "https://api.github.com/repos/jmccarrell/n100tickers/git/blobs/ba6231ca5cbe54664b7b62b06fe3d573e1e4148b"
+    },
+    {
+      "path": "src/nasdaq_100_ticker_history/n100-ticker-changes-2017.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fd9651f42b8402302b33e8844c32df7cb9191fd9",
+      "size": 1886,
+      "url": "https://api.github.com/repos/jmccarrell/n100tickers/git/blobs/fd9651f42b8402302b33e8844c32df7cb9191fd9"
+    },
+    {
+      "path": "src/nasdaq_100_ticker_history/n100-ticker-changes-2018.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "71a67e2831b9432812db49e07400577db6504fcd",
+      "size": 1618,
+      "url": "https://api.github.com/repos/jmccarrell/n100tickers/git/blobs/71a67e2831b9432812db49e07400577db6504fcd"
+    },
+    {
+      "path": "src/nasdaq_100_ticker_history/n100-ticker-changes-2019.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "767b3dba7d64ac3c569b7239a2ca797538589c2d",
+      "size": 1463,
+      "url": "https://api.github.com/repos/jmccarrell/n100tickers/git/blobs/767b3dba7d64ac3c569b7239a2ca797538589c2d"
+    },
+    {
+      "path": "src/nasdaq_100_ticker_history/n100-ticker-changes-2020.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2b9b733839c0045123a87383a64238a8f47fd59b",
+      "size": 1576,
+      "url": "https://api.github.com/repos/jmccarrell/n100tickers/git/blobs/2b9b733839c0045123a87383a64238a8f47fd59b"
+    },
+    {
+      "path": "src/nasdaq_100_ticker_history/n100-ticker-changes-2021.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "28d767dd3ee1bcf24435037a2278da773b625d66",
+      "size": 1284,
+      "url": "https://api.github.com/repos/jmccarrell/n100tickers/git/blobs/28d767dd3ee1bcf24435037a2278da773b625d66"
+    },
+    {
+      "path": "src/nasdaq_100_ticker_history/n100-ticker-changes-2022.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "227123a78643c48483a7607e8cb93cf60aa8e7df",
+      "size": 1453,
+      "url": "https://api.github.com/repos/jmccarrell/n100tickers/git/blobs/227123a78643c48483a7607e8cb93cf60aa8e7df"
+    },
+    {
+      "path": "src/nasdaq_100_ticker_history/n100-ticker-changes-2023.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "34aac838b61b06c691c8bfcfa3ced18ac8070333",
+      "size": 1393,
+      "url": "https://api.github.com/repos/jmccarrell/n100tickers/git/blobs/34aac838b61b06c691c8bfcfa3ced18ac8070333"
+    },
+    {
+      "path": "src/nasdaq_100_ticker_history/n100-ticker-changes-2024.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "290b502723bb6254ed59e07f9c60406914f87ba3",
+      "size": 1322,
+      "url": "https://api.github.com/repos/jmccarrell/n100tickers/git/blobs/290b502723bb6254ed59e07f9c60406914f87ba3"
+    },
+    {
+      "path": "src/nasdaq_100_ticker_history/n100-ticker-changes-2025.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "928cd47dc91ee7b4927f14d1dc47071027ce8e28",
+      "size": 1336,
+      "url": "https://api.github.com/repos/jmccarrell/n100tickers/git/blobs/928cd47dc91ee7b4927f14d1dc47071027ce8e28"
+    },
+    {
+      "path": "src/nasdaq_100_ticker_history/n100-ticker-changes-2026.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "39b9c851cb05cf28046e2c7fc05a47ae9a01b292",
+      "size": 1861,
+      "url": "https://api.github.com/repos/jmccarrell/n100tickers/git/blobs/39b9c851cb05cf28046e2c7fc05a47ae9a01b292"
+    },
+    {
+      "path": "src/nasdaq_100_ticker_history/n100tickers.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2ae0a9a37acaecf4559b24a3db0c3d16c0153b96",
+      "size": 2817,
+      "url": "https://api.github.com/repos/jmccarrell/n100tickers/git/blobs/2ae0a9a37acaecf4559b24a3db0c3d16c0153b96"
+    }
+  ]
+}

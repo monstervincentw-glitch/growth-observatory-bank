@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "checks": 7,
+  "candidate_rejected": true,
+  "rejection": "QQQ歷史成分股尚未驗證；禁止使用今日名單回填或重跑QQQ績效",
+  "performance_released": false
+}

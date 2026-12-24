@@ -1,0 +1,206 @@
+{
+  "status": "COMPLETE",
+  "limit": 8,
+  "requests": [
+    {
+      "provider": "SEC",
+      "kind": "identity",
+      "symbol": null,
+      "url": "https://www.sec.gov/files/company_tickers.json",
+      "attempts": 1,
+      "status": "SUCCESS",
+      "sha256": "8c18221870bf9b55a6c2492f01be1dd6213a0f4cd42c94e602ac38daea103879",
+      "bytes": 789602,
+      "lineage_status": "RAW_CURRENT_ISSUER_NOT_VERIFIED_HISTORICAL_SECURITY"
+    },
+    {
+      "provider": "Yahoo",
+      "kind": "price",
+      "symbol": "AMGN",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/AMGN?period1=1041379200&period2=1798070400&interval=1d&events=div%2Csplits",
+      "attempts": 1,
+      "status": "SUCCESS",
+      "sha256": "28c4c03e85e84e201b1190fbc5c6e34a91084c11effd313a84f57587e55dd6e0",
+      "bytes": 649427,
+      "lineage_status": "RAW_CURRENT_ISSUER_NOT_VERIFIED_HISTORICAL_SECURITY"
+    },
+    {
+      "provider": "SEC",
+      "kind": "financial",
+      "symbol": "AMGN",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000318154.json",
+      "attempts": 1,
+      "status": "SUCCESS",
+      "sha256": "fc0346d9b99fb7e42d6d7a4c1f2c674c89a41002ee7c7bc3656e980b3d8d0c75",
+      "bytes": 3735515,
+      "lineage_status": "RAW_CURRENT_ISSUER_NOT_VERIFIED_HISTORICAL_SECURITY"
+    },
+    {
+      "provider": "Yahoo",
+      "kind": "price",
+      "symbol": "CMCSA",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/CMCSA?period1=1041379200&period2=1798070400&interval=1d&events=div%2Csplits",
+      "attempts": 1,
+      "status": "SUCCESS",
+      "sha256": "f0aebdb9f64f3e2febbf8372ac0c17dc34d12c15bdd3762c366b1c8bdd9fc95a",
+      "bytes": 677441,
+      "lineage_status": "RAW_CURRENT_ISSUER_NOT_VERIFIED_HISTORICAL_SECURITY"
+    },
+    {
+      "provider": "SEC",
+      "kind": "financial",
+      "symbol": "CMCSA",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001166691.json",
+      "attempts": 1,
+      "status": "SUCCESS",
+      "sha256": "cd3a48ec93cc91658861b64fc2970b9d3d00c3746da566da27af6996627b18be",
+      "bytes": 3803566,
+      "lineage_status": "RAW_CURRENT_ISSUER_NOT_VERIFIED_HISTORICAL_SECURITY"
+    },
+    {
+      "provider": "Yahoo",
+      "kind": "price",
+      "symbol": "COST",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/COST?period1=1041379200&period2=1798070400&interval=1d&events=div%2Csplits",
+      "attempts": 1,
+      "status": "SUCCESS",
+      "sha256": "fc5cd5595a5fed8836612f38c3f9049ecedeedf5f164dc94cb734449fac43eba",
+      "bytes": 643071,
+      "lineage_status": "RAW_CURRENT_ISSUER_NOT_VERIFIED_HISTORICAL_SECURITY"
+    },
+    {
+      "provider": "SEC",
+      "kind": "financial",
+      "symbol": "COST",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000909832.json",
+      "attempts": 1,
+      "status": "SUCCESS",
+      "sha256": "801dde1979d517ced9180c176c77af9a498ff80ef9706c2b9ba73d928b6c6654",
+      "bytes": 3731992,
+      "lineage_status": "RAW_CURRENT_ISSUER_NOT_VERIFIED_HISTORICAL_SECURITY"
+    },
+    {
+      "provider": "Yahoo",
+      "kind": "price",
+      "symbol": "FAST",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/FAST?period1=1041379200&period2=1798070400&interval=1d&events=div%2Csplits",
+      "attempts": 1,
+      "status": "SUCCESS",
+      "sha256": "c8b813e3e6c5e8e396975ec4600f3ba745ec1a07329848ec7ba07d5e04ba2a9a",
+      "bytes": 660557,
+      "lineage_status": "RAW_CURRENT_ISSUER_NOT_VERIFIED_HISTORICAL_SECURITY"
+    },
+    {
+      "provider": "SEC",
+      "kind": "financial",
+      "symbol": "FAST",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000815556.json",
+      "attempts": 1,
+      "status": "SUCCESS",
+      "sha256": "4b49d6f2199b5a4a558d808ddd14e97773606885631f81e1b6a5c8c93d9f75da",
+      "bytes": 2726074,
+      "lineage_status": "RAW_CURRENT_ISSUER_NOT_VERIFIED_HISTORICAL_SECURITY"
+    },
+    {
+      "provider": "Yahoo",
+      "kind": "price",
+      "symbol": "GILD",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/GILD?period1=1041379200&period2=1798070400&interval=1d&events=div%2Csplits",
+      "attempts": 1,
+      "status": "SUCCESS",
+      "sha256": "8fe4aaa94cc814a8aeacba46b91b2625f67dbbe98a2f730108ef444d3fb5859f",
+      "bytes": 650453,
+      "lineage_status": "RAW_CURRENT_ISSUER_NOT_VERIFIED_HISTORICAL_SECURITY"
+    },
+    {
+      "provider": "SEC",
+      "kind": "financial",
+      "symbol": "GILD",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000882095.json",
+      "attempts": 1,
+      "status": "SUCCESS",
+      "sha256": "1c6c241ddb137215b2d1c2496e64895b3287ae59ae2fe963cf4fa725d0856e3d",
+      "bytes": 4713206,
+      "lineage_status": "RAW_CURRENT_ISSUER_NOT_VERIFIED_HISTORICAL_SECURITY"
+    },
+    {
+      "provider": "Yahoo",
+      "kind": "price",
+      "symbol": "PAYX",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/PAYX?period1=1041379200&period2=1798070400&interval=1d&events=div%2Csplits",
+      "attempts": 1,
+      "status": "SUCCESS",
+      "sha256": "8fc6ea23bbca560a4239b5ef2fdd56145f7396fbafa9e3f5a8a376e6fce96c4a",
+      "bytes": 656723,
+      "lineage_status": "RAW_CURRENT_ISSUER_NOT_VERIFIED_HISTORICAL_SECURITY"
+    },
+    {
+      "provider": "SEC",
+      "kind": "financial",
+      "symbol": "PAYX",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000723531.json",
+      "attempts": 1,
+      "status": "SUCCESS",
+      "sha256": "20135ad9b74cf4699252808415c8b7b1a3353e2b8ad9d9bdb96218489a624bad",
+      "bytes": 3548847,
+      "lineage_status": "RAW_CURRENT_ISSUER_NOT_VERIFIED_HISTORICAL_SECURITY"
+    },
+    {
+      "provider": "Yahoo",
+      "kind": "price",
+      "symbol": "PCAR",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/PCAR?period1=1041379200&period2=1798070400&interval=1d&events=div%2Csplits",
+      "attempts": 1,
+      "status": "SUCCESS",
+      "sha256": "8a764da70bd50b47b3f509c60c47fe2ce0dfc66a448137376cdea540e8783ab7",
+      "bytes": 670564,
+      "lineage_status": "RAW_CURRENT_ISSUER_NOT_VERIFIED_HISTORICAL_SECURITY"
+    },
+    {
+      "provider": "SEC",
+      "kind": "financial",
+      "symbol": "PCAR",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000075362.json",
+      "attempts": 1,
+      "status": "SUCCESS",
+      "sha256": "175b5d91142bbefcd93dde4e72eba7c09cad99aaadb2fdce31da70a4a91b87f0",
+      "bytes": 3178123,
+      "lineage_status": "RAW_CURRENT_ISSUER_NOT_VERIFIED_HISTORICAL_SECURITY"
+    },
+    {
+      "provider": "Yahoo",
+      "kind": "price",
+      "symbol": "SBUX",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/SBUX?period1=1041379200&period2=1798070400&interval=1d&events=div%2Csplits",
+      "attempts": 1,
+      "status": "SUCCESS",
+      "sha256": "5650f635a2107a1478050afddaef3ccab1494b898260568a908399d7460edf1a",
+      "bytes": 653522,
+      "lineage_status": "RAW_CURRENT_ISSUER_NOT_VERIFIED_HISTORICAL_SECURITY"
+    },
+    {
+      "provider": "SEC",
+      "kind": "financial",
+      "symbol": "SBUX",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000829224.json",
+      "attempts": 1,
+      "status": "SUCCESS",
+      "sha256": "0deec882c9ad1727f308f0279acd19cbfa52669bb724fdcd1ce75d970d67015e",
+      "bytes": 4239414,
+      "lineage_status": "RAW_CURRENT_ISSUER_NOT_VERIFIED_HISTORICAL_SECURITY"
+    }
+  ],
+  "external_requests": 17,
+  "symbols": [
+    "AMGN",
+    "CMCSA",
+    "COST",
+    "FAST",
+    "GILD",
+    "PAYX",
+    "PCAR",
+    "SBUX"
+  ],
+  "blocked_providers": [],
+  "successes": 17
+}

@@ -1,0 +1,55 @@
+{
+  "status": "OFFLINE_REBUILD_COMPLETE",
+  "symbols": 89,
+  "event_rows": 5785,
+  "complete_event_rows": 3810,
+  "earliest_complete_event": "2005-12-30",
+  "parsed_filing_rows": 1711,
+  "legacy_fact_audit_rows": 1662,
+  "cross_check_mismatch_rows": 17,
+  "price_splice_statuses": {
+    "validated_splice": 62,
+    "no_early_history": 29,
+    "already_complete_for_listing": 1
+  },
+  "source_availability_rule": "archived filing date + 2 calendar days; preserved from original research, not upgraded to announcement-time three-report rules",
+  "network_guard": "socket.connect blocked by Python audit hook during rebuild",
+  "external_requests": 0,
+  "inputs": [
+    {
+      "filename": "Growth_Backtest_2016_2026_Reproducible.zip",
+      "library_file_id": "libfile_682c1b95206c8191b7afeb60605e32a5",
+      "size": 50939553,
+      "sha256": "17f74a0a048c7e02a14a2f3d7f387f1b94f8ab9dc9e1df88d8530f529355d703"
+    },
+    {
+      "filename": "Nasdaq_Growth_Monitor_V0_2.zip",
+      "library_file_id": "libfile_011aa954cad481918075ef96d1db41e7",
+      "size": 79402051,
+      "sha256": "29a906e1ce5199fc27165962b9b3760210a50538d04b516a75c200eaf087dd9e"
+    },
+    {
+      "filename": "US_Primary_PIT_Study_2006_2026.zip",
+      "library_file_id": "libfile_2f5a302a58e08191abfc364378881582",
+      "size": 7565610,
+      "sha256": "e2df9896d411acce7f29864fddc63822f796ffd7ba6340d618f656f77768ee67"
+    },
+    {
+      "filename": "US_Primary_vs_QQQ_Cohorts_2006_2026.zip",
+      "library_file_id": "libfile_a7525eb93c00819191f0e70fc16c18ff",
+      "size": 2842621,
+      "sha256": "bf78bc4f202155bfccd07bc12addb35eae32146e787f511a9329864aa1f7c7ab"
+    }
+  ],
+  "validation_status": "REBUILT_WITH_17_SOURCE_CONFLICTS_REQUIRING_REVIEW",
+  "conflict_rows": 17,
+  "conflict_symbols": [
+    "AAPL",
+    "AMZN",
+    "GEN",
+    "STX",
+    "SWKS",
+    "WDC"
+  ],
+  "performance_use_allowed": false
+}

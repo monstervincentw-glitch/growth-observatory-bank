@@ -1,0 +1,1414 @@
+[
+  {
+    "date": "2006-01-04",
+    "added": [
+      "JOYG"
+    ],
+    "removed": [
+      "MERQ"
+    ]
+  },
+  {
+    "date": "2006-01-09",
+    "added": [
+      "AMLN"
+    ],
+    "removed": [
+      "MCIP"
+    ]
+  },
+  {
+    "date": "2006-02-01",
+    "added": [
+      "ISRG"
+    ],
+    "removed": [
+      "SEBL"
+    ]
+  },
+  {
+    "date": "2006-04-20",
+    "added": [
+      "AKAM"
+    ],
+    "removed": [
+      "CHIR"
+    ]
+  },
+  {
+    "date": "2006-05-08",
+    "added": [
+      "MICC"
+    ],
+    "removed": [
+      "PIXR"
+    ]
+  },
+  {
+    "date": "2006-08-24",
+    "added": [
+      "ERIC"
+    ],
+    "removed": [
+      "ERICY"
+    ]
+  },
+  {
+    "date": "2006-10-24",
+    "added": [
+      "LINTA"
+    ],
+    "removed": [
+      "ATYT"
+    ]
+  },
+  {
+    "date": "2006-12-12",
+    "added": [
+      "AEOS"
+    ],
+    "removed": [
+      "RHAT"
+    ]
+  },
+  {
+    "date": "2006-12-18",
+    "added": [
+      "INFY",
+      "LVLT",
+      "VRTX"
+    ],
+    "removed": [
+      "JDSU",
+      "LNCR",
+      "URBN"
+    ]
+  },
+  {
+    "date": "2007-02-01",
+    "added": [
+      "LOGI"
+    ],
+    "removed": [
+      "CMVT"
+    ]
+  },
+  {
+    "date": "2007-02-08",
+    "added": [
+      "VMED"
+    ],
+    "removed": [
+      "NTLI"
+    ]
+  },
+  {
+    "date": "2007-02-14",
+    "added": [
+      "RYAAY"
+    ],
+    "removed": [
+      "APCC"
+    ]
+  },
+  {
+    "date": "2007-03-08",
+    "added": [
+      "UAUA"
+    ],
+    "removed": [
+      "AEOS"
+    ]
+  },
+  {
+    "date": "2007-06-01",
+    "added": [
+      "CEPH"
+    ],
+    "removed": [
+      "MEDI"
+    ]
+  },
+  {
+    "date": "2007-07-12",
+    "added": [
+      "FWLT"
+    ],
+    "removed": [
+      "BMET"
+    ]
+  },
+  {
+    "date": "2007-08-27",
+    "added": [
+      "JAVA"
+    ],
+    "removed": [
+      "SUNW"
+    ]
+  },
+  {
+    "date": "2007-10-02",
+    "added": [
+      "HSIC"
+    ],
+    "removed": [
+      "MXIM"
+    ]
+  },
+  {
+    "date": "2007-10-08",
+    "added": [
+      "LEAP"
+    ],
+    "removed": [
+      "CDWC"
+    ]
+  },
+  {
+    "date": "2007-12-04",
+    "added": [
+      "BIDU"
+    ],
+    "removed": [
+      "CKFR"
+    ]
+  },
+  {
+    "date": "2007-12-24",
+    "added": [
+      "FMCN",
+      "HANS",
+      "HOLX",
+      "SRCL",
+      "STLD"
+    ],
+    "removed": [
+      "ERIC",
+      "PTEN",
+      "ROST",
+      "SEPR",
+      "XMSR"
+    ]
+  },
+  {
+    "date": "2008-04-30",
+    "added": [
+      "DTV"
+    ],
+    "removed": [
+      "BEAS"
+    ]
+  },
+  {
+    "date": "2008-05-19",
+    "added": [
+      "CA"
+    ],
+    "removed": [
+      "TLAB"
+    ]
+  },
+  {
+    "date": "2008-07-21",
+    "added": [
+      "FLIR"
+    ],
+    "removed": [
+      "UAUA"
+    ]
+  },
+  {
+    "date": "2008-11-10",
+    "added": [
+      "STX"
+    ],
+    "removed": [
+      "MNST"
+    ]
+  },
+  {
+    "date": "2008-12-22",
+    "added": [
+      "ADP",
+      "FSLR",
+      "ILMN",
+      "JBHT",
+      "LIFE",
+      "MXIM",
+      "ORLY",
+      "PPDI",
+      "ROST",
+      "URBN",
+      "WCRX"
+    ],
+    "removed": [
+      "AMLN",
+      "CDNS",
+      "DISCA",
+      "LAMR",
+      "LEAP",
+      "LVLT",
+      "PETM",
+      "SIRI",
+      "SNDK",
+      "VMED",
+      "WFMI"
+    ]
+  },
+  {
+    "date": "2009-01-20",
+    "added": [
+      "NWSA"
+    ],
+    "removed": [
+      "FMCN"
+    ]
+  },
+  {
+    "date": "2009-07-17",
+    "added": [
+      "CERN"
+    ],
+    "removed": [
+      "JAVA"
+    ]
+  },
+  {
+    "date": "2009-10-29",
+    "added": [
+      "PCLN"
+    ],
+    "removed": [
+      "JNPR"
+    ]
+  },
+  {
+    "date": "2009-12-21",
+    "added": [
+      "BMC",
+      "MAT",
+      "MYL",
+      "QGEN",
+      "SNDK",
+      "VMED",
+      "VOD"
+    ],
+    "removed": [
+      "AKAM",
+      "HANS",
+      "IACI",
+      "LBTYA",
+      "PPDI",
+      "RYAAY",
+      "STLD"
+    ]
+  },
+  {
+    "date": "2010-12-20",
+    "added": [
+      "AKAM",
+      "CTRP",
+      "DLTR",
+      "FFIV",
+      "MU",
+      "NFLX",
+      "WFMI"
+    ],
+    "removed": [
+      "CTAS",
+      "DISH",
+      "FWLT",
+      "HOLX",
+      "JBHT",
+      "LOGI",
+      "PDCO"
+    ]
+  },
+  {
+    "date": "2011-04-04",
+    "added": [
+      "ALXN"
+    ],
+    "removed": [
+      "GENZ"
+    ]
+  },
+  {
+    "date": "2011-05-06",
+    "added": [
+      "WFM"
+    ],
+    "removed": [
+      "WFMI"
+    ]
+  },
+  {
+    "date": "2011-05-27",
+    "added": [
+      "GMCR"
+    ],
+    "removed": [
+      "MICC"
+    ]
+  },
+  {
+    "date": "2011-07-15",
+    "added": [
+      "SIRI"
+    ],
+    "removed": [
+      "CEPH"
+    ]
+  },
+  {
+    "date": "2011-12-06",
+    "added": [
+      "PRGO"
+    ],
+    "removed": [
+      "JOYG"
+    ]
+  },
+  {
+    "date": "2011-12-19",
+    "added": [
+      "AVGO",
+      "FOSL",
+      "GOLD",
+      "HANS",
+      "NUAN"
+    ],
+    "removed": [
+      "FLIR",
+      "ILMN",
+      "NIHD",
+      "QGEN",
+      "URBN"
+    ]
+  },
+  {
+    "date": "2011-12-20",
+    "added": [
+      "EA"
+    ],
+    "removed": [
+      "ERTS"
+    ]
+  },
+  {
+    "date": "2012-01-09",
+    "added": [
+      "MNST"
+    ],
+    "removed": [
+      "HANS"
+    ]
+  },
+  {
+    "date": "2012-04-23",
+    "added": [
+      "TXN"
+    ],
+    "removed": [
+      "FSLR"
+    ]
+  },
+  {
+    "date": "2012-05-30",
+    "added": [
+      "VIAB"
+    ],
+    "removed": [
+      "TEVA"
+    ]
+  },
+  {
+    "date": "2012-07-23",
+    "added": [
+      "KFT"
+    ],
+    "removed": [
+      "CTRP"
+    ]
+  },
+  {
+    "date": "2012-10-02",
+    "added": [
+      "MDLZ"
+    ],
+    "removed": [
+      "KFT"
+    ]
+  },
+  {
+    "date": "2012-12-12",
+    "added": [
+      "FB"
+    ],
+    "removed": [
+      "INFY"
+    ]
+  },
+  {
+    "date": "2012-12-24",
+    "added": [
+      "ADI",
+      "CTRX",
+      "DISCA",
+      "EQIX",
+      "LBTYA",
+      "LMCA",
+      "REGN",
+      "SBAC",
+      "VRSK",
+      "WDC"
+    ],
+    "removed": [
+      "APOL",
+      "EA",
+      "FLEX",
+      "GMCR",
+      "LRCX",
+      "MRVL",
+      "NFLX",
+      "RIMM",
+      "VRSN",
+      "WCRX"
+    ]
+  },
+  {
+    "date": "2013-01-15",
+    "added": [
+      "STRZA"
+    ],
+    "removed": [
+      "LMCA"
+    ]
+  },
+  {
+    "date": "2013-03-18",
+    "added": [
+      "KRFT"
+    ],
+    "removed": [
+      "STRZA"
+    ]
+  },
+  {
+    "date": "2013-06-05",
+    "added": [
+      "LMCA"
+    ],
+    "removed": [
+      "VMED"
+    ]
+  },
+  {
+    "date": "2013-06-06",
+    "added": [
+      "NFLX"
+    ],
+    "removed": [
+      "PRGO"
+    ]
+  },
+  {
+    "date": "2013-07-01",
+    "added": [
+      "FOXA"
+    ],
+    "removed": [
+      "NWSA"
+    ]
+  },
+  {
+    "date": "2013-07-15",
+    "added": [
+      "TSLA"
+    ],
+    "removed": [
+      "ORCL"
+    ]
+  },
+  {
+    "date": "2013-07-25",
+    "added": [
+      "CHTR"
+    ],
+    "removed": [
+      "BMC"
+    ]
+  },
+  {
+    "date": "2013-08-22",
+    "added": [
+      "GMCR"
+    ],
+    "removed": [
+      "LIFE"
+    ]
+  },
+  {
+    "date": "2013-10-29",
+    "added": [
+      "VIP"
+    ],
+    "removed": [
+      "DELL"
+    ]
+  },
+  {
+    "date": "2013-11-18",
+    "added": [
+      "MAR"
+    ],
+    "removed": [
+      "GOLD"
+    ]
+  },
+  {
+    "date": "2013-12-23",
+    "added": [
+      "DISH",
+      "ILMN",
+      "NXPI",
+      "TRIP",
+      "TSCO"
+    ],
+    "removed": [
+      "FOSL",
+      "MCHP",
+      "NUAN",
+      "SHLD",
+      "XRAY"
+    ]
+  },
+  {
+    "date": "2014-04-03",
+    "added": [
+      "GOOGL"
+    ],
+    "removed": []
+  },
+  {
+    "date": "2014-07-24",
+    "added": [
+      "LMCK"
+    ],
+    "removed": []
+  },
+  {
+    "date": "2014-08-07",
+    "added": [
+      "DISCK"
+    ],
+    "removed": []
+  },
+  {
+    "date": "2014-10-07",
+    "added": [
+      "QVCA"
+    ],
+    "removed": [
+      "LINTA"
+    ]
+  },
+  {
+    "date": "2014-12-22",
+    "added": [
+      "AAL",
+      "EA",
+      "FOX",
+      "LBTYK",
+      "LRCX"
+    ],
+    "removed": [
+      "EXPE",
+      "FFIV",
+      "MXIM"
+    ]
+  },
+  {
+    "date": "2015-03-23",
+    "added": [
+      "WBA"
+    ],
+    "removed": [
+      "EQIX"
+    ]
+  },
+  {
+    "date": "2015-07-02",
+    "added": [
+      "KHC",
+      "LILA",
+      "LILAK"
+    ],
+    "removed": [
+      "KRFT"
+    ]
+  },
+  {
+    "date": "2015-07-24",
+    "added": [],
+    "removed": [
+      "CTRX"
+    ]
+  },
+  {
+    "date": "2015-07-27",
+    "added": [
+      "BMRN"
+    ],
+    "removed": [
+      "DTV"
+    ]
+  },
+  {
+    "date": "2015-07-29",
+    "added": [
+      "JD"
+    ],
+    "removed": []
+  },
+  {
+    "date": "2015-08-03",
+    "added": [
+      "SWKS"
+    ],
+    "removed": [
+      "SIAL"
+    ]
+  },
+  {
+    "date": "2015-10-07",
+    "added": [
+      "INCY"
+    ],
+    "removed": [
+      "ALTR"
+    ]
+  },
+  {
+    "date": "2015-11-11",
+    "added": [
+      "PYPL"
+    ],
+    "removed": [
+      "BRCM"
+    ]
+  },
+  {
+    "date": "2015-12-21",
+    "added": [
+      "CTRP",
+      "ENDP",
+      "EXPE",
+      "MXIM",
+      "NCLH",
+      "TMUS",
+      "ULTA"
+    ],
+    "removed": [
+      "CHRW",
+      "EXPD",
+      "GMCR",
+      "GRMN",
+      "LILA",
+      "LILAK",
+      "SPLS",
+      "VIP",
+      "WYNN"
+    ]
+  },
+  {
+    "date": "2016-02-22",
+    "added": [
+      "CSX"
+    ],
+    "removed": [
+      "KLAC"
+    ]
+  },
+  {
+    "date": "2016-03-16",
+    "added": [
+      "NTES"
+    ],
+    "removed": [
+      "SNDK"
+    ]
+  },
+  {
+    "date": "2016-04-18",
+    "added": [
+      "BATRA",
+      "BATRK",
+      "LSXMA",
+      "LSXMK"
+    ],
+    "removed": []
+  },
+  {
+    "date": "2016-04-19",
+    "added": [],
+    "removed": [
+      "LSXMA",
+      "LSXMK"
+    ]
+  },
+  {
+    "date": "2016-06-20",
+    "added": [
+      "XRAY"
+    ],
+    "removed": [
+      "BATRA",
+      "BATRK",
+      "LMCA",
+      "LMCK"
+    ]
+  },
+  {
+    "date": "2016-07-18",
+    "added": [
+      "MCHP"
+    ],
+    "removed": [
+      "ENDP"
+    ]
+  },
+  {
+    "date": "2016-10-19",
+    "added": [
+      "SHPG"
+    ],
+    "removed": [
+      "LLTC"
+    ]
+  },
+  {
+    "date": "2016-12-19",
+    "added": [
+      "CTAS",
+      "HAS",
+      "HOLX",
+      "KLAC"
+    ],
+    "removed": [
+      "BBBY",
+      "NTAP",
+      "SRCL",
+      "WFM"
+    ]
+  },
+  {
+    "date": "2017-02-07",
+    "added": [
+      "JBHT"
+    ],
+    "removed": [
+      "NXPI"
+    ]
+  },
+  {
+    "date": "2017-03-20",
+    "added": [
+      "IDXX"
+    ],
+    "removed": [
+      "SBAC"
+    ]
+  },
+  {
+    "date": "2017-04-24",
+    "added": [
+      "WYNN"
+    ],
+    "removed": [
+      "TRIP"
+    ]
+  },
+  {
+    "date": "2017-06-19",
+    "added": [
+      "MELI"
+    ],
+    "removed": [
+      "YHOO"
+    ]
+  },
+  {
+    "date": "2017-10-23",
+    "added": [
+      "ALGN"
+    ],
+    "removed": [
+      "MAT"
+    ]
+  },
+  {
+    "date": "2017-12-18",
+    "added": [
+      "ASML",
+      "CDNS",
+      "SNPS",
+      "TTWO",
+      "WDAY"
+    ],
+    "removed": [
+      "AKAM",
+      "DISCA",
+      "DISCK",
+      "NCLH",
+      "TSCO",
+      "VIAB"
+    ]
+  },
+  {
+    "date": "2018-02-27",
+    "added": [
+      "BKNG"
+    ],
+    "removed": [
+      "PCLN"
+    ]
+  },
+  {
+    "date": "2018-04-09",
+    "added": [
+      "QRTEA"
+    ],
+    "removed": [
+      "QVCA"
+    ]
+  },
+  {
+    "date": "2018-07-23",
+    "added": [
+      "PEP"
+    ],
+    "removed": [
+      "DISH"
+    ]
+  },
+  {
+    "date": "2018-11-05",
+    "added": [
+      "NXPI"
+    ],
+    "removed": [
+      "CA"
+    ]
+  },
+  {
+    "date": "2018-11-19",
+    "added": [
+      "XEL"
+    ],
+    "removed": [
+      "XRAY"
+    ]
+  },
+  {
+    "date": "2018-12-24",
+    "added": [
+      "AMD",
+      "LULU",
+      "NTAP",
+      "UAL",
+      "VRSN",
+      "WLTW"
+    ],
+    "removed": [
+      "ESRX",
+      "HOLX",
+      "QRTEA",
+      "SHPG",
+      "STX",
+      "VOD"
+    ]
+  },
+  {
+    "date": "2019-11-05",
+    "added": [
+      "NLOK",
+      "TCOM"
+    ],
+    "removed": [
+      "CTRP",
+      "SYMC"
+    ]
+  },
+  {
+    "date": "2019-11-21",
+    "added": [
+      "EXC"
+    ],
+    "removed": [
+      "CELG"
+    ]
+  },
+  {
+    "date": "2019-12-23",
+    "added": [
+      "ANSS",
+      "CDW",
+      "CPRT",
+      "CSGP",
+      "SGEN",
+      "SPLK"
+    ],
+    "removed": [
+      "HAS",
+      "HSIC",
+      "JBHT",
+      "MYL",
+      "NLOK",
+      "WYNN"
+    ]
+  },
+  {
+    "date": "2020-04-20",
+    "added": [
+      "DXCM"
+    ],
+    "removed": [
+      "AAL"
+    ]
+  },
+  {
+    "date": "2020-04-30",
+    "added": [
+      "ZM"
+    ],
+    "removed": [
+      "WLTW"
+    ]
+  },
+  {
+    "date": "2020-06-22",
+    "added": [
+      "DOCU"
+    ],
+    "removed": [
+      "UAL"
+    ]
+  },
+  {
+    "date": "2020-07-20",
+    "added": [
+      "MRNA"
+    ],
+    "removed": [
+      "CSGP"
+    ]
+  },
+  {
+    "date": "2020-08-24",
+    "added": [
+      "PDD"
+    ],
+    "removed": [
+      "NTAP"
+    ]
+  },
+  {
+    "date": "2020-10-19",
+    "added": [
+      "KDP"
+    ],
+    "removed": [
+      "WDC"
+    ]
+  },
+  {
+    "date": "2020-12-21",
+    "added": [
+      "AEP",
+      "MRVL",
+      "MTCH",
+      "OKTA",
+      "PTON",
+      "TEAM"
+    ],
+    "removed": [
+      "BMRN",
+      "CTXS",
+      "EXPE",
+      "LBTYA",
+      "LBTYK",
+      "TTWO",
+      "ULTA"
+    ]
+  },
+  {
+    "date": "2021-07-21",
+    "added": [
+      "HON"
+    ],
+    "removed": [
+      "ALXN"
+    ]
+  },
+  {
+    "date": "2021-08-26",
+    "added": [
+      "CRWD"
+    ],
+    "removed": [
+      "MXIM"
+    ]
+  },
+  {
+    "date": "2021-12-20",
+    "added": [
+      "ABNB",
+      "DDOG",
+      "FTNT",
+      "LCID",
+      "PANW",
+      "ZS"
+    ],
+    "removed": [
+      "CDW",
+      "CERN",
+      "CHKP",
+      "FOX",
+      "FOXA",
+      "INCY",
+      "TCOM"
+    ]
+  },
+  {
+    "date": "2022-01-24",
+    "added": [
+      "ODFL"
+    ],
+    "removed": [
+      "PTON"
+    ]
+  },
+  {
+    "date": "2022-02-02",
+    "added": [
+      "CEG"
+    ],
+    "removed": []
+  },
+  {
+    "date": "2022-02-22",
+    "added": [
+      "AZN"
+    ],
+    "removed": [
+      "XLNX"
+    ]
+  },
+  {
+    "date": "2022-06-09",
+    "added": [
+      "META"
+    ],
+    "removed": [
+      "FB"
+    ]
+  },
+  {
+    "date": "2022-11-21",
+    "added": [
+      "ENPH"
+    ],
+    "removed": [
+      "OKTA"
+    ]
+  },
+  {
+    "date": "2022-12-19",
+    "added": [
+      "BKR",
+      "CSGP",
+      "FANG",
+      "GFS",
+      "RIVN",
+      "WBD"
+    ],
+    "removed": [
+      "BIDU",
+      "DOCU",
+      "MTCH",
+      "NTES",
+      "SPLK",
+      "SWKS",
+      "VRSN"
+    ]
+  },
+  {
+    "date": "2023-06-07",
+    "added": [
+      "GEHC"
+    ],
+    "removed": [
+      "FISV"
+    ]
+  },
+  {
+    "date": "2023-06-20",
+    "added": [
+      "ON"
+    ],
+    "removed": [
+      "RIVN"
+    ]
+  },
+  {
+    "date": "2023-07-17",
+    "added": [
+      "TTD"
+    ],
+    "removed": [
+      "ATVI"
+    ]
+  },
+  {
+    "date": "2023-12-14",
+    "added": [
+      "TTWO"
+    ],
+    "removed": [
+      "SGEN"
+    ]
+  },
+  {
+    "date": "2023-12-18",
+    "added": [
+      "CCEP",
+      "CDW",
+      "DASH",
+      "MDB",
+      "ROP",
+      "SPLK"
+    ],
+    "removed": [
+      "ALGN",
+      "EBAY",
+      "ENPH",
+      "JD",
+      "LCID",
+      "ZM"
+    ]
+  },
+  {
+    "date": "2024-03-18",
+    "added": [
+      "LIN"
+    ],
+    "removed": [
+      "SPLK"
+    ]
+  },
+  {
+    "date": "2024-06-24",
+    "added": [
+      "ARM"
+    ],
+    "removed": [
+      "SIRI"
+    ]
+  },
+  {
+    "date": "2024-07-22",
+    "added": [
+      "SMCI"
+    ],
+    "removed": [
+      "WBA"
+    ]
+  },
+  {
+    "date": "2024-11-18",
+    "added": [
+      "APP"
+    ],
+    "removed": [
+      "DLTR"
+    ]
+  },
+  {
+    "date": "2024-12-23",
+    "added": [
+      "AXON",
+      "MSTR",
+      "PLTR"
+    ],
+    "removed": [
+      "ILMN",
+      "MRNA",
+      "SMCI"
+    ]
+  },
+  {
+    "date": "2025-05-19",
+    "added": [
+      "SHOP"
+    ],
+    "removed": [
+      "MDB"
+    ]
+  },
+  {
+    "date": "2025-07-28",
+    "added": [
+      "TRI"
+    ],
+    "removed": [
+      "ANSS"
+    ]
+  },
+  {
+    "date": "2025-10-30",
+    "added": [
+      "SOLS"
+    ],
+    "removed": []
+  },
+  {
+    "date": "2025-11-06",
+    "added": [],
+    "removed": [
+      "SOLS"
+    ]
+  },
+  {
+    "date": "2025-12-22",
+    "added": [
+      "ALNY",
+      "FER",
+      "INSM",
+      "MPWR",
+      "STX",
+      "WDC"
+    ],
+    "removed": [
+      "BIIB",
+      "CDW",
+      "GFS",
+      "LULU",
+      "ON",
+      "TTD"
+    ]
+  },
+  {
+    "date": "2026-01-05",
+    "added": [
+      "VSNT"
+    ],
+    "removed": []
+  },
+  {
+    "date": "2026-01-09",
+    "added": [],
+    "removed": [
+      "VSNT"
+    ]
+  },
+  {
+    "date": "2026-01-20",
+    "added": [
+      "WMT"
+    ],
+    "removed": [
+      "AZN"
+    ]
+  },
+  {
+    "date": "2026-04-20",
+    "added": [
+      "SNDK"
+    ],
+    "removed": [
+      "TEAM"
+    ]
+  },
+  {
+    "date": "2026-05-18",
+    "added": [
+      "LITE"
+    ],
+    "removed": [
+      "CSGP"
+    ]
+  },
+  {
+    "date": "2026-06-22",
+    "added": [
+      "ALAB",
+      "CRWV",
+      "NBIS",
+      "RKLB",
+      "TER"
+    ],
+    "removed": [
+      "CHTR",
+      "CTSH",
+      "INSM",
+      "VRSK",
+      "ZS"
+    ]
+  },
+  {
+    "date": "2026-06-29",
+    "added": [
+      "HONA"
+    ],
+    "removed": []
+  },
+  {
+    "date": "2026-07-07",
+    "added": [
+      "SPCX"
+    ],
+    "removed": []
+  },
+  {
+    "date": "2026-08-05",
+    "added": [],
+    "removed": [
+      "EA"
+    ]
+  },
+  {
+    "date": "2026-09-14",
+    "added": [],
+    "removed": [
+      "KHC"
+    ]
+  },
+  {
+    "date": "2026-10-09",
+    "added": [
+      "MRNA"
+    ],
+    "removed": [
+      "WBD"
+    ]
+  },
+  {
+    "date": "2026-12-21",
+    "added": [
+      "ANT",
+      "GM",
+      "HLT",
+      "KMB",
+      "MDLN"
+    ],
+    "removed": [
+      "ALNY",
+      "CRWV",
+      "DXCM",
+      "MCHP",
+      "ODFL"
+    ]
+  }
+]

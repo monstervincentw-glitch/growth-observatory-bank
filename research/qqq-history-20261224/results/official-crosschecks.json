@@ -1,0 +1,286 @@
+[
+  {
+    "date": "2006-12-18",
+    "passed": true,
+    "official": {
+      "added": [
+        "LVLT",
+        "INFY",
+        "VRTX"
+      ],
+      "removed": [
+        "JDSU",
+        "LNCR",
+        "URBN"
+      ],
+      "source": "https://www.globenewswire.com/news-release/2006/12/09/352255/6948/en/NASDAQ-Announces-the-Annual-Re-Ranking-of-the-NASDAQ-100-Index.html"
+    },
+    "candidate": {
+      "date": "2006-12-18",
+      "added": [
+        "INFY",
+        "LVLT",
+        "VRTX"
+      ],
+      "removed": [
+        "JDSU",
+        "LNCR",
+        "URBN"
+      ]
+    }
+  },
+  {
+    "date": "2007-12-24",
+    "passed": true,
+    "official": {
+      "added": [
+        "HOLX",
+        "FMCN",
+        "HANS",
+        "STLD",
+        "SRCL"
+      ],
+      "removed": [
+        "ERIC",
+        "PTEN",
+        "ROST",
+        "SEPR",
+        "XMSR"
+      ],
+      "source": "https://ir.nasdaq.com/node/59696"
+    },
+    "candidate": {
+      "date": "2007-12-24",
+      "added": [
+        "FMCN",
+        "HANS",
+        "HOLX",
+        "SRCL",
+        "STLD"
+      ],
+      "removed": [
+        "ERIC",
+        "PTEN",
+        "ROST",
+        "SEPR",
+        "XMSR"
+      ]
+    }
+  },
+  {
+    "date": "2010-12-20",
+    "passed": true,
+    "official": {
+      "added": [
+        "AKAM",
+        "CTRP",
+        "DLTR",
+        "FFIV",
+        "MU",
+        "NFLX",
+        "WFMI"
+      ],
+      "removed": [
+        "CTAS",
+        "DISH",
+        "FWLT",
+        "HOLX",
+        "JBHT",
+        "LOGI",
+        "PDCO"
+      ],
+      "source": "https://ir.nasdaq.com/news-releases/news-release-details/annual-changes-nasdaq-100-index"
+    },
+    "candidate": {
+      "date": "2010-12-20",
+      "added": [
+        "AKAM",
+        "CTRP",
+        "DLTR",
+        "FFIV",
+        "MU",
+        "NFLX",
+        "WFMI"
+      ],
+      "removed": [
+        "CTAS",
+        "DISH",
+        "FWLT",
+        "HOLX",
+        "JBHT",
+        "LOGI",
+        "PDCO"
+      ]
+    }
+  },
+  {
+    "date": "2015-12-21",
+    "passed": true,
+    "official": {
+      "added": [
+        "CTRP",
+        "ENDP",
+        "EXPE",
+        "MXIM",
+        "NCLH",
+        "TMUS",
+        "ULTA"
+      ],
+      "removed": [
+        "CHRW",
+        "EXPD",
+        "GMCR",
+        "GRMN",
+        "SPLS",
+        "VIP",
+        "WYNN",
+        "LILA",
+        "LILAK"
+      ],
+      "source": "https://ir.nasdaq.com/news-releases/news-release-details/annual-changes-nasdaq-100-index-4"
+    },
+    "candidate": {
+      "date": "2015-12-21",
+      "added": [
+        "CTRP",
+        "ENDP",
+        "EXPE",
+        "MXIM",
+        "NCLH",
+        "TMUS",
+        "ULTA"
+      ],
+      "removed": [
+        "CHRW",
+        "EXPD",
+        "GMCR",
+        "GRMN",
+        "LILA",
+        "LILAK",
+        "SPLS",
+        "VIP",
+        "WYNN"
+      ]
+    }
+  },
+  {
+    "date": "2020-12-21",
+    "passed": true,
+    "official": {
+      "added": [
+        "AEP",
+        "MRVL",
+        "MTCH",
+        "OKTA",
+        "PTON",
+        "TEAM"
+      ],
+      "removed": [
+        "BMRN",
+        "CTXS",
+        "EXPE",
+        "LBTYA",
+        "LBTYK",
+        "TTWO",
+        "ULTA"
+      ],
+      "source": "https://ir.nasdaq.com/news-releases/news-release-details/annual-changes-nasdaq-100-index-9"
+    },
+    "candidate": {
+      "date": "2020-12-21",
+      "added": [
+        "AEP",
+        "MRVL",
+        "MTCH",
+        "OKTA",
+        "PTON",
+        "TEAM"
+      ],
+      "removed": [
+        "BMRN",
+        "CTXS",
+        "EXPE",
+        "LBTYA",
+        "LBTYK",
+        "TTWO",
+        "ULTA"
+      ]
+    }
+  },
+  {
+    "date": "2026-06-22",
+    "passed": true,
+    "official": {
+      "added": [
+        "ALAB",
+        "CRWV",
+        "NBIS",
+        "RKLB",
+        "TER"
+      ],
+      "removed": [
+        "CHTR",
+        "CTSH",
+        "INSM",
+        "VRSK",
+        "ZS"
+      ],
+      "source": "https://www.nasdaq.com/press-release/nasdaq-100-indexr-june-2026-quarterly-changes-2026-06-12"
+    },
+    "candidate": {
+      "date": "2026-06-22",
+      "added": [
+        "ALAB",
+        "CRWV",
+        "NBIS",
+        "RKLB",
+        "TER"
+      ],
+      "removed": [
+        "CHTR",
+        "CTSH",
+        "INSM",
+        "VRSK",
+        "ZS"
+      ]
+    }
+  },
+  {
+    "date": "2026-12-21",
+    "passed": true,
+    "official": {
+      "added": [
+        "ANT",
+        "GM",
+        "HLT",
+        "KMB",
+        "MDLN"
+      ],
+      "removed": [
+        "ALNY",
+        "CRWV",
+        "DXCM",
+        "MCHP",
+        "ODFL"
+      ],
+      "source": "https://www.nasdaq.com/press-release/nasdaq-announces-annual-reconstitution-nasdaq-100-indexr-2026-12-12"
+    },
+    "candidate": {
+      "date": "2026-12-21",
+      "added": [
+        "ANT",
+        "GM",
+        "HLT",
+        "KMB",
+        "MDLN"
+      ],
+      "removed": [
+        "ALNY",
+        "CRWV",
+        "DXCM",
+        "MCHP",
+        "ODFL"
+      ]
+    }
+  }
+]

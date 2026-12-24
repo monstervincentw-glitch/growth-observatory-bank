@@ -1,0 +1,53 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "symbol": "FAST",
+      "rows": 72,
+      "dated_rows": 68,
+      "min_lag_days": 2
+    },
+    {
+      "symbol": "PAYX",
+      "rows": 70,
+      "dated_rows": 66,
+      "min_lag_days": 2
+    },
+    {
+      "symbol": "GILD",
+      "rows": 71,
+      "dated_rows": 67,
+      "min_lag_days": 2
+    },
+    {
+      "symbol": "SBUX",
+      "rows": 72,
+      "dated_rows": 68,
+      "min_lag_days": 2
+    },
+    {
+      "symbol": "COST",
+      "rows": 70,
+      "dated_rows": 66,
+      "min_lag_days": 2
+    },
+    {
+      "symbol": "AMGN",
+      "rows": 71,
+      "dated_rows": 67,
+      "min_lag_days": 2
+    },
+    {
+      "symbol": "CMCSA",
+      "rows": 71,
+      "dated_rows": 67,
+      "min_lag_days": 2
+    },
+    {
+      "symbol": "PCAR",
+      "rows": 71,
+      "dated_rows": 63,
+      "min_lag_days": 2
+    }
+  ]
+}
