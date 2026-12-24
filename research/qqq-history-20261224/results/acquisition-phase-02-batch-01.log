@@ -1,0 +1,195 @@
+{
+  "status": "COMPLETE",
+  "limit": 8,
+  "requests": [
+    {
+      "provider": "Yahoo",
+      "kind": "price",
+      "symbol": "ISRG",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/ISRG?period1=1041379200&period2=1798070400&interval=1d&events=div%2Csplits",
+      "attempts": 1,
+      "status": "SUCCESS",
+      "sha256": "5e1583ac9645ad86a67cd40b3e705c6850680f9de60cdda597554bddd5f48c81",
+      "bytes": 656617,
+      "lineage_status": "RAW_CURRENT_ISSUER_NOT_VERIFIED_HISTORICAL_SECURITY"
+    },
+    {
+      "provider": "SEC",
+      "kind": "financial",
+      "symbol": "ISRG",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001035267.json",
+      "attempts": 1,
+      "status": "SUCCESS",
+      "sha256": "d578eb4badb770a0bc4d6c3108818e197c42f62ac62728431139f877f9108f0d",
+      "bytes": 4206424,
+      "lineage_status": "RAW_CURRENT_ISSUER_NOT_VERIFIED_HISTORICAL_SECURITY"
+    },
+    {
+      "provider": "Yahoo",
+      "kind": "price",
+      "symbol": "VRTX",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/VRTX?period1=1041379200&period2=1798070400&interval=1d&events=div%2Csplits",
+      "attempts": 1,
+      "status": "SUCCESS",
+      "sha256": "0bf591c2d0c817691257d3027ee4aff97bbf90048d2ae5b0dec38ea6ab5cf496",
+      "bytes": 639463,
+      "lineage_status": "RAW_CURRENT_ISSUER_NOT_VERIFIED_HISTORICAL_SECURITY"
+    },
+    {
+      "provider": "SEC",
+      "kind": "financial",
+      "symbol": "VRTX",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000875320.json",
+      "attempts": 1,
+      "status": "SUCCESS",
+      "sha256": "f945af214c4a738f8210c12cd72e3aeedd9257f77a8e0c060a23262ac1ae4e25",
+      "bytes": 3977670,
+      "lineage_status": "RAW_CURRENT_ISSUER_NOT_VERIFIED_HISTORICAL_SECURITY"
+    },
+    {
+      "provider": "Yahoo",
+      "kind": "price",
+      "symbol": "ROST",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/ROST?period1=1041379200&period2=1798070400&interval=1d&events=div%2Csplits",
+      "attempts": 1,
+      "status": "SUCCESS",
+      "sha256": "d0b746fbc3b3477e9cf2a15a266deac2d945769b4624407ec014e4201bca7603",
+      "bytes": 653933,
+      "lineage_status": "RAW_CURRENT_ISSUER_NOT_VERIFIED_HISTORICAL_SECURITY"
+    },
+    {
+      "provider": "SEC",
+      "kind": "financial",
+      "symbol": "ROST",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000745732.json",
+      "attempts": 1,
+      "status": "SUCCESS",
+      "sha256": "6310bb034c7b7b228799f757b5117d1e6a173af3ff6304b656e851f492ccfaf9",
+      "bytes": 3055271,
+      "lineage_status": "RAW_CURRENT_ISSUER_NOT_VERIFIED_HISTORICAL_SECURITY"
+    },
+    {
+      "provider": "Yahoo",
+      "kind": "price",
+      "symbol": "ADP",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/ADP?period1=1041379200&period2=1798070400&interval=1d&events=div%2Csplits",
+      "attempts": 1,
+      "status": "SUCCESS",
+      "sha256": "83ca0ccfdb67bb9a12189afab56a2da18e63ae3718fa3b6f311a9831264b0334",
+      "bytes": 664843,
+      "lineage_status": "RAW_CURRENT_ISSUER_NOT_VERIFIED_HISTORICAL_SECURITY"
+    },
+    {
+      "provider": "SEC",
+      "kind": "financial",
+      "symbol": "ADP",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000008670.json",
+      "attempts": 1,
+      "status": "SUCCESS",
+      "sha256": "07750ac1435f5c4569011de779d0c4e42bd293b9355eba6b28d62fac77c68a6d",
+      "bytes": 4946996,
+      "lineage_status": "RAW_CURRENT_ISSUER_NOT_VERIFIED_HISTORICAL_SECURITY"
+    },
+    {
+      "provider": "Yahoo",
+      "kind": "price",
+      "symbol": "ORLY",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/ORLY?period1=1041379200&period2=1798070400&interval=1d&events=div%2Csplits",
+      "attempts": 1,
+      "status": "SUCCESS",
+      "sha256": "32a16a67801c0191d3228397e9da764f6cfe8869b01ad755b5e8f572f2c53495",
+      "bytes": 670918,
+      "lineage_status": "RAW_CURRENT_ISSUER_NOT_VERIFIED_HISTORICAL_SECURITY"
+    },
+    {
+      "provider": "SEC",
+      "kind": "financial",
+      "symbol": "ORLY",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000898173.json",
+      "attempts": 1,
+      "status": "SUCCESS",
+      "sha256": "d8455ae8b64585f733c464df366495c4dd2a4ba99e323437a357fe1ce2e1e69e",
+      "bytes": 3063079,
+      "lineage_status": "RAW_CURRENT_ISSUER_NOT_VERIFIED_HISTORICAL_SECURITY"
+    },
+    {
+      "provider": "Yahoo",
+      "kind": "price",
+      "symbol": "NFLX",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/NFLX?period1=1041379200&period2=1798070400&interval=1d&events=div%2Csplits",
+      "attempts": 1,
+      "status": "SUCCESS",
+      "sha256": "c8eeb9ddfaa922ac3f61357e9dadad4b8fab7027a7ef194594fc351d3479065d",
+      "bytes": 682159,
+      "lineage_status": "RAW_CURRENT_ISSUER_NOT_VERIFIED_HISTORICAL_SECURITY"
+    },
+    {
+      "provider": "SEC",
+      "kind": "financial",
+      "symbol": "NFLX",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001065280.json",
+      "attempts": 1,
+      "status": "SUCCESS",
+      "sha256": "fd31bc147b36495f6912e063188aea71434077236f4e995268620b47fda99e61",
+      "bytes": 3648572,
+      "lineage_status": "RAW_CURRENT_ISSUER_NOT_VERIFIED_HISTORICAL_SECURITY"
+    },
+    {
+      "provider": "Yahoo",
+      "kind": "price",
+      "symbol": "CTAS",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/CTAS?period1=1041379200&period2=1798070400&interval=1d&events=div%2Csplits",
+      "attempts": 1,
+      "status": "SUCCESS",
+      "sha256": "1a84b395f621b761468d0b493ae7fd9e701168181be3ca5158cd7c085ee095c9",
+      "bytes": 653193,
+      "lineage_status": "RAW_CURRENT_ISSUER_NOT_VERIFIED_HISTORICAL_SECURITY"
+    },
+    {
+      "provider": "SEC",
+      "kind": "financial",
+      "symbol": "CTAS",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000723254.json",
+      "attempts": 1,
+      "status": "SUCCESS",
+      "sha256": "676c90f6d174ea10925855beffde187c19954cb8efec5116fafc7c309368b989",
+      "bytes": 3494822,
+      "lineage_status": "RAW_CURRENT_ISSUER_NOT_VERIFIED_HISTORICAL_SECURITY"
+    },
+    {
+      "provider": "Yahoo",
+      "kind": "price",
+      "symbol": "MDLZ",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/MDLZ?period1=1041379200&period2=1798070400&interval=1d&events=div%2Csplits",
+      "attempts": 1,
+      "status": "SUCCESS",
+      "sha256": "3568ee4e3d0ddcae2c5e03d054e439353a83d6197495b5147cf453cb21d7e6e7",
+      "bytes": 657844,
+      "lineage_status": "RAW_CURRENT_ISSUER_NOT_VERIFIED_HISTORICAL_SECURITY"
+    },
+    {
+      "provider": "SEC",
+      "kind": "financial",
+      "symbol": "MDLZ",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001103982.json",
+      "attempts": 1,
+      "status": "SUCCESS",
+      "sha256": "5b1da475f3941c1bd5d2c07d1909f0d73a3b83d06bd5546cb0541c0cadf53a4b",
+      "bytes": 4539310,
+      "lineage_status": "RAW_CURRENT_ISSUER_NOT_VERIFIED_HISTORICAL_SECURITY"
+    }
+  ],
+  "external_requests": 16,
+  "symbols": [
+    "ISRG",
+    "VRTX",
+    "ROST",
+    "ADP",
+    "ORLY",
+    "NFLX",
+    "CTAS",
+    "MDLZ"
+  ],
+  "blocked_providers": [],
+  "successes": 16
+}

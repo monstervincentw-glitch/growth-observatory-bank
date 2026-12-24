@@ -1,0 +1,610 @@
+{
+  "status": "RESOLVED",
+  "flagged_rows": 17,
+  "resolved_rows": 17,
+  "corrected_fields": 31,
+  "external_requests": 0,
+  "original_parsed_sha256": "d4ab5cde713555ebe5fad2231affb3c6adbae99a852320363b3c932f67ee7147",
+  "corrected_parsed_sha256": "b2e31b9ed1ab00efb8bba632111e94bcf7c7772338d78f4d8f95ac12134fb39b",
+  "no_future_filing_used": true,
+  "reconstructed_inputs_retained_official_values": true,
+  "scope": "17 flagged conflicts only; older unstructured financial extractions still need separate validation",
+  "rows": [
+    {
+      "symbol": "AAPL",
+      "accession": "0001193125-09-153165",
+      "period": "2009-06-27",
+      "source": "https://www.sec.gov/Archives/edgar/data/320193/000119312509153165/d10q.htm",
+      "source_facts_sha256": "75a78f918313f3336823517d6c34908d23dd07f07e90e625c61e705e3bb6d27b",
+      "status": "RESOLVED_BY_SAME_FILING_OFFICIAL_FACTS",
+      "changes": [
+        {
+          "column": "revenue",
+          "original_parsed_value": 8337000.0,
+          "corrected_value": 8337000000,
+          "start": "2009-03-29",
+          "end": "2009-06-27",
+          "filed": "2009-07-22",
+          "tag": "SalesRevenueNet",
+          "reason": "UNIT_SCALE_1000",
+          "alternate_range_matches": [],
+          "official_fact_already_retained_in_rebuilt_input": true
+        },
+        {
+          "column": "operating_income",
+          "original_parsed_value": 1672000.0,
+          "corrected_value": 1672000000,
+          "start": "2009-03-29",
+          "end": "2009-06-27",
+          "filed": "2009-07-22",
+          "tag": "OperatingIncomeLoss",
+          "reason": "UNIT_SCALE_1000",
+          "alternate_range_matches": [],
+          "official_fact_already_retained_in_rebuilt_input": true
+        },
+        {
+          "column": "revenue_ytd",
+          "original_parsed_value": 26667000.0,
+          "corrected_value": 26667000000,
+          "start": "2008-09-28",
+          "end": "2009-06-27",
+          "filed": "2009-07-22",
+          "tag": "SalesRevenueNet",
+          "reason": "UNIT_SCALE_1000",
+          "alternate_range_matches": [],
+          "official_fact_already_retained_in_rebuilt_input": true
+        },
+        {
+          "column": "operating_ytd",
+          "original_parsed_value": 5465000.0,
+          "corrected_value": 5465000000,
+          "start": "2008-09-28",
+          "end": "2009-06-27",
+          "filed": "2009-07-22",
+          "tag": "OperatingIncomeLoss",
+          "reason": "UNIT_SCALE_1000",
+          "alternate_range_matches": [],
+          "official_fact_already_retained_in_rebuilt_input": true
+        }
+      ]
+    },
+    {
+      "symbol": "AAPL",
+      "accession": "0001193125-09-214859",
+      "period": "2009-09-26",
+      "source": "https://www.sec.gov/Archives/edgar/data/320193/000119312509214859/d10k.htm",
+      "source_facts_sha256": "75a78f918313f3336823517d6c34908d23dd07f07e90e625c61e705e3bb6d27b",
+      "status": "RESOLVED_BY_SAME_FILING_OFFICIAL_FACTS",
+      "changes": [
+        {
+          "column": "revenue",
+          "original_parsed_value": 36537000.0,
+          "corrected_value": 36537000000,
+          "start": "2008-09-28",
+          "end": "2009-09-26",
+          "filed": "2009-10-27",
+          "tag": "SalesRevenueNet",
+          "reason": "UNIT_SCALE_1000",
+          "alternate_range_matches": [],
+          "official_fact_already_retained_in_rebuilt_input": true
+        },
+        {
+          "column": "operating_income",
+          "original_parsed_value": 7658000.0,
+          "corrected_value": 7658000000,
+          "start": "2008-09-28",
+          "end": "2009-09-26",
+          "filed": "2009-10-27",
+          "tag": "OperatingIncomeLoss",
+          "reason": "UNIT_SCALE_1000",
+          "alternate_range_matches": [],
+          "official_fact_already_retained_in_rebuilt_input": true
+        }
+      ]
+    },
+    {
+      "symbol": "AAPL",
+      "accession": "0001193125-10-012091",
+      "period": "2009-09-26",
+      "source": "https://www.sec.gov/Archives/edgar/data/320193/000119312510012091/d10ka.htm",
+      "source_facts_sha256": "75a78f918313f3336823517d6c34908d23dd07f07e90e625c61e705e3bb6d27b",
+      "status": "RESOLVED_BY_SAME_FILING_OFFICIAL_FACTS",
+      "changes": [
+        {
+          "column": "revenue",
+          "original_parsed_value": 42905000.0,
+          "corrected_value": 42905000000,
+          "start": "2008-09-28",
+          "end": "2009-09-26",
+          "filed": "2010-01-25",
+          "tag": "SalesRevenueNet",
+          "reason": "UNIT_SCALE_1000",
+          "alternate_range_matches": [],
+          "official_fact_already_retained_in_rebuilt_input": true
+        },
+        {
+          "column": "operating_income",
+          "original_parsed_value": 11740000.0,
+          "corrected_value": 11740000000,
+          "start": "2008-09-28",
+          "end": "2009-09-26",
+          "filed": "2010-01-25",
+          "tag": "OperatingIncomeLoss",
+          "reason": "UNIT_SCALE_1000",
+          "alternate_range_matches": [],
+          "official_fact_already_retained_in_rebuilt_input": true
+        }
+      ]
+    },
+    {
+      "symbol": "AAPL",
+      "accession": "0001193125-10-012085",
+      "period": "2009-12-26",
+      "source": "https://www.sec.gov/Archives/edgar/data/320193/000119312510012085/d10q.htm",
+      "source_facts_sha256": "75a78f918313f3336823517d6c34908d23dd07f07e90e625c61e705e3bb6d27b",
+      "status": "RESOLVED_BY_SAME_FILING_OFFICIAL_FACTS",
+      "changes": [
+        {
+          "column": "revenue",
+          "original_parsed_value": 15683000.0,
+          "corrected_value": 15683000000,
+          "start": "2009-09-27",
+          "end": "2009-12-26",
+          "filed": "2010-01-25",
+          "tag": "SalesRevenueNet",
+          "reason": "UNIT_SCALE_1000",
+          "alternate_range_matches": [],
+          "official_fact_already_retained_in_rebuilt_input": true
+        },
+        {
+          "column": "operating_income",
+          "original_parsed_value": 4725000.0,
+          "corrected_value": 4725000000,
+          "start": "2009-09-27",
+          "end": "2009-12-26",
+          "filed": "2010-01-25",
+          "tag": "OperatingIncomeLoss",
+          "reason": "UNIT_SCALE_1000",
+          "alternate_range_matches": [],
+          "official_fact_already_retained_in_rebuilt_input": true
+        }
+      ]
+    },
+    {
+      "symbol": "AAPL",
+      "accession": "0001193125-10-088957",
+      "period": "2010-03-27",
+      "source": "https://www.sec.gov/Archives/edgar/data/320193/000119312510088957/d10q.htm",
+      "source_facts_sha256": "75a78f918313f3336823517d6c34908d23dd07f07e90e625c61e705e3bb6d27b",
+      "status": "RESOLVED_BY_SAME_FILING_OFFICIAL_FACTS",
+      "changes": [
+        {
+          "column": "revenue",
+          "original_parsed_value": 13499000.0,
+          "corrected_value": 13499000000,
+          "start": "2009-12-27",
+          "end": "2010-03-27",
+          "filed": "2010-04-21",
+          "tag": "SalesRevenueNet",
+          "reason": "UNIT_SCALE_1000",
+          "alternate_range_matches": [],
+          "official_fact_already_retained_in_rebuilt_input": true
+        },
+        {
+          "column": "operating_income",
+          "original_parsed_value": 3979000.0,
+          "corrected_value": 3979000000,
+          "start": "2009-12-27",
+          "end": "2010-03-27",
+          "filed": "2010-04-21",
+          "tag": "OperatingIncomeLoss",
+          "reason": "UNIT_SCALE_1000",
+          "alternate_range_matches": [],
+          "official_fact_already_retained_in_rebuilt_input": true
+        },
+        {
+          "column": "revenue_ytd",
+          "original_parsed_value": 29182000.0,
+          "corrected_value": 29182000000,
+          "start": "2009-09-27",
+          "end": "2010-03-27",
+          "filed": "2010-04-21",
+          "tag": "SalesRevenueNet",
+          "reason": "UNIT_SCALE_1000",
+          "alternate_range_matches": [],
+          "official_fact_already_retained_in_rebuilt_input": true
+        },
+        {
+          "column": "operating_ytd",
+          "original_parsed_value": 8704000.0,
+          "corrected_value": 8704000000,
+          "start": "2009-09-27",
+          "end": "2010-03-27",
+          "filed": "2010-04-21",
+          "tag": "OperatingIncomeLoss",
+          "reason": "UNIT_SCALE_1000",
+          "alternate_range_matches": [],
+          "official_fact_already_retained_in_rebuilt_input": true
+        }
+      ]
+    },
+    {
+      "symbol": "AAPL",
+      "accession": "0001193125-10-162840",
+      "period": "2010-06-26",
+      "source": "https://www.sec.gov/Archives/edgar/data/320193/000119312510162840/d10q.htm",
+      "source_facts_sha256": "75a78f918313f3336823517d6c34908d23dd07f07e90e625c61e705e3bb6d27b",
+      "status": "RESOLVED_BY_SAME_FILING_OFFICIAL_FACTS",
+      "changes": [
+        {
+          "column": "revenue",
+          "original_parsed_value": 15700000.0,
+          "corrected_value": 15700000000,
+          "start": "2010-03-28",
+          "end": "2010-06-26",
+          "filed": "2010-07-21",
+          "tag": "SalesRevenueNet",
+          "reason": "UNIT_SCALE_1000",
+          "alternate_range_matches": [],
+          "official_fact_already_retained_in_rebuilt_input": true
+        },
+        {
+          "column": "operating_income",
+          "original_parsed_value": 4234000.0,
+          "corrected_value": 4234000000,
+          "start": "2010-03-28",
+          "end": "2010-06-26",
+          "filed": "2010-07-21",
+          "tag": "OperatingIncomeLoss",
+          "reason": "UNIT_SCALE_1000",
+          "alternate_range_matches": [],
+          "official_fact_already_retained_in_rebuilt_input": true
+        },
+        {
+          "column": "revenue_ytd",
+          "original_parsed_value": 44882000.0,
+          "corrected_value": 44882000000,
+          "start": "2009-09-27",
+          "end": "2010-06-26",
+          "filed": "2010-07-21",
+          "tag": "SalesRevenueNet",
+          "reason": "UNIT_SCALE_1000",
+          "alternate_range_matches": [],
+          "official_fact_already_retained_in_rebuilt_input": true
+        },
+        {
+          "column": "operating_ytd",
+          "original_parsed_value": 12938000.0,
+          "corrected_value": 12938000000,
+          "start": "2009-09-27",
+          "end": "2010-06-26",
+          "filed": "2010-07-21",
+          "tag": "OperatingIncomeLoss",
+          "reason": "UNIT_SCALE_1000",
+          "alternate_range_matches": [],
+          "official_fact_already_retained_in_rebuilt_input": true
+        }
+      ]
+    },
+    {
+      "symbol": "AAPL",
+      "accession": "0001193125-10-238044",
+      "period": "2010-09-25",
+      "source": "https://www.sec.gov/Archives/edgar/data/320193/000119312510238044/d10k.htm",
+      "source_facts_sha256": "75a78f918313f3336823517d6c34908d23dd07f07e90e625c61e705e3bb6d27b",
+      "status": "RESOLVED_BY_SAME_FILING_OFFICIAL_FACTS",
+      "changes": [
+        {
+          "column": "revenue",
+          "original_parsed_value": 65225000.0,
+          "corrected_value": 65225000000,
+          "start": "2009-09-27",
+          "end": "2010-09-25",
+          "filed": "2010-10-27",
+          "tag": "SalesRevenueNet",
+          "reason": "UNIT_SCALE_1000",
+          "alternate_range_matches": [],
+          "official_fact_already_retained_in_rebuilt_input": true
+        },
+        {
+          "column": "operating_income",
+          "original_parsed_value": 18385000.0,
+          "corrected_value": 18385000000,
+          "start": "2009-09-27",
+          "end": "2010-09-25",
+          "filed": "2010-10-27",
+          "tag": "OperatingIncomeLoss",
+          "reason": "UNIT_SCALE_1000",
+          "alternate_range_matches": [],
+          "official_fact_already_retained_in_rebuilt_input": true
+        }
+      ]
+    },
+    {
+      "symbol": "AAPL",
+      "accession": "0001193125-11-010144",
+      "period": "2010-12-25",
+      "source": "https://www.sec.gov/Archives/edgar/data/320193/000119312511010144/d10q.htm",
+      "source_facts_sha256": "75a78f918313f3336823517d6c34908d23dd07f07e90e625c61e705e3bb6d27b",
+      "status": "RESOLVED_BY_SAME_FILING_OFFICIAL_FACTS",
+      "changes": [
+        {
+          "column": "revenue",
+          "original_parsed_value": 26741000.0,
+          "corrected_value": 26741000000,
+          "start": "2010-09-26",
+          "end": "2010-12-25",
+          "filed": "2011-01-19",
+          "tag": "SalesRevenueNet",
+          "reason": "UNIT_SCALE_1000",
+          "alternate_range_matches": [],
+          "official_fact_already_retained_in_rebuilt_input": true
+        },
+        {
+          "column": "operating_income",
+          "original_parsed_value": 7827000.0,
+          "corrected_value": 7827000000,
+          "start": "2010-09-26",
+          "end": "2010-12-25",
+          "filed": "2011-01-19",
+          "tag": "OperatingIncomeLoss",
+          "reason": "UNIT_SCALE_1000",
+          "alternate_range_matches": [],
+          "official_fact_already_retained_in_rebuilt_input": true
+        }
+      ]
+    },
+    {
+      "symbol": "AMZN",
+      "accession": "0001193125-09-154174",
+      "period": "2009-06-30",
+      "source": "https://www.sec.gov/Archives/edgar/data/1018724/000119312509154174/d10q.htm",
+      "source_facts_sha256": "acddb7c0a6973a1fd08372de3b292298a34eae7f42a7eedc4bdebd3ac659c8fd",
+      "status": "RESOLVED_BY_SAME_FILING_OFFICIAL_FACTS",
+      "changes": [
+        {
+          "column": "cfo",
+          "original_parsed_value": 1878000000.0,
+          "corrected_value": -117000000,
+          "start": "2009-01-01",
+          "end": "2009-06-30",
+          "filed": "2009-07-24",
+          "tag": "NetCashProvidedByUsedInOperatingActivities",
+          "reason": "TRAILING_TWELVE_MONTHS_INSTEAD_OF_FISCAL_YTD",
+          "alternate_range_matches": [
+            {
+              "start": "2008-07-01",
+              "end": "2009-06-30",
+              "val": 1878000000
+            }
+          ],
+          "official_fact_already_retained_in_rebuilt_input": true
+        }
+      ]
+    },
+    {
+      "symbol": "AMZN",
+      "accession": "0001193125-09-212134",
+      "period": "2009-09-30",
+      "source": "https://www.sec.gov/Archives/edgar/data/1018724/000119312509212134/d10q.htm",
+      "source_facts_sha256": "acddb7c0a6973a1fd08372de3b292298a34eae7f42a7eedc4bdebd3ac659c8fd",
+      "status": "RESOLVED_BY_SAME_FILING_OFFICIAL_FACTS",
+      "changes": [
+        {
+          "column": "cfo",
+          "original_parsed_value": 2253000000.0,
+          "corrected_value": 682000000,
+          "start": "2009-01-01",
+          "end": "2009-09-30",
+          "filed": "2009-10-23",
+          "tag": "NetCashProvidedByUsedInOperatingActivities",
+          "reason": "TRAILING_TWELVE_MONTHS_INSTEAD_OF_FISCAL_YTD",
+          "alternate_range_matches": [
+            {
+              "start": "2008-10-01",
+              "end": "2009-09-30",
+              "val": 2253000000
+            }
+          ],
+          "official_fact_already_retained_in_rebuilt_input": true
+        }
+      ]
+    },
+    {
+      "symbol": "AMZN",
+      "accession": "0001193125-10-090367",
+      "period": "2010-03-31",
+      "source": "https://www.sec.gov/Archives/edgar/data/1018724/000119312510090367/d10q.htm",
+      "source_facts_sha256": "acddb7c0a6973a1fd08372de3b292298a34eae7f42a7eedc4bdebd3ac659c8fd",
+      "status": "RESOLVED_BY_SAME_FILING_OFFICIAL_FACTS",
+      "changes": [
+        {
+          "column": "cfo",
+          "original_parsed_value": 2780000000.0,
+          "corrected_value": -1098000000,
+          "start": "2010-01-01",
+          "end": "2010-03-31",
+          "filed": "2010-04-23",
+          "tag": "NetCashProvidedByUsedInOperatingActivities",
+          "reason": "TRAILING_TWELVE_MONTHS_INSTEAD_OF_FISCAL_YTD",
+          "alternate_range_matches": [
+            {
+              "start": "2009-04-01",
+              "end": "2010-03-31",
+              "val": 2780000000
+            }
+          ],
+          "official_fact_already_retained_in_rebuilt_input": true
+        }
+      ]
+    },
+    {
+      "symbol": "AMZN",
+      "accession": "0001193125-10-164083",
+      "period": "2010-06-30",
+      "source": "https://www.sec.gov/Archives/edgar/data/1018724/000119312510164083/d10q.htm",
+      "source_facts_sha256": "acddb7c0a6973a1fd08372de3b292298a34eae7f42a7eedc4bdebd3ac659c8fd",
+      "status": "RESOLVED_BY_SAME_FILING_OFFICIAL_FACTS",
+      "changes": [
+        {
+          "column": "cfo",
+          "original_parsed_value": 2561000000.0,
+          "corrected_value": -848000000,
+          "start": "2010-01-01",
+          "end": "2010-06-30",
+          "filed": "2010-07-23",
+          "tag": "NetCashProvidedByUsedInOperatingActivities",
+          "reason": "TRAILING_TWELVE_MONTHS_INSTEAD_OF_FISCAL_YTD",
+          "alternate_range_matches": [
+            {
+              "start": "2009-07-01",
+              "end": "2010-06-30",
+              "val": 2561000000
+            }
+          ],
+          "official_fact_already_retained_in_rebuilt_input": true
+        }
+      ]
+    },
+    {
+      "symbol": "AMZN",
+      "accession": "0001193125-10-233883",
+      "period": "2010-09-30",
+      "source": "https://www.sec.gov/Archives/edgar/data/1018724/000119312510233883/d10q.htm",
+      "source_facts_sha256": "acddb7c0a6973a1fd08372de3b292298a34eae7f42a7eedc4bdebd3ac659c8fd",
+      "status": "RESOLVED_BY_SAME_FILING_OFFICIAL_FACTS",
+      "changes": [
+        {
+          "column": "cfo",
+          "original_parsed_value": 2617000000.0,
+          "corrected_value": 7000000,
+          "start": "2010-01-01",
+          "end": "2010-09-30",
+          "filed": "2010-10-22",
+          "tag": "NetCashProvidedByUsedInOperatingActivities",
+          "reason": "TRAILING_TWELVE_MONTHS_INSTEAD_OF_FISCAL_YTD",
+          "alternate_range_matches": [
+            {
+              "start": "2009-10-01",
+              "end": "2010-09-30",
+              "val": 2617000000
+            }
+          ],
+          "official_fact_already_retained_in_rebuilt_input": true
+        }
+      ]
+    },
+    {
+      "symbol": "SWKS",
+      "accession": "0000950123-11-010342",
+      "period": "2010-12-31",
+      "source": "https://www.sec.gov/Archives/edgar/data/4127/000095012311010342/a57989e10vq.htm",
+      "source_facts_sha256": "fe97017d523d23be63ebcc6d002d596ff7e1e00e89944976731ca27b8303c1b8",
+      "status": "RESOLVED_BY_SAME_FILING_OFFICIAL_FACTS",
+      "changes": [
+        {
+          "column": "cfo",
+          "original_parsed_value": 53012000.0,
+          "corrected_value": 64822000,
+          "start": "2010-10-02",
+          "end": "2010-12-31",
+          "filed": "2011-02-08",
+          "tag": "NetCashProvidedByUsedInOperatingActivities",
+          "reason": "COMPARATIVE_PERIOD_COLUMN",
+          "alternate_range_matches": [
+            {
+              "start": "2009-10-03",
+              "end": "2010-01-01",
+              "val": 53012000
+            }
+          ],
+          "official_fact_already_retained_in_rebuilt_input": true
+        }
+      ]
+    },
+    {
+      "symbol": "GEN",
+      "accession": "0000950123-11-008364",
+      "period": "2010-12-31",
+      "source": "https://www.sec.gov/Archives/edgar/data/849399/000095012311008364/f58002e10vq.htm",
+      "source_facts_sha256": "55d27dd6328ee1bd8fabb9ced2458578d0a4628c285e26961348ac8c6bd4f335",
+      "status": "RESOLVED_BY_SAME_FILING_OFFICIAL_FACTS",
+      "changes": [
+        {
+          "column": "cfo",
+          "original_parsed_value": 990000000.0,
+          "corrected_value": 1105000000,
+          "start": "2010-04-03",
+          "end": "2010-12-31",
+          "filed": "2011-02-02",
+          "tag": "NetCashProvidedByUsedInOperatingActivities",
+          "reason": "COMPARATIVE_PERIOD_COLUMN",
+          "alternate_range_matches": [
+            {
+              "start": "2009-04-04",
+              "end": "2010-01-01",
+              "val": 990000000
+            }
+          ],
+          "official_fact_already_retained_in_rebuilt_input": true
+        }
+      ]
+    },
+    {
+      "symbol": "WDC",
+      "accession": "0000950123-11-006257",
+      "period": "2010-12-31",
+      "source": "https://www.sec.gov/Archives/edgar/data/106040/000095012311006257/c10546e10vq.htm",
+      "source_facts_sha256": "40160bdeb0eac939896bcb6a9f79b436fc467c41b473c17ef673e26fdccb80e7",
+      "status": "RESOLVED_BY_SAME_FILING_OFFICIAL_FACTS",
+      "changes": [
+        {
+          "column": "cfo",
+          "original_parsed_value": 991000000.0,
+          "corrected_value": 895000000,
+          "start": "2010-07-03",
+          "end": "2010-12-31",
+          "filed": "2011-01-28",
+          "tag": "NetCashProvidedByUsedInOperatingActivities",
+          "reason": "COMPARATIVE_PERIOD_COLUMN",
+          "alternate_range_matches": [
+            {
+              "start": "2009-07-04",
+              "end": "2010-01-01",
+              "val": 991000000
+            }
+          ],
+          "official_fact_already_retained_in_rebuilt_input": true
+        }
+      ]
+    },
+    {
+      "symbol": "STX",
+      "accession": "0001104659-11-004841",
+      "period": "2010-12-31",
+      "source": "https://www.sec.gov/Archives/edgar/data/1137789/000110465911004841/a10-22774_110q.htm",
+      "source_facts_sha256": "427554dd43058a9b743b8cfabff1e59f481448c3bd99927b100a87c403955829",
+      "status": "RESOLVED_BY_SAME_FILING_OFFICIAL_FACTS",
+      "changes": [
+        {
+          "column": "cfo",
+          "original_parsed_value": 1031000000.0,
+          "corrected_value": 752000000,
+          "start": "2010-07-03",
+          "end": "2010-12-31",
+          "filed": "2011-02-03",
+          "tag": "NetCashProvidedByUsedInOperatingActivities",
+          "reason": "COMPARATIVE_PERIOD_COLUMN",
+          "alternate_range_matches": [
+            {
+              "start": "2009-07-04",
+              "end": "2010-01-01",
+              "val": 1031000000
+            }
+          ],
+          "official_fact_already_retained_in_rebuilt_input": true
+        }
+      ]
+    }
+  ]
+}

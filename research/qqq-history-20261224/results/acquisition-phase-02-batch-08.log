@@ -1,0 +1,10 @@
+{
+  "status": "COMPLETE",
+  "limit": 4,
+  "requests": [],
+  "external_requests": 0,
+  "request_budget": 9,
+  "symbols": [],
+  "blocked_providers": [],
+  "successes": 0
+}

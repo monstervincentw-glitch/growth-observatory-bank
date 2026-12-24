@@ -122,11 +122,13 @@ for p in sorted(INPUTS.rglob('financial_events/*.csv')):
     symbol=p.stem
     df=pd.read_csv(p)
     if 'effective_date' not in df:continue
-    fields=['revenue_growth','quarterly_growth','operating_margin','cfo_margin','shares','revenue_ttm']
+    fields=['revenue_growth','quarterly_growth','operating_margin','cfo_margin','shares','revenue_ttm',
+            'max_input_filed','latest_period']
     good=df.financial_status.eq('ok') & df.reindex(columns=fields).notna().all(axis=1)
     accepted=df.loc[good].copy()
     # Availability follows the archived effective day and the latest input filing.
-    accepted=accepted[pd.to_datetime(accepted.max_input_filed).le(pd.to_datetime(accepted.effective_date))]
+    if len(accepted):
+        accepted=accepted[pd.to_datetime(accepted.max_input_filed).le(pd.to_datetime(accepted.effective_date))]
     if len(accepted):financial_frames.setdefault(symbol,[]).append(accepted)
     financial_records.append({'symbol':symbol,'path':str(p.relative_to(INPUTS)),
            'rows':len(df),'complete_rows':len(accepted),
@@ -194,7 +196,14 @@ if rebuild_path.exists():
     rebuilt=json.loads(rebuild_path.read_text())
     summary['offline_financial_rebuild']={k:rebuilt[k] for k in (
         'status','symbols','event_rows','complete_event_rows','validation_status','conflict_rows')}
-    if rebuilt.get('conflict_rows',0):
+    resolution_path=OUT/'early-rebuild-resolution-check.json'
+    if resolution_path.exists():
+        resolution=json.loads(resolution_path.read_text())
+        summary['early_financial_conflict_resolution']=resolution
+        if resolution.get('remaining_cross_check_conflicts',0):
+            summary['blockers'].append('Archived financial extraction conflicts remain')
+        summary['blockers'].append('Unstructured early filing extractions outside the 17 flagged rows need separate validation')
+    elif rebuilt.get('conflict_rows',0):
         summary['blockers'].append('17 archived financial extraction versus official fact conflicts require review')
     summary['blockers'].append('Archived +2-day filing clock is not yet reconciled to current announcement-time three-report rules')
     write('preflight-run.json',summary)

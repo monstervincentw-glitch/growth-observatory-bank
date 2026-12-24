@@ -1,0 +1,1974 @@
+{
+  "status": "REVIEW_REQUIRED",
+  "current_identifiers_are_not_historical_identity_proof": true,
+  "episodes": {
+    "AAPL": [
+      {
+        "start": "2006-01-01",
+        "end_exclusive": "2027-01-01"
+      }
+    ],
+    "ADBE": [
+      {
+        "start": "2006-01-01",
+        "end_exclusive": "2027-01-01"
+      }
+    ],
+    "ADSK": [
+      {
+        "start": "2006-01-01",
+        "end_exclusive": "2027-01-01"
+      }
+    ],
+    "ALTR": [
+      {
+        "start": "2006-01-01",
+        "end_exclusive": "2015-10-07"
+      }
+    ],
+    "AMAT": [
+      {
+        "start": "2006-01-01",
+        "end_exclusive": "2027-01-01"
+      }
+    ],
+    "AMGN": [
+      {
+        "start": "2006-01-01",
+        "end_exclusive": "2027-01-01"
+      }
+    ],
+    "AMZN": [
+      {
+        "start": "2006-01-01",
+        "end_exclusive": "2027-01-01"
+      }
+    ],
+    "APCC": [
+      {
+        "start": "2006-01-01",
+        "end_exclusive": "2007-02-14"
+      }
+    ],
+    "APOL": [
+      {
+        "start": "2006-01-01",
+        "end_exclusive": "2012-12-24"
+      }
+    ],
+    "ATVI": [
+      {
+        "start": "2006-01-01",
+        "end_exclusive": "2023-07-17"
+      }
+    ],
+    "ATYT": [
+      {
+        "start": "2006-01-01",
+        "end_exclusive": "2006-10-24"
+      }
+    ],
+    "BBBY": [
+      {
+        "start": "2006-01-01",
+        "end_exclusive": "2016-12-19"
+      }
+    ],
+    "BEAS": [
+      {
+        "start": "2006-01-01",
+        "end_exclusive": "2008-04-30"
+      }
+    ],
+    "BIIB": [
+      {
+        "start": "2006-01-01",
+        "end_exclusive": "2025-12-22"
+      }
+    ],
+    "BMET": [
+      {
+        "start": "2006-01-01",
+        "end_exclusive": "2007-07-12"
+      }
+    ],
+    "BRCM": [
+      {
+        "start": "2006-01-01",
+        "end_exclusive": "2015-11-11"
+      }
+    ],
+    "CDNS": [
+      {
+        "start": "2006-01-01",
+        "end_exclusive": "2008-12-22"
+      },
+      {
+        "start": "2017-12-18",
+        "end_exclusive": "2027-01-01"
+      }
+    ],
+    "CDWC": [
+      {
+        "start": "2006-01-01",
+        "end_exclusive": "2007-10-08"
+      }
+    ],
+    "CELG": [
+      {
+        "start": "2006-01-01",
+        "end_exclusive": "2019-11-21"
+      }
+    ],
+    "CHIR": [
+      {
+        "start": "2006-01-01",
+        "end_exclusive": "2006-04-20"
+      }
+    ],
+    "CHKP": [
+      {
+        "start": "2006-01-01",
+        "end_exclusive": "2021-12-20"
+      }
+    ],
+    "CHRW": [
+      {
+        "start": "2006-01-01",
+        "end_exclusive": "2015-12-21"
+      }
+    ],
+    "CKFR": [
+      {
+        "start": "2006-01-01",
+        "end_exclusive": "2007-12-04"
+      }
+    ],
+    "CMCSA": [
+      {
+        "start": "2006-01-01",
+        "end_exclusive": "2027-01-01"
+      }
+    ],
+    "CMVT": [
+      {
+        "start": "2006-01-01",
+        "end_exclusive": "2007-02-01"
+      }
+    ],
+    "COST": [
+      {
+        "start": "2006-01-01",
+        "end_exclusive": "2027-01-01"
+      }
+    ],
+    "CSCO": [
+      {
+        "start": "2006-01-01",
+        "end_exclusive": "2027-01-01"
+      }
+    ],
+    "CTAS": [
+      {
+        "start": "2006-01-01",
+        "end_exclusive": "2010-12-20"
+      },
+      {
+        "start": "2016-12-19",
+        "end_exclusive": "2027-01-01"
+      }
+    ],
+    "CTSH": [
+      {
+        "start": "2006-01-01",
+        "end_exclusive": "2026-06-22"
+      }
+    ],
+    "CTXS": [
+      {
+        "start": "2006-01-01",
+        "end_exclusive": "2020-12-21"
+      }
+    ],
+    "DELL": [
+      {
+        "start": "2006-01-01",
+        "end_exclusive": "2013-10-29"
+      }
+    ],
+    "DISCA": [
+      {
+        "start": "2006-01-01",
+        "end_exclusive": "2008-12-22"
+      },
+      {
+        "start": "2012-12-24",
+        "end_exclusive": "2017-12-18"
+      }
+    ],
+    "DISH": [
+      {
+        "start": "2006-01-01",
+        "end_exclusive": "2010-12-20"
+      },
+      {
+        "start": "2013-12-23",
+        "end_exclusive": "2018-07-23"
+      }
+    ],
+    "EBAY": [
+      {
+        "start": "2006-01-01",
+        "end_exclusive": "2023-12-18"
+      }
+    ],
+    "ERICY": [
+      {
+        "start": "2006-01-01",
+        "end_exclusive": "2006-08-24"
+      }
+    ],
+    "ERTS": [
+      {
+        "start": "2006-01-01",
+        "end_exclusive": "2011-12-20"
+      }
+    ],
+    "ESRX": [
+      {
+        "start": "2006-01-01",
+        "end_exclusive": "2018-12-24"
+      }
+    ],
+    "EXPD": [
+      {
+        "start": "2006-01-01",
+        "end_exclusive": "2015-12-21"
+      }
+    ],
+    "EXPE": [
+      {
+        "start": "2006-01-01",
+        "end_exclusive": "2014-12-22"
+      },
+      {
+        "start": "2015-12-21",
+        "end_exclusive": "2020-12-21"
+      }
+    ],
+    "FAST": [
+      {
+        "start": "2006-01-01",
+        "end_exclusive": "2027-01-01"
+      }
+    ],
+    "FISV": [
+      {
+        "start": "2006-01-01",
+        "end_exclusive": "2023-06-07"
+      }
+    ],
+    "FLEX": [
+      {
+        "start": "2006-01-01",
+        "end_exclusive": "2012-12-24"
+      }
+    ],
+    "GENZ": [
+      {
+        "start": "2006-01-01",
+        "end_exclusive": "2011-04-04"
+      }
+    ],
+    "GILD": [
+      {
+        "start": "2006-01-01",
+        "end_exclusive": "2027-01-01"
+      }
+    ],
+    "GOOG": [
+      {
+        "start": "2006-01-01",
+        "end_exclusive": "2027-01-01"
+      }
+    ],
+    "GRMN": [
+      {
+        "start": "2006-01-01",
+        "end_exclusive": "2015-12-21"
+      }
+    ],
+    "IACI": [
+      {
+        "start": "2006-01-01",
+        "end_exclusive": "2009-12-21"
+      }
+    ],
+    "INTC": [
+      {
+        "start": "2006-01-01",
+        "end_exclusive": "2027-01-01"
+      }
+    ],
+    "INTU": [
+      {
+        "start": "2006-01-01",
+        "end_exclusive": "2027-01-01"
+      }
+    ],
+    "JDSU": [
+      {
+        "start": "2006-01-01",
+        "end_exclusive": "2006-12-18"
+      }
+    ],
+    "JNPR": [
+      {
+        "start": "2006-01-01",
+        "end_exclusive": "2009-10-29"
+      }
+    ],
+    "KLAC": [
+      {
+        "start": "2006-01-01",
+        "end_exclusive": "2016-02-22"
+      },
+      {
+        "start": "2016-12-19",
+        "end_exclusive": "2027-01-01"
+      }
+    ],
+    "LAMR": [
+      {
+        "start": "2006-01-01",
+        "end_exclusive": "2008-12-22"
+      }
+    ],
+    "LBTYA": [
+      {
+        "start": "2006-01-01",
+        "end_exclusive": "2009-12-21"
+      },
+      {
+        "start": "2012-12-24",
+        "end_exclusive": "2020-12-21"
+      }
+    ],
+    "LLTC": [
+      {
+        "start": "2006-01-01",
+        "end_exclusive": "2016-10-19"
+      }
+    ],
+    "LNCR": [
+      {
+        "start": "2006-01-01",
+        "end_exclusive": "2006-12-18"
+      }
+    ],
+    "LRCX": [
+      {
+        "start": "2006-01-01",
+        "end_exclusive": "2012-12-24"
+      },
+      {
+        "start": "2014-12-22",
+        "end_exclusive": "2027-01-01"
+      }
+    ],
+    "MCHP": [
+      {
+        "start": "2006-01-01",
+        "end_exclusive": "2013-12-23"
+      },
+      {
+        "start": "2016-07-18",
+        "end_exclusive": "2026-12-21"
+      }
+    ],
+    "MCIP": [
+      {
+        "start": "2006-01-01",
+        "end_exclusive": "2006-01-09"
+      }
+    ],
+    "MEDI": [
+      {
+        "start": "2006-01-01",
+        "end_exclusive": "2007-06-01"
+      }
+    ],
+    "MERQ": [
+      {
+        "start": "2006-01-01",
+        "end_exclusive": "2006-01-04"
+      }
+    ],
+    "MNST": [
+      {
+        "start": "2006-01-01",
+        "end_exclusive": "2008-11-10"
+      },
+      {
+        "start": "2012-01-09",
+        "end_exclusive": "2027-01-01"
+      }
+    ],
+    "MRVL": [
+      {
+        "start": "2006-01-01",
+        "end_exclusive": "2012-12-24"
+      },
+      {
+        "start": "2020-12-21",
+        "end_exclusive": "2027-01-01"
+      }
+    ],
+    "MSFT": [
+      {
+        "start": "2006-01-01",
+        "end_exclusive": "2027-01-01"
+      }
+    ],
+    "MXIM": [
+      {
+        "start": "2006-01-01",
+        "end_exclusive": "2007-10-02"
+      },
+      {
+        "start": "2008-12-22",
+        "end_exclusive": "2014-12-22"
+      },
+      {
+        "start": "2015-12-21",
+        "end_exclusive": "2021-08-26"
+      }
+    ],
+    "NIHD": [
+      {
+        "start": "2006-01-01",
+        "end_exclusive": "2011-12-19"
+      }
+    ],
+    "NTAP": [
+      {
+        "start": "2006-01-01",
+        "end_exclusive": "2016-12-19"
+      },
+      {
+        "start": "2018-12-24",
+        "end_exclusive": "2020-08-24"
+      }
+    ],
+    "NTLI": [
+      {
+        "start": "2006-01-01",
+        "end_exclusive": "2007-02-08"
+      }
+    ],
+    "NVDA": [
+      {
+        "start": "2006-01-01",
+        "end_exclusive": "2027-01-01"
+      }
+    ],
+    "ORCL": [
+      {
+        "start": "2006-01-01",
+        "end_exclusive": "2013-07-15"
+      }
+    ],
+    "PAYX": [
+      {
+        "start": "2006-01-01",
+        "end_exclusive": "2027-01-01"
+      }
+    ],
+    "PCAR": [
+      {
+        "start": "2006-01-01",
+        "end_exclusive": "2027-01-01"
+      }
+    ],
+    "PDCO": [
+      {
+        "start": "2006-01-01",
+        "end_exclusive": "2010-12-20"
+      }
+    ],
+    "PETM": [
+      {
+        "start": "2006-01-01",
+        "end_exclusive": "2008-12-22"
+      }
+    ],
+    "PIXR": [
+      {
+        "start": "2006-01-01",
+        "end_exclusive": "2006-05-08"
+      }
+    ],
+    "PTEN": [
+      {
+        "start": "2006-01-01",
+        "end_exclusive": "2007-12-24"
+      }
+    ],
+    "QCOM": [
+      {
+        "start": "2006-01-01",
+        "end_exclusive": "2027-01-01"
+      }
+    ],
+    "RHAT": [
+      {
+        "start": "2006-01-01",
+        "end_exclusive": "2006-12-12"
+      }
+    ],
+    "RIMM": [
+      {
+        "start": "2006-01-01",
+        "end_exclusive": "2012-12-24"
+      }
+    ],
+    "ROST": [
+      {
+        "start": "2006-01-01",
+        "end_exclusive": "2007-12-24"
+      },
+      {
+        "start": "2008-12-22",
+        "end_exclusive": "2027-01-01"
+      }
+    ],
+    "SBUX": [
+      {
+        "start": "2006-01-01",
+        "end_exclusive": "2027-01-01"
+      }
+    ],
+    "SEBL": [
+      {
+        "start": "2006-01-01",
+        "end_exclusive": "2006-02-01"
+      }
+    ],
+    "SEPR": [
+      {
+        "start": "2006-01-01",
+        "end_exclusive": "2007-12-24"
+      }
+    ],
+    "SHLD": [
+      {
+        "start": "2006-01-01",
+        "end_exclusive": "2013-12-23"
+      }
+    ],
+    "SIAL": [
+      {
+        "start": "2006-01-01",
+        "end_exclusive": "2015-08-03"
+      }
+    ],
+    "SIRI": [
+      {
+        "start": "2006-01-01",
+        "end_exclusive": "2008-12-22"
+      },
+      {
+        "start": "2011-07-15",
+        "end_exclusive": "2024-06-24"
+      }
+    ],
+    "SNDK": [
+      {
+        "start": "2006-01-01",
+        "end_exclusive": "2008-12-22"
+      },
+      {
+        "start": "2009-12-21",
+        "end_exclusive": "2016-03-16"
+      },
+      {
+        "start": "2026-04-20",
+        "end_exclusive": "2027-01-01"
+      }
+    ],
+    "SPLS": [
+      {
+        "start": "2006-01-01",
+        "end_exclusive": "2015-12-21"
+      }
+    ],
+    "SUNW": [
+      {
+        "start": "2006-01-01",
+        "end_exclusive": "2007-08-27"
+      }
+    ],
+    "SYMC": [
+      {
+        "start": "2006-01-01",
+        "end_exclusive": "2019-11-05"
+      }
+    ],
+    "TEVA": [
+      {
+        "start": "2006-01-01",
+        "end_exclusive": "2012-05-30"
+      }
+    ],
+    "TLAB": [
+      {
+        "start": "2006-01-01",
+        "end_exclusive": "2008-05-19"
+      }
+    ],
+    "URBN": [
+      {
+        "start": "2006-01-01",
+        "end_exclusive": "2006-12-18"
+      },
+      {
+        "start": "2008-12-22",
+        "end_exclusive": "2011-12-19"
+      }
+    ],
+    "VRSN": [
+      {
+        "start": "2006-01-01",
+        "end_exclusive": "2012-12-24"
+      },
+      {
+        "start": "2018-12-24",
+        "end_exclusive": "2022-12-19"
+      }
+    ],
+    "WFMI": [
+      {
+        "start": "2006-01-01",
+        "end_exclusive": "2008-12-22"
+      },
+      {
+        "start": "2010-12-20",
+        "end_exclusive": "2011-05-06"
+      }
+    ],
+    "WYNN": [
+      {
+        "start": "2006-01-01",
+        "end_exclusive": "2015-12-21"
+      },
+      {
+        "start": "2017-04-24",
+        "end_exclusive": "2019-12-23"
+      }
+    ],
+    "XLNX": [
+      {
+        "start": "2006-01-01",
+        "end_exclusive": "2022-02-22"
+      }
+    ],
+    "XMSR": [
+      {
+        "start": "2006-01-01",
+        "end_exclusive": "2007-12-24"
+      }
+    ],
+    "XRAY": [
+      {
+        "start": "2006-01-01",
+        "end_exclusive": "2013-12-23"
+      },
+      {
+        "start": "2016-06-20",
+        "end_exclusive": "2018-11-19"
+      }
+    ],
+    "YHOO": [
+      {
+        "start": "2006-01-01",
+        "end_exclusive": "2017-06-19"
+      }
+    ],
+    "JOYG": [
+      {
+        "start": "2006-01-04",
+        "end_exclusive": "2011-12-06"
+      }
+    ],
+    "AMLN": [
+      {
+        "start": "2006-01-09",
+        "end_exclusive": "2008-12-22"
+      }
+    ],
+    "ISRG": [
+      {
+        "start": "2006-02-01",
+        "end_exclusive": "2027-01-01"
+      }
+    ],
+    "AKAM": [
+      {
+        "start": "2006-04-20",
+        "end_exclusive": "2009-12-21"
+      },
+      {
+        "start": "2010-12-20",
+        "end_exclusive": "2017-12-18"
+      }
+    ],
+    "MICC": [
+      {
+        "start": "2006-05-08",
+        "end_exclusive": "2011-05-27"
+      }
+    ],
+    "ERIC": [
+      {
+        "start": "2006-08-24",
+        "end_exclusive": "2007-12-24"
+      }
+    ],
+    "LINTA": [
+      {
+        "start": "2006-10-24",
+        "end_exclusive": "2014-10-07"
+      }
+    ],
+    "AEOS": [
+      {
+        "start": "2006-12-12",
+        "end_exclusive": "2007-03-08"
+      }
+    ],
+    "INFY": [
+      {
+        "start": "2006-12-18",
+        "end_exclusive": "2012-12-12"
+      }
+    ],
+    "LVLT": [
+      {
+        "start": "2006-12-18",
+        "end_exclusive": "2008-12-22"
+      }
+    ],
+    "VRTX": [
+      {
+        "start": "2006-12-18",
+        "end_exclusive": "2027-01-01"
+      }
+    ],
+    "LOGI": [
+      {
+        "start": "2007-02-01",
+        "end_exclusive": "2010-12-20"
+      }
+    ],
+    "VMED": [
+      {
+        "start": "2007-02-08",
+        "end_exclusive": "2008-12-22"
+      },
+      {
+        "start": "2009-12-21",
+        "end_exclusive": "2013-06-05"
+      }
+    ],
+    "RYAAY": [
+      {
+        "start": "2007-02-14",
+        "end_exclusive": "2009-12-21"
+      }
+    ],
+    "UAUA": [
+      {
+        "start": "2007-03-08",
+        "end_exclusive": "2008-07-21"
+      }
+    ],
+    "CEPH": [
+      {
+        "start": "2007-06-01",
+        "end_exclusive": "2011-07-15"
+      }
+    ],
+    "FWLT": [
+      {
+        "start": "2007-07-12",
+        "end_exclusive": "2010-12-20"
+      }
+    ],
+    "JAVA": [
+      {
+        "start": "2007-08-27",
+        "end_exclusive": "2009-07-17"
+      }
+    ],
+    "HSIC": [
+      {
+        "start": "2007-10-02",
+        "end_exclusive": "2019-12-23"
+      }
+    ],
+    "LEAP": [
+      {
+        "start": "2007-10-08",
+        "end_exclusive": "2008-12-22"
+      }
+    ],
+    "BIDU": [
+      {
+        "start": "2007-12-04",
+        "end_exclusive": "2022-12-19"
+      }
+    ],
+    "FMCN": [
+      {
+        "start": "2007-12-24",
+        "end_exclusive": "2009-01-20"
+      }
+    ],
+    "HANS": [
+      {
+        "start": "2007-12-24",
+        "end_exclusive": "2009-12-21"
+      },
+      {
+        "start": "2011-12-19",
+        "end_exclusive": "2012-01-09"
+      }
+    ],
+    "HOLX": [
+      {
+        "start": "2007-12-24",
+        "end_exclusive": "2010-12-20"
+      },
+      {
+        "start": "2016-12-19",
+        "end_exclusive": "2018-12-24"
+      }
+    ],
+    "SRCL": [
+      {
+        "start": "2007-12-24",
+        "end_exclusive": "2016-12-19"
+      }
+    ],
+    "STLD": [
+      {
+        "start": "2007-12-24",
+        "end_exclusive": "2009-12-21"
+      }
+    ],
+    "DTV": [
+      {
+        "start": "2008-04-30",
+        "end_exclusive": "2015-07-27"
+      }
+    ],
+    "CA": [
+      {
+        "start": "2008-05-19",
+        "end_exclusive": "2018-11-05"
+      }
+    ],
+    "FLIR": [
+      {
+        "start": "2008-07-21",
+        "end_exclusive": "2011-12-19"
+      }
+    ],
+    "STX": [
+      {
+        "start": "2008-11-10",
+        "end_exclusive": "2018-12-24"
+      },
+      {
+        "start": "2025-12-22",
+        "end_exclusive": "2027-01-01"
+      }
+    ],
+    "ADP": [
+      {
+        "start": "2008-12-22",
+        "end_exclusive": "2027-01-01"
+      }
+    ],
+    "FSLR": [
+      {
+        "start": "2008-12-22",
+        "end_exclusive": "2012-04-23"
+      }
+    ],
+    "ILMN": [
+      {
+        "start": "2008-12-22",
+        "end_exclusive": "2011-12-19"
+      },
+      {
+        "start": "2013-12-23",
+        "end_exclusive": "2024-12-23"
+      }
+    ],
+    "JBHT": [
+      {
+        "start": "2008-12-22",
+        "end_exclusive": "2010-12-20"
+      },
+      {
+        "start": "2017-02-07",
+        "end_exclusive": "2019-12-23"
+      }
+    ],
+    "LIFE": [
+      {
+        "start": "2008-12-22",
+        "end_exclusive": "2013-08-22"
+      }
+    ],
+    "ORLY": [
+      {
+        "start": "2008-12-22",
+        "end_exclusive": "2027-01-01"
+      }
+    ],
+    "PPDI": [
+      {
+        "start": "2008-12-22",
+        "end_exclusive": "2009-12-21"
+      }
+    ],
+    "WCRX": [
+      {
+        "start": "2008-12-22",
+        "end_exclusive": "2012-12-24"
+      }
+    ],
+    "NWSA": [
+      {
+        "start": "2009-01-20",
+        "end_exclusive": "2013-07-01"
+      }
+    ],
+    "CERN": [
+      {
+        "start": "2009-07-17",
+        "end_exclusive": "2021-12-20"
+      }
+    ],
+    "PCLN": [
+      {
+        "start": "2009-10-29",
+        "end_exclusive": "2018-02-27"
+      }
+    ],
+    "BMC": [
+      {
+        "start": "2009-12-21",
+        "end_exclusive": "2013-07-25"
+      }
+    ],
+    "MAT": [
+      {
+        "start": "2009-12-21",
+        "end_exclusive": "2017-10-23"
+      }
+    ],
+    "MYL": [
+      {
+        "start": "2009-12-21",
+        "end_exclusive": "2019-12-23"
+      }
+    ],
+    "QGEN": [
+      {
+        "start": "2009-12-21",
+        "end_exclusive": "2011-12-19"
+      }
+    ],
+    "VOD": [
+      {
+        "start": "2009-12-21",
+        "end_exclusive": "2018-12-24"
+      }
+    ],
+    "CTRP": [
+      {
+        "start": "2010-12-20",
+        "end_exclusive": "2012-07-23"
+      },
+      {
+        "start": "2015-12-21",
+        "end_exclusive": "2019-11-05"
+      }
+    ],
+    "DLTR": [
+      {
+        "start": "2010-12-20",
+        "end_exclusive": "2024-11-18"
+      }
+    ],
+    "FFIV": [
+      {
+        "start": "2010-12-20",
+        "end_exclusive": "2014-12-22"
+      }
+    ],
+    "MU": [
+      {
+        "start": "2010-12-20",
+        "end_exclusive": "2027-01-01"
+      }
+    ],
+    "NFLX": [
+      {
+        "start": "2010-12-20",
+        "end_exclusive": "2012-12-24"
+      },
+      {
+        "start": "2013-06-06",
+        "end_exclusive": "2027-01-01"
+      }
+    ],
+    "ALXN": [
+      {
+        "start": "2011-04-04",
+        "end_exclusive": "2021-07-21"
+      }
+    ],
+    "WFM": [
+      {
+        "start": "2011-05-06",
+        "end_exclusive": "2016-12-19"
+      }
+    ],
+    "GMCR": [
+      {
+        "start": "2011-05-27",
+        "end_exclusive": "2012-12-24"
+      },
+      {
+        "start": "2013-08-22",
+        "end_exclusive": "2015-12-21"
+      }
+    ],
+    "PRGO": [
+      {
+        "start": "2011-12-06",
+        "end_exclusive": "2013-06-06"
+      }
+    ],
+    "AVGO": [
+      {
+        "start": "2011-12-19",
+        "end_exclusive": "2027-01-01"
+      }
+    ],
+    "FOSL": [
+      {
+        "start": "2011-12-19",
+        "end_exclusive": "2013-12-23"
+      }
+    ],
+    "GOLD": [
+      {
+        "start": "2011-12-19",
+        "end_exclusive": "2013-11-18"
+      }
+    ],
+    "NUAN": [
+      {
+        "start": "2011-12-19",
+        "end_exclusive": "2013-12-23"
+      }
+    ],
+    "EA": [
+      {
+        "start": "2011-12-20",
+        "end_exclusive": "2012-12-24"
+      },
+      {
+        "start": "2014-12-22",
+        "end_exclusive": "2026-08-05"
+      }
+    ],
+    "TXN": [
+      {
+        "start": "2012-04-23",
+        "end_exclusive": "2027-01-01"
+      }
+    ],
+    "VIAB": [
+      {
+        "start": "2012-05-30",
+        "end_exclusive": "2017-12-18"
+      }
+    ],
+    "KFT": [
+      {
+        "start": "2012-07-23",
+        "end_exclusive": "2012-10-02"
+      }
+    ],
+    "MDLZ": [
+      {
+        "start": "2012-10-02",
+        "end_exclusive": "2027-01-01"
+      }
+    ],
+    "FB": [
+      {
+        "start": "2012-12-12",
+        "end_exclusive": "2022-06-09"
+      }
+    ],
+    "ADI": [
+      {
+        "start": "2012-12-24",
+        "end_exclusive": "2027-01-01"
+      }
+    ],
+    "CTRX": [
+      {
+        "start": "2012-12-24",
+        "end_exclusive": "2015-07-24"
+      }
+    ],
+    "EQIX": [
+      {
+        "start": "2012-12-24",
+        "end_exclusive": "2015-03-23"
+      }
+    ],
+    "LMCA": [
+      {
+        "start": "2012-12-24",
+        "end_exclusive": "2013-01-15"
+      },
+      {
+        "start": "2013-06-05",
+        "end_exclusive": "2016-06-20"
+      }
+    ],
+    "REGN": [
+      {
+        "start": "2012-12-24",
+        "end_exclusive": "2027-01-01"
+      }
+    ],
+    "SBAC": [
+      {
+        "start": "2012-12-24",
+        "end_exclusive": "2017-03-20"
+      }
+    ],
+    "VRSK": [
+      {
+        "start": "2012-12-24",
+        "end_exclusive": "2026-06-22"
+      }
+    ],
+    "WDC": [
+      {
+        "start": "2012-12-24",
+        "end_exclusive": "2020-10-19"
+      },
+      {
+        "start": "2025-12-22",
+        "end_exclusive": "2027-01-01"
+      }
+    ],
+    "STRZA": [
+      {
+        "start": "2013-01-15",
+        "end_exclusive": "2013-03-18"
+      }
+    ],
+    "KRFT": [
+      {
+        "start": "2013-03-18",
+        "end_exclusive": "2015-07-02"
+      }
+    ],
+    "FOXA": [
+      {
+        "start": "2013-07-01",
+        "end_exclusive": "2021-12-20"
+      }
+    ],
+    "TSLA": [
+      {
+        "start": "2013-07-15",
+        "end_exclusive": "2027-01-01"
+      }
+    ],
+    "CHTR": [
+      {
+        "start": "2013-07-25",
+        "end_exclusive": "2026-06-22"
+      }
+    ],
+    "VIP": [
+      {
+        "start": "2013-10-29",
+        "end_exclusive": "2015-12-21"
+      }
+    ],
+    "MAR": [
+      {
+        "start": "2013-11-18",
+        "end_exclusive": "2027-01-01"
+      }
+    ],
+    "NXPI": [
+      {
+        "start": "2013-12-23",
+        "end_exclusive": "2017-02-07"
+      },
+      {
+        "start": "2018-11-05",
+        "end_exclusive": "2027-01-01"
+      }
+    ],
+    "TRIP": [
+      {
+        "start": "2013-12-23",
+        "end_exclusive": "2017-04-24"
+      }
+    ],
+    "TSCO": [
+      {
+        "start": "2013-12-23",
+        "end_exclusive": "2017-12-18"
+      }
+    ],
+    "GOOGL": [
+      {
+        "start": "2014-04-03",
+        "end_exclusive": "2027-01-01"
+      }
+    ],
+    "LMCK": [
+      {
+        "start": "2014-07-24",
+        "end_exclusive": "2016-06-20"
+      }
+    ],
+    "DISCK": [
+      {
+        "start": "2014-08-07",
+        "end_exclusive": "2017-12-18"
+      }
+    ],
+    "QVCA": [
+      {
+        "start": "2014-10-07",
+        "end_exclusive": "2018-04-09"
+      }
+    ],
+    "AAL": [
+      {
+        "start": "2014-12-22",
+        "end_exclusive": "2020-04-20"
+      }
+    ],
+    "FOX": [
+      {
+        "start": "2014-12-22",
+        "end_exclusive": "2021-12-20"
+      }
+    ],
+    "LBTYK": [
+      {
+        "start": "2014-12-22",
+        "end_exclusive": "2020-12-21"
+      }
+    ],
+    "WBA": [
+      {
+        "start": "2015-03-23",
+        "end_exclusive": "2024-07-22"
+      }
+    ],
+    "KHC": [
+      {
+        "start": "2015-07-02",
+        "end_exclusive": "2026-09-14"
+      }
+    ],
+    "LILA": [
+      {
+        "start": "2015-07-02",
+        "end_exclusive": "2015-12-21"
+      }
+    ],
+    "LILAK": [
+      {
+        "start": "2015-07-02",
+        "end_exclusive": "2015-12-21"
+      }
+    ],
+    "BMRN": [
+      {
+        "start": "2015-07-27",
+        "end_exclusive": "2020-12-21"
+      }
+    ],
+    "JD": [
+      {
+        "start": "2015-07-29",
+        "end_exclusive": "2023-12-18"
+      }
+    ],
+    "SWKS": [
+      {
+        "start": "2015-08-03",
+        "end_exclusive": "2022-12-19"
+      }
+    ],
+    "INCY": [
+      {
+        "start": "2015-10-07",
+        "end_exclusive": "2021-12-20"
+      }
+    ],
+    "PYPL": [
+      {
+        "start": "2015-11-11",
+        "end_exclusive": "2027-01-01"
+      }
+    ],
+    "ENDP": [
+      {
+        "start": "2015-12-21",
+        "end_exclusive": "2016-07-18"
+      }
+    ],
+    "NCLH": [
+      {
+        "start": "2015-12-21",
+        "end_exclusive": "2017-12-18"
+      }
+    ],
+    "TMUS": [
+      {
+        "start": "2015-12-21",
+        "end_exclusive": "2027-01-01"
+      }
+    ],
+    "ULTA": [
+      {
+        "start": "2015-12-21",
+        "end_exclusive": "2020-12-21"
+      }
+    ],
+    "CSX": [
+      {
+        "start": "2016-02-22",
+        "end_exclusive": "2027-01-01"
+      }
+    ],
+    "NTES": [
+      {
+        "start": "2016-03-16",
+        "end_exclusive": "2022-12-19"
+      }
+    ],
+    "BATRA": [
+      {
+        "start": "2016-04-18",
+        "end_exclusive": "2016-06-20"
+      }
+    ],
+    "BATRK": [
+      {
+        "start": "2016-04-18",
+        "end_exclusive": "2016-06-20"
+      }
+    ],
+    "LSXMA": [
+      {
+        "start": "2016-04-18",
+        "end_exclusive": "2016-04-19"
+      }
+    ],
+    "LSXMK": [
+      {
+        "start": "2016-04-18",
+        "end_exclusive": "2016-04-19"
+      }
+    ],
+    "SHPG": [
+      {
+        "start": "2016-10-19",
+        "end_exclusive": "2018-12-24"
+      }
+    ],
+    "HAS": [
+      {
+        "start": "2016-12-19",
+        "end_exclusive": "2019-12-23"
+      }
+    ],
+    "IDXX": [
+      {
+        "start": "2017-03-20",
+        "end_exclusive": "2027-01-01"
+      }
+    ],
+    "MELI": [
+      {
+        "start": "2017-06-19",
+        "end_exclusive": "2027-01-01"
+      }
+    ],
+    "ALGN": [
+      {
+        "start": "2017-10-23",
+        "end_exclusive": "2023-12-18"
+      }
+    ],
+    "ASML": [
+      {
+        "start": "2017-12-18",
+        "end_exclusive": "2027-01-01"
+      }
+    ],
+    "SNPS": [
+      {
+        "start": "2017-12-18",
+        "end_exclusive": "2027-01-01"
+      }
+    ],
+    "TTWO": [
+      {
+        "start": "2017-12-18",
+        "end_exclusive": "2020-12-21"
+      },
+      {
+        "start": "2023-12-14",
+        "end_exclusive": "2027-01-01"
+      }
+    ],
+    "WDAY": [
+      {
+        "start": "2017-12-18",
+        "end_exclusive": "2027-01-01"
+      }
+    ],
+    "BKNG": [
+      {
+        "start": "2018-02-27",
+        "end_exclusive": "2027-01-01"
+      }
+    ],
+    "QRTEA": [
+      {
+        "start": "2018-04-09",
+        "end_exclusive": "2018-12-24"
+      }
+    ],
+    "PEP": [
+      {
+        "start": "2018-07-23",
+        "end_exclusive": "2027-01-01"
+      }
+    ],
+    "XEL": [
+      {
+        "start": "2018-11-19",
+        "end_exclusive": "2027-01-01"
+      }
+    ],
+    "AMD": [
+      {
+        "start": "2018-12-24",
+        "end_exclusive": "2027-01-01"
+      }
+    ],
+    "LULU": [
+      {
+        "start": "2018-12-24",
+        "end_exclusive": "2025-12-22"
+      }
+    ],
+    "UAL": [
+      {
+        "start": "2018-12-24",
+        "end_exclusive": "2020-06-22"
+      }
+    ],
+    "WLTW": [
+      {
+        "start": "2018-12-24",
+        "end_exclusive": "2020-04-30"
+      }
+    ],
+    "NLOK": [
+      {
+        "start": "2019-11-05",
+        "end_exclusive": "2019-12-23"
+      }
+    ],
+    "TCOM": [
+      {
+        "start": "2019-11-05",
+        "end_exclusive": "2021-12-20"
+      }
+    ],
+    "EXC": [
+      {
+        "start": "2019-11-21",
+        "end_exclusive": "2027-01-01"
+      }
+    ],
+    "ANSS": [
+      {
+        "start": "2019-12-23",
+        "end_exclusive": "2025-07-28"
+      }
+    ],
+    "CDW": [
+      {
+        "start": "2019-12-23",
+        "end_exclusive": "2021-12-20"
+      },
+      {
+        "start": "2023-12-18",
+        "end_exclusive": "2025-12-22"
+      }
+    ],
+    "CPRT": [
+      {
+        "start": "2019-12-23",
+        "end_exclusive": "2027-01-01"
+      }
+    ],
+    "CSGP": [
+      {
+        "start": "2019-12-23",
+        "end_exclusive": "2020-07-20"
+      },
+      {
+        "start": "2022-12-19",
+        "end_exclusive": "2026-05-18"
+      }
+    ],
+    "SGEN": [
+      {
+        "start": "2019-12-23",
+        "end_exclusive": "2023-12-14"
+      }
+    ],
+    "SPLK": [
+      {
+        "start": "2019-12-23",
+        "end_exclusive": "2022-12-19"
+      },
+      {
+        "start": "2023-12-18",
+        "end_exclusive": "2024-03-18"
+      }
+    ],
+    "DXCM": [
+      {
+        "start": "2020-04-20",
+        "end_exclusive": "2026-12-21"
+      }
+    ],
+    "ZM": [
+      {
+        "start": "2020-04-30",
+        "end_exclusive": "2023-12-18"
+      }
+    ],
+    "DOCU": [
+      {
+        "start": "2020-06-22",
+        "end_exclusive": "2022-12-19"
+      }
+    ],
+    "MRNA": [
+      {
+        "start": "2020-07-20",
+        "end_exclusive": "2024-12-23"
+      },
+      {
+        "start": "2026-10-09",
+        "end_exclusive": "2027-01-01"
+      }
+    ],
+    "PDD": [
+      {
+        "start": "2020-08-24",
+        "end_exclusive": "2027-01-01"
+      }
+    ],
+    "KDP": [
+      {
+        "start": "2020-10-19",
+        "end_exclusive": "2027-01-01"
+      }
+    ],
+    "AEP": [
+      {
+        "start": "2020-12-21",
+        "end_exclusive": "2027-01-01"
+      }
+    ],
+    "MTCH": [
+      {
+        "start": "2020-12-21",
+        "end_exclusive": "2022-12-19"
+      }
+    ],
+    "OKTA": [
+      {
+        "start": "2020-12-21",
+        "end_exclusive": "2022-11-21"
+      }
+    ],
+    "PTON": [
+      {
+        "start": "2020-12-21",
+        "end_exclusive": "2022-01-24"
+      }
+    ],
+    "TEAM": [
+      {
+        "start": "2020-12-21",
+        "end_exclusive": "2026-04-20"
+      }
+    ],
+    "HON": [
+      {
+        "start": "2021-07-21",
+        "end_exclusive": "2027-01-01"
+      }
+    ],
+    "CRWD": [
+      {
+        "start": "2021-08-26",
+        "end_exclusive": "2027-01-01"
+      }
+    ],
+    "ABNB": [
+      {
+        "start": "2021-12-20",
+        "end_exclusive": "2027-01-01"
+      }
+    ],
+    "DDOG": [
+      {
+        "start": "2021-12-20",
+        "end_exclusive": "2027-01-01"
+      }
+    ],
+    "FTNT": [
+      {
+        "start": "2021-12-20",
+        "end_exclusive": "2027-01-01"
+      }
+    ],
+    "LCID": [
+      {
+        "start": "2021-12-20",
+        "end_exclusive": "2023-12-18"
+      }
+    ],
+    "PANW": [
+      {
+        "start": "2021-12-20",
+        "end_exclusive": "2027-01-01"
+      }
+    ],
+    "ZS": [
+      {
+        "start": "2021-12-20",
+        "end_exclusive": "2026-06-22"
+      }
+    ],
+    "ODFL": [
+      {
+        "start": "2022-01-24",
+        "end_exclusive": "2026-12-21"
+      }
+    ],
+    "CEG": [
+      {
+        "start": "2022-02-02",
+        "end_exclusive": "2027-01-01"
+      }
+    ],
+    "AZN": [
+      {
+        "start": "2022-02-22",
+        "end_exclusive": "2026-01-20"
+      }
+    ],
+    "META": [
+      {
+        "start": "2022-06-09",
+        "end_exclusive": "2027-01-01"
+      }
+    ],
+    "ENPH": [
+      {
+        "start": "2022-11-21",
+        "end_exclusive": "2023-12-18"
+      }
+    ],
+    "BKR": [
+      {
+        "start": "2022-12-19",
+        "end_exclusive": "2027-01-01"
+      }
+    ],
+    "FANG": [
+      {
+        "start": "2022-12-19",
+        "end_exclusive": "2027-01-01"
+      }
+    ],
+    "GFS": [
+      {
+        "start": "2022-12-19",
+        "end_exclusive": "2025-12-22"
+      }
+    ],
+    "RIVN": [
+      {
+        "start": "2022-12-19",
+        "end_exclusive": "2023-06-20"
+      }
+    ],
+    "WBD": [
+      {
+        "start": "2022-12-19",
+        "end_exclusive": "2026-10-09"
+      }
+    ],
+    "GEHC": [
+      {
+        "start": "2023-06-07",
+        "end_exclusive": "2027-01-01"
+      }
+    ],
+    "ON": [
+      {
+        "start": "2023-06-20",
+        "end_exclusive": "2025-12-22"
+      }
+    ],
+    "TTD": [
+      {
+        "start": "2023-07-17",
+        "end_exclusive": "2025-12-22"
+      }
+    ],
+    "CCEP": [
+      {
+        "start": "2023-12-18",
+        "end_exclusive": "2027-01-01"
+      }
+    ],
+    "DASH": [
+      {
+        "start": "2023-12-18",
+        "end_exclusive": "2027-01-01"
+      }
+    ],
+    "MDB": [
+      {
+        "start": "2023-12-18",
+        "end_exclusive": "2025-05-19"
+      }
+    ],
+    "ROP": [
+      {
+        "start": "2023-12-18",
+        "end_exclusive": "2027-01-01"
+      }
+    ],
+    "LIN": [
+      {
+        "start": "2024-03-18",
+        "end_exclusive": "2027-01-01"
+      }
+    ],
+    "ARM": [
+      {
+        "start": "2024-06-24",
+        "end_exclusive": "2027-01-01"
+      }
+    ],
+    "SMCI": [
+      {
+        "start": "2024-07-22",
+        "end_exclusive": "2024-12-23"
+      }
+    ],
+    "APP": [
+      {
+        "start": "2024-11-18",
+        "end_exclusive": "2027-01-01"
+      }
+    ],
+    "AXON": [
+      {
+        "start": "2024-12-23",
+        "end_exclusive": "2027-01-01"
+      }
+    ],
+    "MSTR": [
+      {
+        "start": "2024-12-23",
+        "end_exclusive": "2027-01-01"
+      }
+    ],
+    "PLTR": [
+      {
+        "start": "2024-12-23",
+        "end_exclusive": "2027-01-01"
+      }
+    ],
+    "SHOP": [
+      {
+        "start": "2025-05-19",
+        "end_exclusive": "2027-01-01"
+      }
+    ],
+    "TRI": [
+      {
+        "start": "2025-07-28",
+        "end_exclusive": "2027-01-01"
+      }
+    ],
+    "SOLS": [
+      {
+        "start": "2025-10-30",
+        "end_exclusive": "2025-11-06"
+      }
+    ],
+    "ALNY": [
+      {
+        "start": "2025-12-22",
+        "end_exclusive": "2026-12-21"
+      }
+    ],
+    "FER": [
+      {
+        "start": "2025-12-22",
+        "end_exclusive": "2027-01-01"
+      }
+    ],
+    "INSM": [
+      {
+        "start": "2025-12-22",
+        "end_exclusive": "2026-06-22"
+      }
+    ],
+    "MPWR": [
+      {
+        "start": "2025-12-22",
+        "end_exclusive": "2027-01-01"
+      }
+    ],
+    "VSNT": [
+      {
+        "start": "2026-01-05",
+        "end_exclusive": "2026-01-09"
+      }
+    ],
+    "WMT": [
+      {
+        "start": "2026-01-20",
+        "end_exclusive": "2027-01-01"
+      }
+    ],
+    "LITE": [
+      {
+        "start": "2026-05-18",
+        "end_exclusive": "2027-01-01"
+      }
+    ],
+    "ALAB": [
+      {
+        "start": "2026-06-22",
+        "end_exclusive": "2027-01-01"
+      }
+    ],
+    "CRWV": [
+      {
+        "start": "2026-06-22",
+        "end_exclusive": "2026-12-21"
+      }
+    ],
+    "NBIS": [
+      {
+        "start": "2026-06-22",
+        "end_exclusive": "2027-01-01"
+      }
+    ],
+    "RKLB": [
+      {
+        "start": "2026-06-22",
+        "end_exclusive": "2027-01-01"
+      }
+    ],
+    "TER": [
+      {
+        "start": "2026-06-22",
+        "end_exclusive": "2027-01-01"
+      }
+    ],
+    "HONA": [
+      {
+        "start": "2026-06-29",
+        "end_exclusive": "2027-01-01"
+      }
+    ],
+    "SPCX": [
+      {
+        "start": "2026-07-07",
+        "end_exclusive": "2027-01-01"
+      }
+    ],
+    "ANT": [
+      {
+        "start": "2026-12-21",
+        "end_exclusive": "2027-01-01"
+      }
+    ],
+    "GM": [
+      {
+        "start": "2026-12-21",
+        "end_exclusive": "2027-01-01"
+      }
+    ],
+    "HLT": [
+      {
+        "start": "2026-12-21",
+        "end_exclusive": "2027-01-01"
+      }
+    ],
+    "KMB": [
+      {
+        "start": "2026-12-21",
+        "end_exclusive": "2027-01-01"
+      }
+    ],
+    "MDLN": [
+      {
+        "start": "2026-12-21",
+        "end_exclusive": "2027-01-01"
+      }
+    ]
+  }
+}

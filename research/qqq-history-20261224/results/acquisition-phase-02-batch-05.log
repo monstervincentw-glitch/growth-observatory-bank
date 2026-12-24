@@ -1,0 +1,195 @@
+{
+  "status": "COMPLETE",
+  "limit": 8,
+  "requests": [
+    {
+      "provider": "Yahoo",
+      "kind": "price",
+      "symbol": "ROP",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/ROP?period1=1041379200&period2=1798070400&interval=1d&events=div%2Csplits",
+      "attempts": 1,
+      "status": "SUCCESS",
+      "sha256": "57d111718224b94e236ad561a81c0fc2df50b16bc0b50c89865ec4995c77b4c3",
+      "bytes": 644391,
+      "lineage_status": "RAW_CURRENT_ISSUER_NOT_VERIFIED_HISTORICAL_SECURITY"
+    },
+    {
+      "provider": "SEC",
+      "kind": "financial",
+      "symbol": "ROP",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000882835.json",
+      "attempts": 1,
+      "status": "SUCCESS",
+      "sha256": "ece9f67c61024d8355401cb9145e7f787215cb5d7d7f765b11c25e2c27b61121",
+      "bytes": 3476396,
+      "lineage_status": "RAW_CURRENT_ISSUER_NOT_VERIFIED_HISTORICAL_SECURITY"
+    },
+    {
+      "provider": "Yahoo",
+      "kind": "price",
+      "symbol": "LIN",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/LIN?period1=1041379200&period2=1798070400&interval=1d&events=div%2Csplits",
+      "attempts": 1,
+      "status": "SUCCESS",
+      "sha256": "b05321ea239ca67d792aa7c4a0b1c7b975e7afbc081c1d3d23b98bc29835987c",
+      "bytes": 651265,
+      "lineage_status": "RAW_CURRENT_ISSUER_NOT_VERIFIED_HISTORICAL_SECURITY"
+    },
+    {
+      "provider": "SEC",
+      "kind": "financial",
+      "symbol": "LIN",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001707925.json",
+      "attempts": 1,
+      "status": "SUCCESS",
+      "sha256": "faeccf860ecf8f18af89c7f059191b0aa900d00645f1a0168b8511b1cbbe1b9f",
+      "bytes": 2275222,
+      "lineage_status": "RAW_CURRENT_ISSUER_NOT_VERIFIED_HISTORICAL_SECURITY"
+    },
+    {
+      "provider": "Yahoo",
+      "kind": "price",
+      "symbol": "ARM",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/ARM?period1=1041379200&period2=1798070400&interval=1d&events=div%2Csplits",
+      "attempts": 1,
+      "status": "SUCCESS",
+      "sha256": "30092b87ec3e60209eeb6e027bc08963154f3a647560496ea8d85677ff7b2465",
+      "bytes": 87578,
+      "lineage_status": "RAW_CURRENT_ISSUER_NOT_VERIFIED_HISTORICAL_SECURITY"
+    },
+    {
+      "provider": "SEC",
+      "kind": "financial",
+      "symbol": "ARM",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001973239.json",
+      "attempts": 1,
+      "status": "SUCCESS",
+      "sha256": "651fdfaf59d4812668f2a390a44d3a9fb6387f308a4d0aad0436d239455b0935",
+      "bytes": 772893,
+      "lineage_status": "RAW_CURRENT_ISSUER_NOT_VERIFIED_HISTORICAL_SECURITY"
+    },
+    {
+      "provider": "Yahoo",
+      "kind": "price",
+      "symbol": "AXON",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/AXON?period1=1041379200&period2=1798070400&interval=1d&events=div%2Csplits",
+      "attempts": 1,
+      "status": "SUCCESS",
+      "sha256": "0448061b843af3da0eac9d581ff6c67520ae8180cba81f7b843a488838a3c714",
+      "bytes": 635530,
+      "lineage_status": "RAW_CURRENT_ISSUER_NOT_VERIFIED_HISTORICAL_SECURITY"
+    },
+    {
+      "provider": "SEC",
+      "kind": "financial",
+      "symbol": "AXON",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001069183.json",
+      "attempts": 1,
+      "status": "SUCCESS",
+      "sha256": "26c59c6d23e394a33f8f3c4d7e9a9a7e57974900fe18ee90dd9b045ac0c03abc",
+      "bytes": 3444635,
+      "lineage_status": "RAW_CURRENT_ISSUER_NOT_VERIFIED_HISTORICAL_SECURITY"
+    },
+    {
+      "provider": "Yahoo",
+      "kind": "price",
+      "symbol": "MSTR",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/MSTR?period1=1041379200&period2=1798070400&interval=1d&events=div%2Csplits",
+      "attempts": 1,
+      "status": "SUCCESS",
+      "sha256": "94c330403f49cf4987316335ced6dcba445c9fd4f142667a4155a44fe66c2eec",
+      "bytes": 657695,
+      "lineage_status": "RAW_CURRENT_ISSUER_NOT_VERIFIED_HISTORICAL_SECURITY"
+    },
+    {
+      "provider": "SEC",
+      "kind": "financial",
+      "symbol": "MSTR",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001050446.json",
+      "attempts": 1,
+      "status": "SUCCESS",
+      "sha256": "95319c1afa32d24e5d29e9f376899ab034f2ef63f9d5ca6146f13b61798f5233",
+      "bytes": 3068773,
+      "lineage_status": "RAW_CURRENT_ISSUER_NOT_VERIFIED_HISTORICAL_SECURITY"
+    },
+    {
+      "provider": "Yahoo",
+      "kind": "price",
+      "symbol": "PLTR",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/PLTR?period1=1041379200&period2=1798070400&interval=1d&events=div%2Csplits",
+      "attempts": 1,
+      "status": "SUCCESS",
+      "sha256": "5c8e7f883cb7ae1a8e0355f5f71b9163f78d58e80a0faddac8f4046fd90cb6f5",
+      "bytes": 171574,
+      "lineage_status": "RAW_CURRENT_ISSUER_NOT_VERIFIED_HISTORICAL_SECURITY"
+    },
+    {
+      "provider": "SEC",
+      "kind": "financial",
+      "symbol": "PLTR",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001321655.json",
+      "attempts": 1,
+      "status": "SUCCESS",
+      "sha256": "2065b0809667e777bd4d328054beef84f271da4ec2f29481765a63009f19f7f8",
+      "bytes": 1288128,
+      "lineage_status": "RAW_CURRENT_ISSUER_NOT_VERIFIED_HISTORICAL_SECURITY"
+    },
+    {
+      "provider": "Yahoo",
+      "kind": "price",
+      "symbol": "SHOP",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/SHOP?period1=1041379200&period2=1798070400&interval=1d&events=div%2Csplits",
+      "attempts": 1,
+      "status": "SUCCESS",
+      "sha256": "c7b4fd108d78208dc9ae9a63a0e8409e1b1231a7bba54ea25ca997af0b54e4e6",
+      "bytes": 317721,
+      "lineage_status": "RAW_CURRENT_ISSUER_NOT_VERIFIED_HISTORICAL_SECURITY"
+    },
+    {
+      "provider": "SEC",
+      "kind": "financial",
+      "symbol": "SHOP",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001594805.json",
+      "attempts": 1,
+      "status": "SUCCESS",
+      "sha256": "1202314de96b87f617c7ea86379c9def933e4753dcd174c3248dfd5cee0b966d",
+      "bytes": 973494,
+      "lineage_status": "RAW_CURRENT_ISSUER_NOT_VERIFIED_HISTORICAL_SECURITY"
+    },
+    {
+      "provider": "Yahoo",
+      "kind": "price",
+      "symbol": "TRI",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/TRI?period1=1041379200&period2=1798070400&interval=1d&events=div%2Csplits",
+      "attempts": 1,
+      "status": "SUCCESS",
+      "sha256": "7ebbdcb5dd1c607c74373ca7a698642302228e97de110648f120a366073aad0a",
+      "bytes": 664584,
+      "lineage_status": "RAW_CURRENT_ISSUER_NOT_VERIFIED_HISTORICAL_SECURITY"
+    },
+    {
+      "provider": "SEC",
+      "kind": "financial",
+      "symbol": "TRI",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001075124.json",
+      "attempts": 1,
+      "status": "SUCCESS",
+      "sha256": "c353aa3147d404626d66c8309d37fab81d638280ebdd97f78e2dcaada9caf8d4",
+      "bytes": 1232579,
+      "lineage_status": "RAW_CURRENT_ISSUER_NOT_VERIFIED_HISTORICAL_SECURITY"
+    }
+  ],
+  "external_requests": 16,
+  "symbols": [
+    "ROP",
+    "LIN",
+    "ARM",
+    "AXON",
+    "MSTR",
+    "PLTR",
+    "SHOP",
+    "TRI"
+  ],
+  "blocked_providers": [],
+  "successes": 16
+}

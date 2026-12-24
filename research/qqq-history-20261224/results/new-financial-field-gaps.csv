@@ -1,0 +1,18 @@
+symbol,company,cik,missing_across_all_events,event_rows
+ABNB,"Airbnb, Inc.",1559720,shares,24
+ADP,"AUTOMATIC DATA PROCESSING, INC.",8670,operating_margin,69
+ANT,"Anthropic, PBC",2130357,revenue_growth;quarterly_growth;operating_margin;cfo_margin;shares;revenue_ttm;max_input_filed;latest_period,1
+ASML,ASML HOLDING NV,937966,revenue_growth;quarterly_growth;operating_margin;cfo_margin;shares;revenue_ttm;max_input_filed;latest_period,18
+CCEP,COCA-COLA EUROPACIFIC PARTNERS plc,1650107,revenue_growth;quarterly_growth;operating_margin;cfo_margin;shares;revenue_ttm;max_input_filed;latest_period,10
+DASH,"DOORDASH, INC.",1792789,shares,25
+FER,Ferrovial N.V.,0001468522,revenue_growth;quarterly_growth;operating_margin;cfo_margin;shares;revenue_ttm;max_input_filed;latest_period,4
+GEHC,GE HEALTHCARE TECHNOLOGIES INC.,0001932393,cfo_margin,17
+HONA,Honeywell Aerospace Inc.,2089271,revenue_growth;quarterly_growth;operating_margin;cfo_margin;shares;revenue_ttm;max_input_filed;latest_period,3
+MDLN,Medline Inc.,0002046386,revenue_growth;quarterly_growth;operating_margin;cfo_margin;shares;revenue_ttm;max_input_filed;latest_period,5
+MSTR,STRATEGY INC,1050446,shares,63
+NBIS,NEBIUS GROUP N.V.,1513845,revenue_growth;quarterly_growth;operating_margin;cfo_margin;shares;revenue_ttm;max_input_filed;latest_period,16
+PCAR,PACCAR Inc,75362,operating_margin,71
+PDD,PDD Holdings Inc.,1737806,revenue_growth;quarterly_growth;operating_margin;cfo_margin;shares;revenue_ttm;max_input_filed;latest_period,10
+SHOP,Shopify Inc.,1594805,shares,18
+SPCX,Space Exploration Technologies Corp.,0001181412,revenue_growth;quarterly_growth;operating_margin;cfo_margin;shares;revenue_ttm;max_input_filed;latest_period,3
+TRI,THOMSON REUTERS CORPORATION,1075124,revenue_growth;quarterly_growth;operating_margin;cfo_margin;shares;revenue_ttm;max_input_filed;latest_period,7

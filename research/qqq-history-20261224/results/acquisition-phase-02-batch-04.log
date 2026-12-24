@@ -1,0 +1,184 @@
+{
+  "status": "COMPLETE",
+  "limit": 8,
+  "requests": [
+    {
+      "provider": "SEC",
+      "kind": "financial",
+      "symbol": "ABNB",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001559720.json",
+      "attempts": 1,
+      "status": "SUCCESS",
+      "sha256": "84c3ff1f4d1c2a59b9ec83e7712f507ba202df8dab48dabd673a7856a5795b28",
+      "bytes": 1316924,
+      "lineage_status": "RAW_CURRENT_ISSUER_NOT_VERIFIED_HISTORICAL_SECURITY"
+    },
+    {
+      "provider": "Yahoo",
+      "kind": "price",
+      "symbol": "CEG",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/CEG?period1=1041379200&period2=1798070400&interval=1d&events=div%2Csplits",
+      "attempts": 1,
+      "status": "SUCCESS",
+      "sha256": "2203e3989762c8c85593b91ac641e4bce8ed356c633512fab892331896b2615c",
+      "bytes": 132497,
+      "lineage_status": "RAW_CURRENT_ISSUER_NOT_VERIFIED_HISTORICAL_SECURITY"
+    },
+    {
+      "provider": "SEC",
+      "kind": "financial",
+      "symbol": "CEG",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001868275.json",
+      "attempts": 1,
+      "status": "SUCCESS",
+      "sha256": "a8687375ee9f368b8d024f1541f8aafbb4f082c1f0b27dfea8abf79fa7e16a08",
+      "bytes": 1466762,
+      "lineage_status": "RAW_CURRENT_ISSUER_NOT_VERIFIED_HISTORICAL_SECURITY"
+    },
+    {
+      "provider": "Yahoo",
+      "kind": "price",
+      "symbol": "MRNA",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/MRNA?period1=1041379200&period2=1798070400&interval=1d&events=div%2Csplits",
+      "attempts": 1,
+      "status": "SUCCESS",
+      "sha256": "6d8bbcc264e0ec8139d1941857b78464400032e879ddc04af416e9de99067d99",
+      "bytes": 216518,
+      "lineage_status": "RAW_CURRENT_ISSUER_NOT_VERIFIED_HISTORICAL_SECURITY"
+    },
+    {
+      "provider": "SEC",
+      "kind": "financial",
+      "symbol": "MRNA",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001682852.json",
+      "attempts": 1,
+      "status": "SUCCESS",
+      "sha256": "bd7e019c7861dc6435c40fd42f45394902666dbc1532f2d71437bbc6620d4888",
+      "bytes": 1922442,
+      "lineage_status": "RAW_CURRENT_ISSUER_NOT_VERIFIED_HISTORICAL_SECURITY"
+    },
+    {
+      "provider": "Yahoo",
+      "kind": "price",
+      "symbol": "BKR",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/BKR?period1=1041379200&period2=1798070400&interval=1d&events=div%2Csplits",
+      "attempts": 1,
+      "status": "SUCCESS",
+      "sha256": "5e73a4ca950d0cac023e49bb65321e617411201a578bfd008911d4ffeb6b68d2",
+      "bytes": 654064,
+      "lineage_status": "RAW_CURRENT_ISSUER_NOT_VERIFIED_HISTORICAL_SECURITY"
+    },
+    {
+      "provider": "SEC",
+      "kind": "financial",
+      "symbol": "BKR",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001701605.json",
+      "attempts": 1,
+      "status": "SUCCESS",
+      "sha256": "847066a66b2d2f5ae769dcb854315a70b9539c4075df62f4088bb29634572d19",
+      "bytes": 2236693,
+      "lineage_status": "RAW_CURRENT_ISSUER_NOT_VERIFIED_HISTORICAL_SECURITY"
+    },
+    {
+      "provider": "Yahoo",
+      "kind": "price",
+      "symbol": "FANG",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/FANG?period1=1041379200&period2=1798070400&interval=1d&events=div%2Csplits",
+      "attempts": 1,
+      "status": "SUCCESS",
+      "sha256": "7136a7ae0c4e6013bdeaa7aff9edcaa38b2a1a2cb318e6adae96e1bcfc18fc06",
+      "bytes": 384487,
+      "lineage_status": "RAW_CURRENT_ISSUER_NOT_VERIFIED_HISTORICAL_SECURITY"
+    },
+    {
+      "provider": "SEC",
+      "kind": "financial",
+      "symbol": "FANG",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001539838.json",
+      "attempts": 1,
+      "status": "SUCCESS",
+      "sha256": "cbbf9c52ee07dec22dd4d13bafb4e82e3c7005e7e1e9c14e9d3704575f24a422",
+      "bytes": 3637064,
+      "lineage_status": "RAW_CURRENT_ISSUER_NOT_VERIFIED_HISTORICAL_SECURITY"
+    },
+    {
+      "provider": "Yahoo",
+      "kind": "price",
+      "symbol": "GEHC",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/GEHC?period1=1041379200&period2=1798070400&interval=1d&events=div%2Csplits",
+      "attempts": 1,
+      "status": "SUCCESS",
+      "sha256": "ee5bab12b262284d7b7a1fd81fbe2709aaa9301511edff5b4bbc4ba8c9d8d17f",
+      "bytes": 106749,
+      "lineage_status": "RAW_CURRENT_ISSUER_NOT_VERIFIED_HISTORICAL_SECURITY"
+    },
+    {
+      "provider": "SEC",
+      "kind": "financial",
+      "symbol": "GEHC",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001932393.json",
+      "attempts": 1,
+      "status": "SUCCESS",
+      "sha256": "5941140207ff0fc3427a9a31b20115cee6ca7eb8b3dac715a2b95af4d7e2183b",
+      "bytes": 1286276,
+      "lineage_status": "RAW_CURRENT_ISSUER_NOT_VERIFIED_HISTORICAL_SECURITY"
+    },
+    {
+      "provider": "Yahoo",
+      "kind": "price",
+      "symbol": "CCEP",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/CCEP?period1=1041379200&period2=1798070400&interval=1d&events=div%2Csplits",
+      "attempts": 1,
+      "status": "SUCCESS",
+      "sha256": "b1767d54cdcff17f0398cb75caf26a2b28c03a3d76e4bf2207f79a74d93d58cb",
+      "bytes": 656048,
+      "lineage_status": "RAW_CURRENT_ISSUER_NOT_VERIFIED_HISTORICAL_SECURITY"
+    },
+    {
+      "provider": "SEC",
+      "kind": "financial",
+      "symbol": "CCEP",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001650107.json",
+      "attempts": 1,
+      "status": "SUCCESS",
+      "sha256": "37e2010c89b66980e2da585b5329220607a431d1584d7dc945a05e94de309f43",
+      "bytes": 1417005,
+      "lineage_status": "RAW_CURRENT_ISSUER_NOT_VERIFIED_HISTORICAL_SECURITY"
+    },
+    {
+      "provider": "Yahoo",
+      "kind": "price",
+      "symbol": "DASH",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/DASH?period1=1041379200&period2=1798070400&interval=1d&events=div%2Csplits",
+      "attempts": 1,
+      "status": "SUCCESS",
+      "sha256": "00dabcecb795a90132b1aa267995201b4f46bcf7b90d7e10ef20309975413952",
+      "bytes": 161656,
+      "lineage_status": "RAW_CURRENT_ISSUER_NOT_VERIFIED_HISTORICAL_SECURITY"
+    },
+    {
+      "provider": "SEC",
+      "kind": "financial",
+      "symbol": "DASH",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001792789.json",
+      "attempts": 1,
+      "status": "SUCCESS",
+      "sha256": "8692fb4908bf63881bd64e996bf177dd13ea64791504923f18cdda1a79743f2b",
+      "bytes": 1450140,
+      "lineage_status": "RAW_CURRENT_ISSUER_NOT_VERIFIED_HISTORICAL_SECURITY"
+    }
+  ],
+  "external_requests": 15,
+  "symbols": [
+    "ABNB",
+    "CEG",
+    "MRNA",
+    "BKR",
+    "FANG",
+    "GEHC",
+    "CCEP",
+    "DASH"
+  ],
+  "blocked_providers": [],
+  "successes": 15
+}

@@ -1,0 +1,25 @@
+{
+  "status": "INPUT_PHASE_COMPLETE_PERFORMANCE_NOT_RUN",
+  "new_price_files": 51,
+  "new_sec_company_facts": 52,
+  "new_external_requests": 103,
+  "successes": 103,
+  "retries": 0,
+  "cumulative_public_requests": 121,
+  "current_qqq_price_files_present": 98,
+  "current_qqq_equities": 101,
+  "current_quote_identity_review": [
+    "GOOG",
+    "MNST",
+    "SNDK"
+  ],
+  "missing_historical_price_symbols": 183,
+  "missing_historical_complete_financial_symbols": 206,
+  "candidate_financial_event_files": 60,
+  "candidate_financial_events": 2958,
+  "original_flagged_financial_conflicts": 17,
+  "remaining_flagged_financial_conflicts": 0,
+  "live_website_data_modified": false,
+  "performance_emitted": false,
+  "stop_reason": "NO_UNAMBIGUOUS_CURRENT_ISSUER_GAPS"
+}

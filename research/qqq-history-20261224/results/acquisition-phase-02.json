@@ -1,0 +1,10 @@
+{
+  "status": "COMPLETE",
+  "max_requests": 112,
+  "max_batches": 8,
+  "starting_total_requests": 18,
+  "completed_batches": 8,
+  "used_requests": 103,
+  "last_symbols": [],
+  "stop_reason": "NO_UNAMBIGUOUS_CURRENT_ISSUER_GAPS"
+}

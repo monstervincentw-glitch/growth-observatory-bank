@@ -1,0 +1,9 @@
+Batch 1 COMPLETE symbols ['ISRG', 'VRTX', 'ROST', 'ADP', 'ORLY', 'NFLX', 'CTAS', 'MDLZ'] phase requests 16
+Batch 2 COMPLETE symbols ['REGN', 'MAR', 'PYPL', 'TMUS', 'CSX', 'IDXX', 'MELI', 'ASML'] phase requests 32
+Batch 3 COMPLETE symbols ['PEP', 'XEL', 'EXC', 'CPRT', 'PDD', 'KDP', 'AEP', 'HON'] phase requests 48
+Batch 4 COMPLETE symbols ['ABNB', 'CEG', 'MRNA', 'BKR', 'FANG', 'GEHC', 'CCEP', 'DASH'] phase requests 63
+Batch 5 COMPLETE symbols ['ROP', 'LIN', 'ARM', 'AXON', 'MSTR', 'PLTR', 'SHOP', 'TRI'] phase requests 79
+Batch 6 COMPLETE symbols ['FER', 'WMT', 'ALAB', 'NBIS', 'RKLB', 'HONA', 'SPCX', 'ANT'] phase requests 95
+Batch 7 COMPLETE symbols ['GM', 'HLT', 'KMB', 'MDLN'] phase requests 103
+Batch 8 COMPLETE symbols [] phase requests 103
+{"status": "COMPLETE", "max_requests": 112, "max_batches": 8, "starting_total_requests": 18, "completed_batches": 8, "used_requests": 103, "last_symbols": [], "stop_reason": "NO_UNAMBIGUOUS_CURRENT_ISSUER_GAPS"}

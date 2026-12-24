@@ -1,0 +1,9 @@
+Offline input recovery started
+Rebuilt 15 / 89
+Rebuilt 30 / 89
+Rebuilt 45 / 89
+Rebuilt 60 / 89
+Rebuilt 75 / 89
+Rebuilt 89 / 89
+{"status": "PASS", "symbols": 89, "remaining_cross_check_conflicts": 0, "event_files_byte_identical": false, "changed_event_files": ["TSLA.csv", "TTWO.csv"], "network_requests": 0, "original_parsed_preserved": true, "explanation": "Conflicting parser values were already ignored where the same original official fact existed."}
+OFFLINE_REBUILD_COMPLETE
