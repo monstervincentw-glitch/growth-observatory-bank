@@ -1,0 +1,27 @@
+{
+  "savedDateLocal": "2026-12-25",
+  "restoredResearchCommit": "28bd457ef9f6e866b18593f4a686340fbd99e8c9",
+  "formalRoster": 101,
+  "currentFieldsAndAgeReady": 92,
+  "formalObserved": 38,
+  "formalPending": 63,
+  "latestSheetBatch": "v29-be5131303f87ec7b",
+  "latestSheetChecksum": "90a6735b067a3fbe91d29143524a4e5192de909c80570f2dd9edb8614e85587d",
+  "latestSheetUSClose": "2026-12-23",
+  "verifiedPerformanceCommit": "68b26eaeadfd5f9fda08a401deea1975101ecf6b",
+  "existingUSPerformanceThrough": "2026-12-23",
+  "existingThreeReportPerformanceThrough": "2026-12-23",
+  "newHistoricalQQQBacktestComplete": false,
+  "restoredLibraryArchives": [
+    "libfile_29f80082cdd08191b7ab340c272e02c3",
+    "libfile_3cda47c3e9b081918cd5beac9de8c647",
+    "libfile_af682d6f2cbc81919457f515f006a668"
+  ],
+  "workspaceMaintenance": "Temporary workspace was pruned; published code, results and phase01-14 Library checkpoints remain intact. Pinned research repository and selected source archives restored.",
+  "uncheckpointedPhase15": "Eight source responses acquired in the prior execution were not yet in Git or Library when scratch was pruned. Do not report their raw bytes as preserved; recover exact necessary sources in a separately logged bounded recovery batch.",
+  "nextWork": [
+    "Recover needed MDLN comparative statements and NBIS prior-quarter evidence without repeating completed backtests",
+    "Keep current-data readiness separate from formal entry and historical QQQ verification",
+    "Do not use the deprecated connected-app November snapshot for the formal sites"
+  ]
+}
