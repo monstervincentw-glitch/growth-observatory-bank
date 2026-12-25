@@ -1,3 +1,4 @@
+import {activeResearch,archiveOutside} from './active-research.mjs';
 import {BASE_US} from '../shared/pool-membership.mjs';
 import {installSourceCache} from './source-cache.mjs';
 const sourceCache=installSourceCache();
@@ -133,7 +134,7 @@ export async function calculate(input, progress = () => {}, providers = {}) {
   // Failed symbols must not erase successful checkpoints from earlier attempts.
   const stocks = [], bars = {...runtime.bars}, financialVersions = {...runtime.financialVersions};
   let reused = 0, changed = 0;
-  const coreStocks=before.stocks.filter(s=>market!=="US"||BASE_US.includes(s.symbol));
+  const coreStocks=before.stocks.filter(s=>(market!=="US"||BASE_US.includes(s.symbol))&&activeResearch(s,before.macro));
   const groupSize = market === 'US' ? 1 : 3; // SEC facts stay within the existing free service's memory.
   for (let offset = 0; offset < coreStocks.length; offset += groupSize) {
     const results = await Promise.all(coreStocks.slice(offset, offset + groupSize).map(old => refreshIsolated(old, async () => {
@@ -160,11 +161,13 @@ export async function calculate(input, progress = () => {}, providers = {}) {
     }
     progress({stage: 'instruments', completed: stocks.length, expected: before.stocks.length});
   }
-  if(market==='US')for(const old of before.stocks.filter(s=>!BASE_US.includes(s.symbol))){
-    stocks.push(old.priceDate===batch.day?old:{...old,integrity:false,sourceError:'QQQ 新增股票本日行情待補',researchRank:null});
+  if(market==='US')for(const old of before.stocks.filter(s=>!BASE_US.includes(s.symbol)||!activeResearch(s,before.macro))){
+    stocks.push(!activeResearch(old,before.macro)?archiveOutside(old,before.macro):old.priceDate===batch.day?old:{...old,integrity:false,sourceError:'QQQ 新增股票本日行情待補',researchRank:null});
   }
   macro.quoteCoverage=coverageFor(stocks,batch.day,before.macro.quoteCoverage?.lastCompleteDate||before.macro.marketAsOf);
-  const checkpoint={bars,financialVersions,providerCooldowns:{...runtime.providerCooldowns,...sourceCache.providerCooldowns},completedDay:macro.quoteCoverage.lastCompleteDate};
+  const activeResearchSymbols=market==='US'&&macro.researchPool?.selectionPolicy==='qqq-current-v1'?macro.researchPool.latestQQQSymbols:null;
+  if(activeResearchSymbols)for(const values of [bars,financialVersions])for(const symbol of Object.keys(values))if(!activeResearchSymbols.includes(symbol))delete values[symbol];
+  const checkpoint={bars,financialVersions,...(activeResearchSymbols?{activeResearchSymbols}:{}),providerCooldowns:{...runtime.providerCooldowns,...sourceCache.providerCooldowns},completedDay:macro.quoteCoverage.lastCompleteDate};
   // Save failure/cooldown progress without replacing a useful ranking by an
   // all-failed publication. Source failure is not a strategy exit event.
   if(macro.quoteCoverage.updated===0&&macro.quoteCoverage.retained>0)

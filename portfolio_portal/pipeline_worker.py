@@ -46,6 +46,10 @@ def merge_runtime(state, incoming):
         if key in incoming:
             merged[key] = {**state.get(key, {}), **incoming[key]}
     state.update(merged)
+    if isinstance(incoming.get("activeResearchSymbols"),list):
+        active=set(incoming["activeResearchSymbols"])
+        for key in ("bars","financialVersions"):
+            state[key]={symbol:value for symbol,value in state.get(key,{}).items() if symbol in active}
 
 
 def get_json(url):
@@ -252,6 +256,10 @@ def usable_bank_close(block):
         return True
     coverage = block["macro"].get("quoteCoverage") or {}
     affected = set(coverage.get("affected") or [])
+    pool=block["macro"].get("researchPool") or {}
+    if pool.get("selectionPolicy")=="qqq-current-v1":
+        affected.intersection_update(pool["latestQQQSymbols"])
+        if not affected:return True
     blocked = [stock for stock in block["stocks"] if stock["symbol"] in affected]
     return bool(affected and len(blocked) == len(affected) and
                 all(basis_quarantined(stock) and stock["priceDate"] == block["macro"]["marketAsOf"]
@@ -404,7 +412,8 @@ def run_cycle(client, node, seed):
     if recovered:
         quotes["TW"] = recovered
     from shared.pool_membership import CONTRACT as POOL_CONTRACT
-    needs_us_live = any(stock["symbol"] in POOL_CONTRACT["baselineSymbols"]["US"] and not stock.get("marketEvent") and stock["financial"].get("date_basis") != "LIVE_OBSERVED_SEC"
+    active_qqq=set((current_entry["snapshot"]["markets"]["US"]["macro"].get("researchPool") or {}).get("latestQQQSymbols",POOL_CONTRACT["baselineSymbols"]["US"]))
+    needs_us_live = any(stock["symbol"] in active_qqq and stock["symbol"] in POOL_CONTRACT["baselineSymbols"]["US"] and not stock.get("marketEvent") and stock["financial"].get("date_basis") != "LIVE_OBSERVED_SEC"
                         for stock in current_entry["snapshot"]["markets"]["US"]["stocks"])
     if not needs_us_live and all(usable_bank_close(current_entry["snapshot"]["markets"][market]) and batch["day"] <= current_entry["snapshot"]["markets"][market]["macro"]["marketAsOf"]
            and not macro_refresh_required(current_entry["snapshot"]["markets"][market]["macro"])

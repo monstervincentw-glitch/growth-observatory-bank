@@ -736,14 +736,19 @@ def render_dashboard(store, portfolio, transactions, block, entry_batch, transit
         st.dataframe(history[::-1], hide_index=True, use_container_width=True)
         st.subheader("A／B 與背離研究")
         st.caption("新增股票使用銀行版候選研究；持股估值與出場追蹤獨立更新。")
-        if st.checkbox("讀取銀行版候選研究", key="candidates-" + portfolio["id"]):
+        if portfolio["market"] == "US":
+            try:
+                candidate_entry, _, _ = research_snapshot()
+                from shared.pool_membership import render_pool
+                render_pool(st, candidate_entry["snapshot"]["markets"]["US"],
+                            supplier=lambda: research_snapshot()[0]["snapshot"]["markets"]["US"], refresh=research_snapshot.clear)
+            except Exception:
+                st.caption("QQQ 預判資料暫時無法讀取，現有持股監控持續顯示。")
+        if st.checkbox("檢視 A／B 配置與背離明細", key="candidates-" + portfolio["id"]):
             try:
                 candidate_entry, _, _ = research_snapshot()
                 candidate_block = candidate_entry["snapshot"]["markets"][portfolio["market"]]
                 candidate_value = portfolio_value(account, candidate_block)
-                if portfolio["market"] == "US":
-                    from shared.pool_membership import render_pool
-                    render_pool(st, candidate_block)
             except Exception:
                 st.warning("銀行版候選研究暫時無法讀取，持股更新仍可繼續。")
             else:
@@ -808,7 +813,7 @@ def private_store():
     return PortfolioSheets(sheets_client(info), private_id)
 
 
-@st.cache_data(ttl=180, show_spinner=False)
+@st.cache_data(ttl=60, show_spinner=False)
 def research_snapshot():
     client = sheets_client(dict(st.secrets["google_service_account"]))
     return latest_research(client)
@@ -911,6 +916,19 @@ except Exception:
         for m in ("US", "TW")}}}
     research_source, research_issues = "暫無研究資料", []
 snapshot = entry["snapshot"]
+
+@st.fragment(run_every="60s")
+def automatic_held_status():
+    try:
+        from private_publication import cached_read
+        current=cached_read(store.book)
+        if current["revision"] != entry["batch"]:
+            st.rerun()
+        st.caption("持股與出場狀態每60秒讀取最新已發布結果。")
+    except Exception:
+        st.caption("持股狀態先沿用最後成功資料，稍後自動重讀。")
+
+automatic_held_status()
 try:
     private_data = cached_portfolio_records()
     st.session_state["_last_good_private_snapshot"] = private_data
@@ -1016,4 +1034,5 @@ try:
 except Exception as exc:
     update_details.error("這個組合目前無法完成對帳或顯示，已停止分析：" + public_error(exc))
     st.stop()
+
 

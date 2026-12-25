@@ -124,26 +124,9 @@ def pool_rows(block, signal_available=True):
             "首次納入追蹤":item["firstSeenAt"],"QQQ名單日期":item["sourceAsOf"]})
     return rows
 
-def render_pool(st, block, signal_available=True):
-    pool=block.get("macro",{}).get("researchPool") or {}
-    if not pool:return
-    count=len(CONTRACT["baselineSymbols"]["US"])+len(pool["members"])
-    if pool.get("selectionPolicy")==SELECTION_POLICY:
-        selected=set(pool["latestQQQSymbols"])
-        observed=sum(s["symbol"] in selected for s in block["stocks"])
-        st.caption(f"QQQ 研究池 {len(selected)} 檔・已接入行情／財報 {observed} 檔・另保留池外追蹤 {len(block['stocks'])-observed} 檔・名單日期 {pool.get('sourceAsOf','待確認')}")
-    else:
-        st.caption(f"舊聯集追蹤名冊 {count} 檔・尚未完成 QQQ 選股母體修正")
-    if pool.get("sourceError"):st.caption("QQQ 名單來源待更新，保留原追蹤名單。")
-    with st.expander("QQQ 完整成分股・選股結果與資料",expanded=True):
-        st.caption("當期排名只接受 QQQ 股票成分；池外資料保留追蹤。名單首次觀測時間不視為歷史納入日期。")
-        rows=pool_rows(block,signal_available)
-        st.dataframe(rows,hide_index=True,use_container_width=True)
-        if rows:
-            import csv,io
-            text=io.StringIO();writer=csv.DictWriter(text,fieldnames=list(rows[0]));writer.writeheader();writer.writerows(rows)
-            st.download_button("下載完整 QQQ 篩選資料 CSV",text.getvalue().encode("utf-8-sig"),
-                               "QQQ_screening_"+str(block["macro"].get("marketAsOf",""))+".csv","text/csv")
+def render_pool(st, block, signal_available=True, supplier=None, refresh=None):
+    from shared.predictive_screening import render
+    render(st,block,signal_available,supplier,refresh)
 
 SELECTION_POLICY = "qqq-current-v1"
 
