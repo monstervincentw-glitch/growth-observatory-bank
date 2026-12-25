@@ -19,7 +19,9 @@ def candidates(snapshot):
     observed = {s['symbol'] for s in block['stocks']}
     return [m for m in pool.get('members', [])
             if m['symbol'] in pool.get('latestQQQSymbols', [])
-            and m['symbol'] not in observed and not m.get(KEY)
+            and m['symbol'] not in observed and (not m.get(KEY) or
+                (m[KEY].get('at') == '2026-12-25T01:15:06.187665+00:00'
+                 and m.get('inspectedAt', '') < '2026-12-25T01:15:06'))
             and m.get('lastAttemptDay') == DAY
             and isinstance(m.get('eligibleAfter'), str) and m['eligibleAfter'] <= DAY
             and any('最新完整行情 2026-12-23，目標 2026-12-24 尚待補齊' in r
@@ -38,7 +40,10 @@ def run(book, node=None):
         selected = [m['symbol'] for m in work]
         at = datetime.now(timezone.utc).isoformat()
         for member in work:
+            previous=member.get(KEY)
             member[KEY] = {'at': at, 'maximumAdditionalAttempts': 1,
+                           'deferredReservation': previous,
+                           'savedBenchmark': 'qqq-reference-20261224.json',
                            'reason': 'Verified closing-auction recovery now available'}
         checkpoint = envelope(entry['snapshot'])
         if len(checkpoint) > 300:
@@ -54,7 +59,7 @@ def run(book, node=None):
                                 str(source), str(target)], cwd=ROOT, check=True, timeout=600)
                 outcome = json.loads(target.read_text())
             if outcome.get('unchanged'):
-                print(json.dumps({'qqq_close_repair_deferred': outcome.get('reason', 'NO_WORK')}), flush=True)
+                print(json.dumps({'qqq_close_repair_deferred': outcome.get('reason', 'NO_WORK'), 'error': outcome.get('error')}), flush=True)
                 return
             incoming = decode_envelope(outcome['rows'])
             if len(outcome['rows']) > 300 or incoming['snapshot']['markets']['TW'] != entry['snapshot']['markets']['TW']:

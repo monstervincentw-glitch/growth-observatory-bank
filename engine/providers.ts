@@ -310,7 +310,7 @@ export async function refreshInstrument(old:Instrument,context:RefreshContext,re
 export async function inspectPoolMember(member:any,context:RefreshContext){
  const bars=await yahoo(member.symbol,'US',context.cutoff,undefined,1);
  const at=new Date().toISOString(),last=bars.at(-1)!;
- const quote={priceDate:last.date,close:last.close,history_sessions:bars.length};
+ const quote={priceDate:last.date,close:last.close,history_sessions:bars.length,...(last.closingEvidence?{source:'Yahoo 收盤撮合核對',closingEvidence:last.closingEvidence}:{})};
  let financial:Financial|undefined,entryGate:any,industry:string|undefined;
  try{
  if(member.cik){
@@ -345,6 +345,6 @@ export async function inspectPoolMember(member:any,context:RefreshContext){
   history:bars.slice(-90).map(b=>({date:b.date,close:b.adjClose})),financial:f,three_report_entry:entryGate,
   features,rankScore:null,observedAt:at,financialObservedAt:at,sourceQuality:'official_sec_and_yahoo',
   integrity:true,sourceError:null,marketEvent:null,priceSource:'Yahoo',lastAttemptAt:at,
-  priceValidation:{cutoff:context.cutoff,validatedAt:at,mode:'source_verified'}};
+  priceValidation:{cutoff:context.cutoff,validatedAt:at,mode:'source_verified',...(last.closingEvidence?{closingEvidence:last.closingEvidence}:{})}};
  return {summary,instrument};
 }
