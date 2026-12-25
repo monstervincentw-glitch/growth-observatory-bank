@@ -137,6 +137,16 @@ def markets(market, block, signal_available, latest_quotes=None):
     if market == "US":
         render_pool(st, block, signal_available)
     stocks = block["stocks"]
+    if market == "US":
+        selected=set((block["macro"].get("researchPool") or {}).get("latestQQQSymbols",[]))
+        if selected:
+            outside=[stock for stock in stocks if stock["symbol"] not in selected]
+            stocks=[stock for stock in stocks if stock["symbol"] in selected]
+            if outside:
+                with st.expander("池外舊股追蹤・不參與 QQQ 選股",expanded=False):
+                    st.caption("這些標的不計入 QQQ 候選排行；既有持股仍可檢查出場條件。")
+                    table([{"代號":stock["symbol"],"公司":stock["name"],"行情日":stock["priceDate"],
+                            "追蹤原因":"｜".join(stock["evaluation"].get("reasons") or [])} for stock in outside],label="池外追蹤")
     quotes = (latest_quotes or {}).get("quotes", {})
     macro = block["macro"]
     funding = {"red": "紅燈", "non_red": "非紅燈", "unknown": "待確認"}.get(
