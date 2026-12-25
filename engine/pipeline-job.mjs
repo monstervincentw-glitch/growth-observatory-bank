@@ -3,7 +3,7 @@ import {installSourceCache} from './source-cache.mjs';
 const sourceCache=installSourceCache();
 // Daily transport adapter. Strategy calculations remain in the existing engine.
 import {readFile, writeFile} from 'node:fs/promises';
-import {yahoo, refreshMacro, refreshInstrument, priceFeatures, confirmedInactive} from './providers.ts';
+import {yahoo, yahooReference, refreshMacro, refreshInstrument, priceFeatures, confirmedInactive} from './providers.ts';
 import {evaluate, rankInstruments} from './rules.ts';
 import {project, envelope} from './project.mjs';
 import {verifyMarketInputs, requirePublishable} from './publication.mjs';
@@ -118,7 +118,7 @@ export async function calculate(input, progress = () => {}, providers = {}) {
   const names = market === 'TW' ? ['0052'] : ['QQQ', 'SOXX', 'IGV'];
   const benchmarks = {};
   for (const name of names) {
-    benchmarks[name] = await (providers.yahoo||yahoo)(market === 'TW' ? '0052.TW' : name, market, batch.day);
+    benchmarks[name] = await (providers.yahoo||yahooReference)(market === 'TW' ? '0052.TW' : name, market, batch.day);
     if (benchmarks[name].at(-1)?.date !== batch.day) throw Error('基準行情尚未到齊：' + name);
   }
   progress({stage: 'macro'});
