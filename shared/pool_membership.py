@@ -48,7 +48,7 @@ def validate_membership(market, stocks, macro, generated):
             raise ValueError("新增股票不得倒填過去訊號")
     return len(symbols)
 
-def pool_rows(block):
+def pool_rows(block, signal_available=True):
     pool=block.get("macro",{}).get("researchPool") or {}
     observed={s["symbol"]:s for s in block.get("stocks",[])}
     rows=[]
@@ -62,9 +62,20 @@ def pool_rows(block):
                 items[symbol]={"symbol":symbol,"name":stock.get("name",symbol),
                     "sourceAsOf":pool.get("sourceAsOf"),"firstSeenAt":pool.get("verifiedAt"),
                     "eligibleAfter":None,"financialStatus":stock.get("financial",{}).get("financial_status"),"reasons":[]}
+    if pool.get("selectionPolicy")==SELECTION_POLICY:
+        items={k:v for k,v in items.items() if k in set(pool.get("latestQQQSymbols",[]))}
     for item in sorted(items.values(),key=lambda m:m["symbol"]):
         s=observed.get(item["symbol"])
         q=item.get("quote") or {}
+        f=(s or {}).get("financial") or {}
+        e=(s or {}).get("evaluation") or {}
+        state={}
+        if s and e and f:
+            from shared.candidates import candidate_status
+            state=candidate_status(s,block["macro"],signal_available)
+        reasons=list(dict.fromkeys((item.get("reasons") or [])+(e.get("reasons") or [])+(state.get("reasons") or [])))
+        if not s and not reasons:reasons=["尚未取得本日正式驗證資料"]
+        pct=lambda key:round(f[key]*100,2) if isinstance(f.get(key),(int,float)) else None
         rows.append({"代號":item["symbol"],"公司":item["name"],
             "狀態":("池外追蹤・不參與QQQ選股" if pool.get("selectionPolicy") and item["symbol"] not in pool.get("latestQQQSymbols",[])
                    else "已接入研究計算" if s else "追蹤中・資料待補"),
@@ -73,11 +84,20 @@ def pool_rows(block):
             "可用交易日":s["features"]["history_sessions"] if s else q.get("history_sessions"),
             "財報狀態":status_names.get(item.get("financialStatus"),"待取得／核對"),
             "最早參與選股日期":item.get("eligibleAfter"),
-            "原因":"｜".join(item.get("reasons") or []),
+            "選股結果":state.get("entry_label","資料待補"),
+            "排名":(s or {}).get("researchRank",{}).get("rank") if (s or {}).get("researchRank") else None,
+            "財報期末":f.get("latest_period"),
+            "營收TTM年增(%)":pct("revenue_growth"),
+            "最新季營收年增(%)":pct("quarterly_growth"),
+            "營益率(%)":pct("operating_margin"),
+            "營業現金流率(%)":pct("cfo_margin"),
+            "三份財報":state.get("three_report_status","待取得"),
+            "資金狀態":state.get("funding",block["macro"].get("decision","unknown")),
+            "原因":"｜".join(reasons),
             "首次納入追蹤":item["firstSeenAt"],"QQQ名單日期":item["sourceAsOf"]})
     return rows
 
-def render_pool(st, block):
+def render_pool(st, block, signal_available=True):
     pool=block.get("macro",{}).get("researchPool") or {}
     if not pool:return
     count=len(CONTRACT["baselineSymbols"]["US"])+len(pool["members"])
@@ -88,9 +108,15 @@ def render_pool(st, block):
     else:
         st.caption(f"舊聯集追蹤名冊 {count} 檔・尚未完成 QQQ 選股母體修正")
     if pool.get("sourceError"):st.caption("QQQ 名單來源待更新，保留原追蹤名單。")
-    with st.expander("QQQ 成分股與資料狀態",expanded=False):
+    with st.expander("QQQ 完整成分股・選股結果與資料",expanded=True):
         st.caption("當期排名只接受 QQQ 股票成分；池外資料保留追蹤。名單首次觀測時間不視為歷史納入日期。")
-        st.dataframe(pool_rows(block),hide_index=True,use_container_width=True)
+        rows=pool_rows(block,signal_available)
+        st.dataframe(rows,hide_index=True,use_container_width=True)
+        if rows:
+            import csv,io
+            text=io.StringIO();writer=csv.DictWriter(text,fieldnames=list(rows[0]));writer.writeheader();writer.writerows(rows)
+            st.download_button("下載完整 QQQ 篩選資料 CSV",text.getvalue().encode("utf-8-sig"),
+                               "QQQ_screening_"+str(block["macro"].get("marketAsOf",""))+".csv","text/csv")
 
 SELECTION_POLICY = "qqq-current-v1"
 

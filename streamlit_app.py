@@ -18,7 +18,7 @@ from bank_layout import (event_drawdown_chart, funding_dashboard, header, layout
 # Streamlit may keep imported helpers across an entry-point reload. Install the
 # coordinated QQQ reader/validator revision together, once per server process.
 import shared.pool_membership as _pool_helpers
-if getattr(_pool_helpers, "_reader_revision", None) != "20261224-qqq-selection":
+if getattr(_pool_helpers, "_reader_revision", None) != "20261225-qqq-report":
     import shared.validation as _research_validation
     import sheets_data as _sheets_reader
     import shared.candidates as _candidate_helpers
@@ -28,7 +28,7 @@ if getattr(_pool_helpers, "_reader_revision", None) != "20261224-qqq-selection":
     reload(_sheets_reader)
     reload(_candidate_helpers)
     reload(_history_view)
-    _pool_helpers._reader_revision = "20261224-qqq-selection"
+    _pool_helpers._reader_revision = "20261225-qqq-report"
 
 from sheets_data import BASE, SnapshotReader, fetch_rows, read_gzip
 from shared.validation import health
@@ -135,7 +135,7 @@ def funding_details(macro):
 def markets(market, block, signal_available, latest_quotes=None):
     """Forward-looking market watch; historical backtests remain separate."""
     if market == "US":
-        render_pool(st, block)
+        render_pool(st, block, signal_available)
     stocks = block["stocks"]
     quotes = (latest_quotes or {}).get("quotes", {})
     macro = block["macro"]
@@ -818,9 +818,7 @@ def update_status(state, quote=None, block=None, signal_available=False):
         last_date = info.get("date") or "待核對"
         if info.get("reason"):
             count = sum(e.get("code") == "MISSING_FILING_EVIDENCE" for e in errors)
-            if info.get("usable"):
-                summaries.append(f"{label}{info['reason']}")
-            elif count:
+            if count:
                 summaries.append(f"{label}資料待驗證（{count} 檔財報），沿用上一個已驗證策略批次。")
             elif info.get("marketWide"):
                 summaries.append(f"{label}資料待驗證；沿用 {last_date}")
@@ -864,7 +862,7 @@ def update_status(state, quote=None, block=None, signal_available=False):
                 issue = stock.get("sourceWarning") or stock.get("sourceError")
                 if issue:
                     st.warning(f"{stock['symbol']}：{issue}")
-        st.caption(f"畫面批次 ↔ Sheets：{'吻合' if sheet_batch == state.get('batch') and sheet_checksum == state.get('checksum') else '待同步'} · Sheets 批次 {sheet_batch or '讀取失敗'}")
+        st.caption(f"GitHub → Sheets：{'吻合' if sheet_batch == state.get('batch') and sheet_checksum == state.get('checksum') else '待同步'} · Sheets 批次 {sheet_batch or '讀取失敗'}")
         for market, info in state["markets"].items():
             label = "美股" if market == "US" else "台股"
             count = lambda value: "—" if value is None else value
@@ -882,9 +880,7 @@ def update_status(state, quote=None, block=None, signal_available=False):
             if not info.get("reason"):
                 continue
             errors = info.get("errors") or []
-            if info.get("usable"):
-                st.caption("研究批次已通過檢查，僅部分行情待補；受影響個股暫停新買入訊號。")
-            elif any(e.get("code") == "MISSING_FILING_EVIDENCE" for e in errors):
+            if any(e.get("code") == "MISSING_FILING_EVIDENCE" for e in errors):
                 st.caption("新財報缺少可核對的公告時點與版本資料，保留已驗證批次；不可用未證實的財報產生正式買入訊號。")
             elif info.get("marketWide"):
                 st.caption("全市場資料更新未通過，保留已驗證批次。")
@@ -982,8 +978,6 @@ def market_page():
     # historical backtest context. Keep it prominent ONLY on this page.
     if data is not None:
         funding_dashboard(data["markets"][market]["macro"])
-    else:
-        st.warning("全球資金溫度資料目前無法驗證，請勿將未知狀態視為未觸發。")
     # Load the two independent public files concurrently.
     with ThreadPoolExecutor(max_workers=2) as pool:
         attempts=pool.submit(runner_attempts)
