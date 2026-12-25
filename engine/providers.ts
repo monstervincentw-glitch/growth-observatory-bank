@@ -1,4 +1,4 @@
-import {referenceRows,confirmReferenceClose} from './reference-close.mjs';
+import {referenceRows,confirmReferenceClose,savedReferenceClose} from './reference-close.mjs';
 import {monitoredFetch,reportedRateLimit} from './update-diagnostics.mjs';
 import {captureFinMindIncome} from './tw-financial-reconciliation.mjs';
 type Diagnostic = (code:number|string,provider?:string)=>void;
@@ -86,7 +86,7 @@ export async function yahooReference(ticker:string,market:Market,cutoff:string):
  const data=await readJSON(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(ticker)}?period1=${start}&period2=${end}&interval=1d&events=div%2Csplits`);
  const result=referenceRows(data,ticker,cutoff);
  for(const issue of result.issues){
-  const rows=await finmind('USStockPrice',ticker,issue.date,issue.date);
+  const rows=(await savedReferenceClose(ticker,issue.date))??await finmind('USStockPrice',ticker,issue.date,issue.date);
   const index=result.bars.findIndex(b=>b.date===issue.date);
   result.bars[index]=confirmReferenceClose(result.bars[index],rows,ticker);
  }
