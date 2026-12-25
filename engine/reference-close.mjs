@@ -1,3 +1,5 @@
+import {readFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
 // Industry-relative benchmarks consume close/adjusted close only. Never invent
 // an ETF high/low when two feeds repeat an internally impossible daily bound.
 import {dailyBoundsAgree} from './quality.ts';
@@ -34,4 +36,12 @@ export function confirmReferenceClose(bar,raw,ticker){
  const r=rows[0],same=(a,b)=>Number.isFinite(b)&&b>0&&Math.abs(a-b)<=1e-5*Math.max(a,b);
  if(!same(bar.open,Number(r.Open))||!same(bar.close,Number(r.Close)))throw Error('Independent reference open/close mismatch');
  return {...bar,referenceEvidence:{source:'Yahoo daily + FinMind USStockPrice',date:bar.date,primaryClose:bar.close,secondaryClose:Number(r.Close),boundsVerified:false,usage:'INDUSTRY_RELATIVE_CLOSE_ONLY_NOT_TRADE_OHLC'}};
+}
+
+export async function savedReferenceClose(ticker,day){
+ let book;try{book=JSON.parse(await readFile(new URL('../data/reference-close-evidence.json',import.meta.url),'utf8'));}catch(error){if(error.code==='ENOENT')return null;throw error;}
+ const item=book[ticker]?.[day];if(!item)return null;
+ if(book.schema!==1||!item.url.startsWith('https://api.finmindtrade.com/api/v4/data?')||createHash('sha256').update(item.raw).digest('hex')!==item.sha256)throw Error('Saved reference source hash mismatch');
+ const response=JSON.parse(item.raw);if(response.status!==200||!Array.isArray(response.data))throw Error('Invalid saved reference response');
+ return response.data;
 }

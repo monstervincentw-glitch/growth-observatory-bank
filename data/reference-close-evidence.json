@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "IGV": {
+    "2026-12-24": {
+      "url": "https://api.finmindtrade.com/api/v4/data?dataset=USStockPrice&data_id=IGV&start_date=2026-12-24&end_date=2026-12-24",
+      "sha256": "c1c8a7e6874d0e8a6173231e1e0caf0eacc156ab9ddf986d8df3245909db0c06",
+      "raw": "{\"msg\":\"success\",\"status\":200,\"data\":[{\"date\":\"2026-12-24\",\"stock_id\":\"IGV\",\"Adj_Close\":104.87,\"Close\":104.87,\"High\":105.14,\"Low\":104.1,\"Open\":104.03,\"Volume\":1924770}]}",
+      "usage": "CONFIRM_RAW_OPEN_CLOSE_ONLY_BOUNDS_UNVERIFIED"
+    }
+  }
+}
