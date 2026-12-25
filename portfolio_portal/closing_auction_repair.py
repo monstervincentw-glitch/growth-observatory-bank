@@ -32,7 +32,7 @@ def run(book, node=None):
     from research import decode_envelope
     from pool_check import envelope
     from pipeline_worker import ROOT, ensure_node, write_rows
-    for group in range(5):
+    for group in range(6):
         entry = decode_envelope(book.values_get('bank_snapshot!A1:E300').get('values', []))
         work = candidates(entry['snapshot'])[:8]
         if not work:
