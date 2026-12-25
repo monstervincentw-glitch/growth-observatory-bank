@@ -445,8 +445,13 @@ def run_cycle(client, node, seed):
                 failed = True
                 continue
         elif state.get("attempts", 0) >= 3 or time.time() < state.get("nextRetry", 0):
-            failed = True
-            continue
+            from reference_repair_retry import authorize_retry
+            previous=book.values_get("pipeline_status!A2:M2").get("values",[])
+            previous_error=str(previous[0][8]) if previous and len(previous[0])>8 else ""
+            repaired=authorize_retry(state,market,day,previous_error,now(),ROOT/"data/reference-close-evidence.json")
+            if not repaired:
+                failed = True
+                continue
         state["attempts"] += 1
         state["nextRetry"] = time.time() + 20 * 60
         if market == "TW" and day == clock.date().isoformat():
