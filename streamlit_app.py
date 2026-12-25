@@ -1045,6 +1045,14 @@ with st.container(key="bank-content"):
         for market,label in (("US","美股"),("TW","台股")):
             coverage=data["markets"][market]["macro"].get("quoteCoverage",{})
             if coverage.get("status")=="PARTIAL":
-                st.warning(f"{label}部分更新：{coverage['updated']} 檔成功，{coverage['retained']} 檔保留前次資料（{'、'.join(coverage['affected'])}）；異常個股暫停新買入訊號。")
+                pool=data["markets"][market]["macro"].get("researchPool",{})
+                if market=="US" and pool.get("selectionPolicy")=="qqq-current-v1":
+                    selected=set(pool["latestQQQSymbols"])
+                    affected=[symbol for symbol in coverage["affected"] if symbol in selected]
+                    outside=[symbol for symbol in coverage["affected"] if symbol not in selected]
+                    if affected:st.warning("QQQ 成分股行情待核對："+"、".join(affected)+"；暫停這些股票的新買入訊號。")
+                    if outside:st.caption("池外舊股行情待核對："+"、".join(outside)+"。QQQ 資料完成數見下方完整清單。")
+                else:
+                    st.warning(f"{label}部分更新：{coverage['updated']} 檔成功，{coverage['retained']} 檔保留前次資料（{'、'.join(coverage['affected'])}）；異常個股暫停新買入訊號。")
     refresh.button("重新讀取資料", on_click=clear_research_caches)
     page.run()

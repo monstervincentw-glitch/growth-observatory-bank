@@ -1,7 +1,8 @@
 import {installSourceCache} from './source-cache.mjs';
 installSourceCache();
 import {readFile,writeFile} from 'node:fs/promises';
-import {inspectPoolMember,yahoo} from './providers.ts';
+import {inspectPoolMember} from './providers.ts';
+import {poolBenchmark} from './pool-benchmark.mjs';
 import {evaluate,rankInstruments} from './rules.ts';
 import {BASE_US} from '../shared/pool-membership.mjs';
 import {validateResearch} from '../shared/research-validator.mjs';
@@ -21,7 +22,7 @@ export function eligibleMembers(pool,day,limit=8){
     (a.inspectedAt||'').localeCompare(b.inspectedAt||'')||(b.weight||0)-(a.weight||0)||a.symbol.localeCompare(b.symbol))
   .slice(0,limit);
 }
-export async function refreshPool(snapshot,{inspect=inspectPoolMember,benchmark=yahoo,clock=()=>new Date().toISOString(),limit=8,reservedSymbols}={}){
+export async function refreshPool(snapshot,{inspect=inspectPoolMember,benchmark=poolBenchmark,clock=()=>new Date().toISOString(),limit=8,reservedSymbols}={}){
  const before=snapshot.markets.US,pool=before.macro.researchPool;
  if(!pool)return {unchanged:true};
  const day=before.macro.marketAsOf,work=reservedSymbols?pool.members.filter(m=>reservedSymbols.includes(m.symbol)&&collectibleMember(m,pool,day)).slice(0,8):eligibleMembers(pool,day,limit);
@@ -29,7 +30,7 @@ export async function refreshPool(snapshot,{inspect=inspectPoolMember,benchmark=
  const next=structuredClone(snapshot),block=next.markets.US,p=block.macro.researchPool;
  const observations=new Map(block.stocks.map(s=>[s.symbol,s]));
  let reference=[];
- try{reference=await benchmark('QQQ','US',day);}catch{return {unchanged:true,reason:'QQQ_BENCHMARK_UNAVAILABLE'};}
+ try{reference=await benchmark('QQQ','US',day);}catch(error){return {unchanged:true,reason:'QQQ_BENCHMARK_UNAVAILABLE',error:String(error.message||error).slice(0,200)};}
  if(reference.at(-1)?.date!==day)return {unchanged:true,reason:'QQQ_BENCHMARK_DATE_NOT_READY'};
  const benchmarks={QQQ:reference};
  const context={market:'US',cutoff:day,benchmarks,macro:block.macro,createdAt:clock()};

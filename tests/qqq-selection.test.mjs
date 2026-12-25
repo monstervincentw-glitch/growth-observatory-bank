@@ -11,7 +11,8 @@ const raw=JSON.parse(readFileSync(new URL('../docs/qqq-holdings-20261222.json',i
 function fixture(){
  const s=input(),at=new Date().toISOString();
  const selected=raw.holdings.filter(r=>['COM','ADR','DRNY'].includes(r.securityTypeCode)).map(r=>r.ticker).sort();
- const day=new Date().toISOString().slice(0,10);let d=new Date(day+'T12:00:00Z');while([0,6].includes(d.getUTCDay()))d=new Date(+d-86400000);
+ // A fully closed session in both markets, including before New York midnight.
+ const day=new Date(Date.now()-86400000).toISOString().slice(0,10);let d=new Date(day+'T12:00:00Z');while([0,6].includes(d.getUTCDay()))d=new Date(+d-86400000);
  const cutoff=d.toISOString().slice(0,10);
  for(const block of Object.values(s.markets)){
   Object.assign(block.macro,{marketAsOf:cutoff,lastMarketPublishedAt:at,status:"vintage_verified",macro_stress:0,legacyStress:0,categoryStates:{rates:0,conditions:0,inflation:0},scoreRange:[0,0],decision:"non_red"});
