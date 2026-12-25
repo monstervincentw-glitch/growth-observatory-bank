@@ -1,0 +1,359 @@
+{
+  "schema": 1,
+  "market": "US",
+  "checkDate": "2026-12-26",
+  "marketLocalDate": "2026-12-25",
+  "lastTradingDate": "2026-12-24",
+  "at": "2026-12-25 23:08:39 UTC",
+  "status": "PREVIEW_VERIFIED_RESEARCH_PARTIAL",
+  "holiday": {
+    "date": "2026-12-25",
+    "source": "https://www.nyse.com/trade/hours-calendars",
+    "newCloseExpected": false
+  },
+  "priorityChecks": {
+    "immediateQQQButtonClicked": true,
+    "buyViewVerified": true,
+    "sellCheckViewVerified": true,
+    "automaticRefreshObserved": {
+      "beforeTaipei": "2026-12-26T07:04:52+08:00",
+      "afterTaipei": "2026-12-26T07:05:53+08:00",
+      "configured": "st.fragment(run_every=60s)",
+      "networkMarketCollection": false
+    },
+    "readOnlyPreviewMatchesSavedEngine": true,
+    "counts": {
+      "buy": 41,
+      "watch": 9,
+      "exit": 36,
+      "buy_preview": 6,
+      "unknown": 9
+    },
+    "total": 101,
+    "previewNames": [
+      {
+        "代號": "ALAB",
+        "行情日": "2026-12-23",
+        "財報期末": "2026-09-30",
+        "策略預判": "預判買入・資料待更新",
+        "待更新項目": "行情沿用 2026-12-23；採已保存財報 2026-09-30；三份財報趨勢待補；流動性資料待更新；估值資料待更新",
+        "預判資料截止": "2026-12-23"
+      },
+      {
+        "代號": "ARM",
+        "行情日": "2026-12-23",
+        "財報期末": "2026-09-30",
+        "策略預判": "預判買入・資料待更新",
+        "待更新項目": "行情沿用 2026-12-23；採已保存財報 2026-09-30；三份財報趨勢待補；流動性資料待更新；估值資料待更新",
+        "預判資料截止": "2026-12-23"
+      },
+      {
+        "代號": "CEG",
+        "行情日": "2026-12-23",
+        "財報期末": "2026-06-30",
+        "策略預判": "預判買入・資料待更新",
+        "待更新項目": "行情沿用 2026-12-23；採已保存財報 2026-06-30；三份財報趨勢待補；流動性資料待更新；估值資料待更新",
+        "預判資料截止": "2026-12-23"
+      },
+      {
+        "代號": "MELI",
+        "行情日": "2026-12-23",
+        "財報期末": "2026-09-30",
+        "策略預判": "預判買入・資料待更新",
+        "待更新項目": "行情沿用 2026-12-23；採已保存財報 2026-09-30；三份財報趨勢待補；流動性資料待更新；估值資料待更新",
+        "預判資料截止": "2026-12-23"
+      },
+      {
+        "代號": "SHOP",
+        "行情日": "2026-12-23",
+        "財報期末": "2026-09-30",
+        "策略預判": "預判買入・資料待更新",
+        "待更新項目": "行情沿用 2026-12-23；採已保存財報 2026-09-30；三份財報趨勢待補；流動性資料待更新；估值資料待更新",
+        "預判資料截止": "2026-12-23"
+      },
+      {
+        "代號": "SNDK",
+        "行情日": "2026-12-23",
+        "財報期末": "2026-10-02",
+        "策略預判": "預判買入・資料待更新",
+        "待更新項目": "行情沿用 2026-12-23；採已保存財報 2026-10-02；三份財報趨勢待補；流動性資料待更新；估值資料待更新",
+        "預判資料截止": "2026-12-23"
+      }
+    ]
+  },
+  "research": {
+    "date": "2026-12-24",
+    "publishedAt": "2026-12-25T01:24:57.627Z",
+    "sheetBatch": "v29-e95f8bc572dc9e65",
+    "beforeBatch": "v29-e95f8bc572dc9e65",
+    "afterBatch": "v29-e95f8bc572dc9e65",
+    "sha": "e95f8bc572dc9e65dbe664c40ce5baafae6e1156c0562bdae22e2373ba48ed15",
+    "parts": 17,
+    "checksumVerified": true,
+    "top": [
+      "MU",
+      "WDC",
+      "PLTR",
+      "NVDA",
+      "STX",
+      "APP",
+      "AVGO",
+      "AMAT",
+      "ADI",
+      "LITE"
+    ],
+    "previousTop": [
+      "MU",
+      "WDC",
+      "NVDA",
+      "STX",
+      "APP",
+      "AVGO",
+      "LITE",
+      "AMAT",
+      "ADI",
+      "TXN"
+    ],
+    "newToTop": [
+      "PLTR"
+    ],
+    "leftTop": [
+      "TXN"
+    ],
+    "quoteCoverage": {
+      "expected": 127,
+      "updated": 125,
+      "retained": 1,
+      "inactive": 1,
+      "affected": [
+        "SITM"
+      ],
+      "lastCompleteDate": "2026-12-04"
+    },
+    "coverageLimitation": "Legacy mixed-scope quoteCoverage is not evidence of all 101 QQQ names complete. Public UI 127 successful conflicts with retained/inactive metadata.",
+    "formalQQQConnected": 76,
+    "remainingQQQ": 25,
+    "selectionCount": 101,
+    "sourceDate": "2026-12-24",
+    "sourceHash": "55fcde222db26ff27a75cb72da455f9f01ddc9924285f9cab97ee527dde0c757",
+    "source": "https://dng-api.invesco.com/cache/v1/accounts/en_US/shareclasses/QQQ/holdings/fund?idType=ticker&interval=monthly&productType=ETF",
+    "policy": "qqq-current-v1"
+  },
+  "pipeline": [
+    "US",
+    "2026-12-24",
+    "PARTIAL",
+    "published",
+    87,
+    89,
+    4,
+    "2026-12-25T00:59:08.894615+00:00",
+    "{\"status\": \"PARTIAL\", \"day\": \"2026-12-24\", \"expected\": 89, \"updated\": 87, \"inactive\": 1, \"retained\": 1, \"affected\": [\"SITM\"], \"lastCompleteDate\": \"2026-12-04\"}",
+    1798161383.654384,
+    0,
+    88,
+    "v29-ed4f91f889ba9735"
+  ],
+  "sources": {
+    "bankUIEqualsSheetBatch": true,
+    "gitReleaseUSDate": "2026-12-23",
+    "gitReleaseUSMatches": false,
+    "gitReleaseTWMatches": false,
+    "gitFallbackStillBehind": true,
+    "genericAttemptLegacy": true,
+    "attemptsJSONAt": "2026-12-24T19:38:14.000527Z"
+  },
+  "scopeVerification": {
+    "outsideArchivedRows": 51,
+    "outsidePriceFormulasEnabled": 0,
+    "researchCollectorFiltersQQQBeforeIO": true,
+    "outsidePrivateHoldingsReadFromOwnerLedger": true,
+    "privateAccountCount": 2,
+    "privatePositionEntries": 20,
+    "privateUniqueCount": 11,
+    "privateSymbolsOmitted": true
+  },
+  "private": {
+    "revision": "a3aa0380d26eb13c",
+    "at": "2026-12-25T23:06:07.076539+00:00",
+    "heldStatus": {
+      "valuationDate": "2026-12-24",
+      "pricePending": [],
+      "financialPending": [],
+      "financialCheckedAt": "2026-12-25T23:06:06.107309+00:00",
+      "fundingCheckedAt": "2026-12-25T23:06:06.755673+00:00"
+    },
+    "checksComplete": 11,
+    "accounts": [
+      {
+        "nav": "2026-12-24",
+        "value": "2026-12-24",
+        "signal": "2026-12-24",
+        "holdingsCount": 10,
+        "statusCounts": {
+          "未觸發出場條件": 10
+        },
+        "exitCount": 0
+      },
+      {
+        "nav": "2026-12-24",
+        "value": "2026-12-24",
+        "signal": "2026-12-24",
+        "holdingsCount": 10,
+        "statusCounts": {
+          "未觸發出場條件": 10
+        },
+        "exitCount": 0
+      }
+    ]
+  },
+  "nav": [
+    {
+      "last": "2026-12-24",
+      "missing": []
+    },
+    {
+      "last": "2026-12-24",
+      "missing": []
+    }
+  ],
+  "funding": {
+    "status": "vintage_verified",
+    "ruleVersion": "grouped-2of3-20261111-tristate",
+    "liveMacroPolicy": "post-release-20261121",
+    "marketAsOf": "2026-12-24",
+    "macro_vintage_date": "2026-12-24",
+    "observedAt": "2026-12-25T00:56:54.303Z",
+    "calculatedAt": "2026-12-25T00:56:54.303Z",
+    "macro_stress": 0,
+    "legacyStress": 0,
+    "decision": "non_red",
+    "lastMarketPublishedAt": "2026-12-25T01:24:57.627Z",
+    "marketComplete": false,
+    "cpi_yoy": 0.03732507237058669,
+    "cpi_3m_annualized": 0.037200159070821304,
+    "real_yield": 2.86,
+    "real_yield_90d_change": 0.10000000000000009,
+    "fed_funds": 3.88,
+    "fed_funds_90d_change": 0.25,
+    "financial_conditions": -0.438,
+    "financial_conditions_90d_change": 0.08200000000000002,
+    "quoteCoverage": {
+      "status": "PARTIAL",
+      "day": "2026-12-24",
+      "expected": 127,
+      "updated": 125,
+      "inactive": 1,
+      "retained": 1,
+      "affected": [
+        "SITM"
+      ],
+      "lastCompleteDate": "2026-12-04"
+    },
+    "dataBasis": "RESEARCH_ESTIMATED",
+    "researchEstimates": [
+      {
+        "series": "CPIAUCSL",
+        "date": "2025-10-01",
+        "value": 324.65374237023667,
+        "dataStatus": "ESTIMATED_INTERPOLATED",
+        "method": "geometric_interpolation",
+        "seasonalAdjustment": "SA",
+        "source": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=CPIAUCSL&vintage_date=2026-12-24",
+        "vintageDate": "2026-12-24",
+        "neighbours": [
+          {
+            "date": "2025-09-01",
+            "value": 324.245
+          },
+          {
+            "date": "2025-11-01",
+            "value": 325.063
+          }
+        ],
+        "neighboursAvailableAt": "2025-12-18T13:30:00Z",
+        "firstObservedAt": "2026-12-25T00:56:54.303Z",
+        "availableAt": "2026-12-25T00:56:54.303Z",
+        "usage": "LIVE_RESEARCH_ONLY_NOT_HISTORICAL_PIT"
+      }
+    ],
+    "categoryStates": {
+      "rates": 0,
+      "conditions": 0,
+      "inflation": 0
+    },
+    "scoreRange": [
+      0,
+      0
+    ],
+    "seriesMeta": {
+      "CPIAUCSL": {
+        "observationDate": "2026-11-01",
+        "vintageDate": "2026-12-24",
+        "publicationAt": null,
+        "availableBy": "2026-12-25T00:56:54.303Z",
+        "acquiredAt": "2026-12-25T00:56:54.303Z"
+      },
+      "FEDFUNDS": {
+        "observationDate": "2026-11-01",
+        "vintageDate": "2026-12-24",
+        "publicationAt": null,
+        "availableBy": "2026-12-25T00:56:54.303Z",
+        "acquiredAt": "2026-12-25T00:56:54.303Z"
+      },
+      "DFII10": {
+        "observationDate": "2026-12-22",
+        "vintageDate": "2026-12-24",
+        "publicationAt": null,
+        "availableBy": "2026-12-25T00:56:54.303Z",
+        "acquiredAt": "2026-12-25T00:56:54.303Z"
+      },
+      "NFCI": {
+        "observationDate": "2026-12-18",
+        "vintageDate": "2026-12-24",
+        "publicationAt": null,
+        "availableBy": "2026-12-25T00:56:54.303Z",
+        "acquiredAt": "2026-12-25T00:56:54.303Z"
+      }
+    },
+    "warning": null
+  },
+  "performanceUS": {
+    "status": "NO_NEW_DATA",
+    "through": "2026-12-23",
+    "requested": "2026-12-23",
+    "detail": "Completed shared Sheets batch",
+    "valuationThrough": "2026-12-23"
+  },
+  "vgt": {
+    "through": "2026-12-07",
+    "batch": "etf-4bce1843442ad5cc",
+    "allThreeImportDataBatchMatched": true,
+    "lastActualSyncAt": "2026-12-25T23:06:49.196629Z",
+    "status": "WAITING_FOR_PERFORMANCE",
+    "failure": "\nNot equal to tolerance rtol=0, atol=1e-12\n\nMismatched elements: 1 / 1 (100%)\nMax absolute difference among violations: 0.00366348\nMax relative difference among violations: 0.00366348\n ACTUAL: array(0.996337)\n DESIRED: array(1.)"
+  },
+  "recovery": {
+    "newSourceDownloads": 0,
+    "quotesAdded": 0,
+    "noSuccessfulKeysFetchedAgain": true,
+    "noNewMarketCloseToRecover": true,
+    "noNewGlobalFailureComparedWithPrior": true,
+    "staleGitFallbackNotOverwrittenWithMixedTWEnvelope": true
+  },
+  "sourceVersions": {
+    "bankCode": "cc64838d9f25cc9333af6590414b8aa46be72aaf",
+    "privateLive": "f9c8b3eca342942ee10597ac0c6403456bf6d2fe",
+    "previewCode": "9db55a45c07fe6f6781cb74d1d8f753a4566e2f1",
+    "savedFinancialEvidence": "3160d3c62ef1954c3d6f4e7597153cb7ef7cda8a"
+  },
+  "writes": {
+    "sheets": 0,
+    "nav": 0,
+    "transactions": 0,
+    "code": 0,
+    "deployments": 0,
+    "schedules": 0,
+    "TW": 0
+  }
+}
