@@ -82,6 +82,7 @@ def pool_rows(block, signal_available=True):
             if (observation and saved.get("asOfClose", "9999")<=block["macro"].get("marketAsOf", "")
                     and (not item.get("cik") or str(item["cik"])==str(observation["cik"]))):
                 f=observation["financial"]
+                if not q:q=observation.get("quote") or {}
                 financial_source="已核對保存財報・正式選股待驗證"
                 financial_cutoff=saved["asOfClose"]
         e=(s or {}).get("evaluation") or {}
@@ -97,6 +98,7 @@ def pool_rows(block, signal_available=True):
                    else "已接入研究計算" if s else "追蹤中・資料待補"),
             "行情日":s["priceDate"] if s else q.get("priceDate"),
             "收盤":s["close"] if s else q.get("close"),
+            "行情資料來源":"正式發布行情" if s else q.get("source","觀測行情・檢查中"),
             "可用交易日":s["features"]["history_sessions"] if s else q.get("history_sessions"),
             "財報狀態":status_names.get(item.get("financialStatus"),"待取得／核對"),
             "最早參與選股日期":item.get("eligibleAfter"),
