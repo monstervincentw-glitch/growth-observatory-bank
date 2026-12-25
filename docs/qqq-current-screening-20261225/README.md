@@ -26,3 +26,11 @@ The bank site displays all roster lines, prices and their dates, comparable fina
 - Formal snapshot schema, membership, privacy, rank and signal consistency validated before export.
 
 The final counts and unresolved reasons are recorded separately after all groups finish. A pending row does not mean the company failed the investment rules.
+
+## Priority update completed
+
+The two production sites now show immediate QQQ screening with 41 confirmed buy candidates and 6 additional dated buy previews (ALAB, ARM, CEG, MELI, SHOP and SNDK) from the 2026-12-24 publication. Missing latest-session validation remains visible beside the forward view. The immediate-screen button was exercised on both sites; the bank decision time advanced to Taipei 09:44:21 on 2026-12-25. Saved-result status reads refresh every 60 seconds.
+
+All 51 outside-QQQ public quote rows now contain fixed archival values with ARCHIVED_OUTSIDE_QQQ status and no GOOGLEFINANCE formulas; readback confirmed the 119 other rows including the header were unchanged. Public research source acquisition and continuation processing exclude outside-QQQ names. Personal holdings, including any outside names, remain dynamically selected by the private ledger worker. Its post-deploy held update completed through 2026-12-24 with zero new source requests, preserving all held-position monitoring. The existing daily check task was updated to the same priority and universe rules with its schedule retained.
+
+Historical backtest work was deferred. Raw legacy data are archived rather than erased; they do not create new tracking requests.

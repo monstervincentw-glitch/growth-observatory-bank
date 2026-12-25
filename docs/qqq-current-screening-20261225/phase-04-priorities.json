@@ -1,12 +1,28 @@
 {
-  "priority": ["Immediate QQQ predictive screening and automatic status updates", "Outside-QQQ acquisition only in the private held-position worker", "Historical backtests later"],
-  "predictiveSignals": {"buyConfirmed":41,"buyPreviewWithDatedInputs":6,"exitOrNoBuy":36,"universe":101},
+  "priority": [
+    "Immediate QQQ predictive screening and automatic status updates",
+    "Outside-QQQ acquisition only in the private held-position worker",
+    "Historical backtests later"
+  ],
+  "predictiveSignals": {
+    "buyConfirmed": 41,
+    "buyPreviewWithDatedInputs": 6,
+    "exitOrNoBuy": 36,
+    "universe": 101
+  },
   "previewUses": "Existing verified available financials, latest saved prices and current funding decision; pending data does not erase a directional view",
   "noFabrication": "Unknown required inputs remain labeled; no missing values become zeros or fabricated prices",
-  "publicResearchOutsideRequests":0,
-  "legacyQuoteFormulaRowsToPause":51,
+  "publicResearchOutsideRequests": 0,
+  "legacyQuoteFormulaRowsToPause": 51,
   "privateHeldSelection": "Derived from live private ledger positions, never a public hardcoded holdings list",
-  "autoStatusSeconds":60,
-  "heldReadCacheSeconds":60,
-  "stage":"PREPARED_AND_TESTED"
+  "autoStatusSeconds": 60,
+  "heldReadCacheSeconds": 60,
+  "stage": "LIVE_AND_UI_VERIFIED",
+  "bankCommit": "382c7b329fda27a31e7bdc3d6cc6bc5d9a0fee91",
+  "privateCommit": "f9c8b3eca342942ee10597ac0c6403456bf6d2fe",
+  "privateDeploy": "dep-dcmsj759fdbs73c0glag",
+  "pausedQuoteRowsReadBack": 51,
+  "sourceFormulaRowsUnchanged": 119,
+  "lastObservedBankDecisionTimeTaipei": "2026-12-25 09:44:21",
+  "dailyAutomationScopeUpdated": true
 }
