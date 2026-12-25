@@ -18,7 +18,7 @@ from bank_layout import (event_drawdown_chart, funding_dashboard, header, layout
 # Streamlit may keep imported helpers across an entry-point reload. Install the
 # coordinated QQQ reader/validator revision together, once per server process.
 import shared.pool_membership as _pool_helpers
-if getattr(_pool_helpers, "_reader_revision", None) != "20261225-qqq-report":
+if getattr(_pool_helpers, "_reader_revision", None) != "20261225-qqq-report-data":
     import shared.validation as _research_validation
     import sheets_data as _sheets_reader
     import shared.candidates as _candidate_helpers
@@ -28,7 +28,7 @@ if getattr(_pool_helpers, "_reader_revision", None) != "20261225-qqq-report":
     reload(_sheets_reader)
     reload(_candidate_helpers)
     reload(_history_view)
-    _pool_helpers._reader_revision = "20261225-qqq-report"
+    _pool_helpers._reader_revision = "20261225-qqq-report-data"
 
 from sheets_data import BASE, SnapshotReader, fetch_rows, read_gzip
 from shared.validation import health

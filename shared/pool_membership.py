@@ -1,4 +1,5 @@
 """Versioned, additive live membership; archived cohorts remain readable."""
+from functools import lru_cache
 import hashlib
 import json
 from datetime import datetime
@@ -48,6 +49,12 @@ def validate_membership(market, stocks, macro, generated):
             raise ValueError("新增股票不得倒填過去訊號")
     return len(symbols)
 
+@lru_cache(maxsize=1)
+def saved_financial_observations():
+    path=Path(__file__).resolve().parents[1]/"data/qqq-financial-observations-20261223.json"
+    try:return json.loads(path.read_text())
+    except (OSError,ValueError):return {}
+
 def pool_rows(block, signal_available=True):
     pool=block.get("macro",{}).get("researchPool") or {}
     observed={s["symbol"]:s for s in block.get("stocks",[])}
@@ -68,6 +75,15 @@ def pool_rows(block, signal_available=True):
         s=observed.get(item["symbol"])
         q=item.get("quote") or {}
         f=(s or {}).get("financial") or {}
+        financial_source="正式發布資料" if s else "待取得"
+        financial_cutoff=block["macro"].get("marketAsOf") if s else None
+        if not s:
+            saved=saved_financial_observations();observation=saved.get("securities",{}).get(item["symbol"])
+            if (observation and saved.get("asOfClose", "9999")<=block["macro"].get("marketAsOf", "")
+                    and (not item.get("cik") or str(item["cik"])==str(observation["cik"]))):
+                f=observation["financial"]
+                financial_source="已核對保存財報・正式選股待驗證"
+                financial_cutoff=saved["asOfClose"]
         e=(s or {}).get("evaluation") or {}
         state={}
         if s and e and f:
@@ -87,6 +103,8 @@ def pool_rows(block, signal_available=True):
             "選股結果":state.get("entry_label","資料待補"),
             "排名":(s or {}).get("researchRank",{}).get("rank") if (s or {}).get("researchRank") else None,
             "財報期末":f.get("latest_period"),
+            "財報資料來源":financial_source,
+            "財報核對截止":financial_cutoff,
             "營收TTM年增(%)":pct("revenue_growth"),
             "最新季營收年增(%)":pct("quarterly_growth"),
             "營益率(%)":pct("operating_margin"),
