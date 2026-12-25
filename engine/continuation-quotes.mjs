@@ -1,7 +1,7 @@
 // Only prices and missing original weekly macro vintages; never refetch financials.
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {gzipSync,gunzipSync} from 'node:zlib';
-import {yahoo,finmind,readMacroVintage} from './providers.ts';
+import {yahoo,yahooReference,finmind,readMacroVintage} from './providers.ts';
 import {financialVersions} from './financial-versions.mjs';
 import {archiveEtf} from './replay-export.mjs';
 import {envelope} from './project.mjs';
@@ -21,7 +21,7 @@ for(const market of markets){
  try {
  const block=snapshot.markets[market], day=block.macro.marketAsOf;
  benchmarks[market]={...runtime[market]?.benchmarks};
- for(const name of market==='US'?['QQQ','SOXX','IGV']:['0052'])if(benchmarks[market][name]?.at(-1)?.date!==day)benchmarks[market][name]=await yahoo(market==='TW'?'0052.TW':name,market,day);
+ for(const name of market==='US'?['QQQ','SOXX','IGV']:['0052'])if(benchmarks[market][name]?.at(-1)?.date!==day)benchmarks[market][name]=await yahooReference(market==='TW'?'0052.TW':name,market,day);
  if(market==='US'){
   const feedPath=root+'/etf-inputs/'+day+'.json';
   let existing;try{existing=JSON.parse(await readFile(feedPath,'utf8'));}catch{}

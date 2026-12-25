@@ -1,3 +1,4 @@
+import {referenceRows,confirmReferenceClose} from './reference-close.mjs';
 import {threeReportMetrics} from './three-report-entry.mjs';
 import {monitoredFetch,reportedRateLimit} from './update-diagnostics.mjs';
 import {captureFinMindIncome} from './tw-financial-reconciliation.mjs';
@@ -76,6 +77,22 @@ export async function yahoo(ticker:string,market:Market,cutoff:string,diagnostic
  }
  return validateBars(rows,minimumSessions).bars;
 }
+export async function yahooReference(ticker:string,market:Market,cutoff:string):Promise<Bar[]>{
+ if(market!=='US')return yahoo(ticker,market,cutoff);
+ try{return await yahoo(ticker,market,cutoff);}catch(error){
+  if(!/日線|盤中行情/.test(String(error instanceof Error?error.message:error)))throw error;
+ }
+ const end=Math.floor((ms(cutoff)+2*dayms)/1000),start=Math.floor((ms(cutoff)-850*dayms)/1000);
+ const data=await readJSON(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(ticker)}?period1=${start}&period2=${end}&interval=1d&events=div%2Csplits`);
+ const result=referenceRows(data,ticker,cutoff);
+ for(const issue of result.issues){
+  const rows=await finmind('USStockPrice',ticker,issue.date,issue.date);
+  const index=result.bars.findIndex(b=>b.date===issue.date);
+  result.bars[index]=confirmReferenceClose(result.bars[index],rows,ticker);
+ }
+ return result.bars;
+}
+
 export async function finmind(dataset:string,symbol?:string,start='2018-01-01',end=iso(Date.now()),diagnostic?:Diagnostic){
  const q=new URLSearchParams({dataset,start_date:start,end_date:end});if(symbol)q.set('data_id',symbol);
  const obj=await readJSON('https://api.finmindtrade.com/api/v4/data?'+q,{},diagnostic);
