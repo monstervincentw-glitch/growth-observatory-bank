@@ -1,0 +1,14 @@
+{
+  "dateLocal": "2026-12-25",
+  "rootCause": "IGV benchmark invalid daily low blocked US pipeline before all stock updates",
+  "privateCodeCommit": "b24ca909ab625a1d554840f6dc6e0e2360b9cf45",
+  "mainCodeCommit": "ac972eb59d5fa42cecba526703aa3b3c9e72837a",
+  "deployId": "dep-dcmrohl6e07s73drnt90",
+  "deployStatus": "BUILD_IN_PROGRESS",
+  "endToEndComplete": false,
+  "offlineActualReferenceSessions": 586,
+  "testsPassed": 7,
+  "individualStockOHLCGuardsChanged": false,
+  "fabricatedBounds": false,
+  "publicDataRequests": 6
+}

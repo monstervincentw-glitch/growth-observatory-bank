@@ -1,0 +1,23 @@
+[
+  {
+    "symbol": "QQQ",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/QQQ?period1=1798070400&period2=1798156800&interval=1d&events=div%2Csplits",
+    "status": "SUCCESS",
+    "attempts": 1,
+    "sha256": "aa35eecc091ab0d3e0a64bc7a69e51aa9ec09ca1f34ffca88a74f3a2372291fb"
+  },
+  {
+    "symbol": "SOXX",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/SOXX?period1=1798070400&period2=1798156800&interval=1d&events=div%2Csplits",
+    "status": "SUCCESS",
+    "attempts": 1,
+    "sha256": "211da46f38a1367f4a1fcde723af9d00be1a65f5d8e54de69812cfd5631e75b9"
+  },
+  {
+    "symbol": "IGV",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/IGV?period1=1798070400&period2=1798156800&interval=1d&events=div%2Csplits",
+    "status": "SUCCESS",
+    "attempts": 1,
+    "sha256": "e41a80dfc469772c4dcad524ef0132f6e7aa2e8a8def6bbcafe9968b6f1f8a2d"
+  }
+]
