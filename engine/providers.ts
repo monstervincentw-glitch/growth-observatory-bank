@@ -1,3 +1,4 @@
+import {needsClosingAuction,recoverClosingAuction} from './closing-auction.mjs';
 import {referenceRows,confirmReferenceClose,savedReferenceClose} from './reference-close.mjs';
 import {monitoredFetch,reportedRateLimit} from './update-diagnostics.mjs';
 import {captureFinMindIncome} from './tw-financial-reconciliation.mjs';
@@ -53,7 +54,13 @@ async function corroborateYahooBounds(ticker:string,bar:Bar,diagnostic?:Diagnost
 
 export async function yahoo(ticker:string,market:Market,cutoff:string,diagnostic?:Diagnostic,minimumSessions=252):Promise<Bar[]>{
  const end=Math.floor((ms(cutoff)+2*dayms)/1000),start=Math.floor((ms(cutoff)-850*dayms)/1000);
- const obj=await readJSON(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(ticker)}?period1=${start}&period2=${end}&interval=1d&events=div%2Csplits`,{},diagnostic);
+ let obj=await readJSON(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(ticker)}?period1=${start}&period2=${end}&interval=1d&events=div%2Csplits`,{},diagnostic);
+ let closingEvidence:any=null;
+ if(market==='US'&&needsClosingAuction(obj,ticker,cutoff)){
+  const first=Date.parse(cutoff+'T00:00:00Z')/1000;
+  const auction=await readJSON(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(ticker)}?period1=${first}&period2=${first+86400}&interval=5m&includePrePost=false`,{},diagnostic);
+  const recovered=recoverClosingAuction(obj,auction,ticker,cutoff);obj=recovered.data;closingEvidence=recovered.evidence;
+ }
  const x=obj.chart?.result?.[0];if(!x)throw new Error('行情來源沒有有效結果');
  const q=x.indicators.quote[0],adj=x.indicators.adjclose?.[0]?.adjclose;
  const zone=market==='US'?'America/New_York':'Asia/Taipei';
@@ -62,7 +69,7 @@ export async function yahoo(ticker:string,market:Market,cutoff:string,diagnostic
  for(let k=0;k<x.timestamp.length;k++){
   const p=fmt.formatToParts(new Date(x.timestamp[k]*1000));const val=(t:string)=>p.find(v=>v.type===t)!.value;const d=`${val('year')}-${val('month')}-${val('day')}`;
   if(d>cutoff||!(q.open[k]>0&&q.close[k]>0&&adj?.[k]>0&&q.volume[k]>0))continue;
-  rows.push({date:d,time:x.timestamp[k]*1000,open:q.open[k],close:q.close[k],adjClose:adj[k],adjOpen:q.open[k]*adj[k]/q.close[k],volume:q.volume[k],high:q.high[k],low:q.low[k]});
+  rows.push({date:d,time:x.timestamp[k]*1000,open:q.open[k],close:q.close[k],adjClose:adj[k],adjOpen:q.open[k]*adj[k]/q.close[k],volume:q.volume[k],high:q.high[k],low:q.low[k],...(closingEvidence?.date===d?{closingEvidence}:{})});
  }
  if(market==='US')for(const [i,bar] of rows.entries()){
   if(!Number.isFinite(bar.high)||!Number.isFinite(bar.low)||dailyBoundsAgree(bar))continue;

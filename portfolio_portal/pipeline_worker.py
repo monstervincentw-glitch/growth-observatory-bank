@@ -552,6 +552,11 @@ def run_once():
         refresh_pool_members(client.open_by_key(BOOK),None)
     except Exception as error:
         print(json.dumps({'qqq_pool_error':type(error).__name__}),flush=True)
+    try:
+        from closing_auction_repair import run as repair_missing_closes
+        repair_missing_closes(client.open_by_key(BOOK))
+    except Exception as error:
+        print(json.dumps({'qqq_close_repair_error':type(error).__name__}),flush=True)
     complete=bool(held.get('complete')) and bank and vgt['status']=='COMPLETE'
     report={'complete':complete,'nextRetry':held.get('nextRetry',time.time()+900)}
     if os.environ.get('PRIVATE_JOB_RESULT_PATH'):
