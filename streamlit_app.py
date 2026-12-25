@@ -18,7 +18,7 @@ from bank_layout import (event_drawdown_chart, funding_dashboard, header, layout
 # Streamlit may keep imported helpers across an entry-point reload. Install the
 # coordinated QQQ reader/validator revision together, once per server process.
 import shared.pool_membership as _pool_helpers
-if getattr(_pool_helpers, "_reader_revision", None) != "20261225-qqq-report-data-v3":
+if getattr(_pool_helpers, "_reader_revision", None) != "20261225-qqq-predictive-v1":
     import shared.validation as _research_validation
     import sheets_data as _sheets_reader
     import shared.candidates as _candidate_helpers
@@ -28,7 +28,7 @@ if getattr(_pool_helpers, "_reader_revision", None) != "20261225-qqq-report-data
     reload(_sheets_reader)
     reload(_candidate_helpers)
     reload(_history_view)
-    _pool_helpers._reader_revision = "20261225-qqq-report-data-v3"
+    _pool_helpers._reader_revision = "20261225-qqq-predictive-v1"
 
 from sheets_data import BASE, SnapshotReader, fetch_rows, read_gzip
 from shared.validation import health
@@ -135,18 +135,13 @@ def funding_details(macro):
 def markets(market, block, signal_available, latest_quotes=None):
     """Forward-looking market watch; historical backtests remain separate."""
     if market == "US":
-        render_pool(st, block, signal_available)
+        render_pool(st, block, signal_available, supplier=lambda: (snapshot()[0] or {}).get("markets",{}).get("US",block), refresh=snapshot.clear)
     stocks = block["stocks"]
     if market == "US":
         selected=set((block["macro"].get("researchPool") or {}).get("latestQQQSymbols",[]))
         if selected:
             outside=[stock for stock in stocks if stock["symbol"] not in selected]
             stocks=[stock for stock in stocks if stock["symbol"] in selected]
-            if outside:
-                with st.expander("池外舊股追蹤・不參與 QQQ 選股",expanded=False):
-                    st.caption("這些標的不計入 QQQ 候選排行；既有持股仍可檢查出場條件。")
-                    table([{"代號":stock["symbol"],"公司":stock["name"],"行情日":stock["priceDate"],
-                            "追蹤原因":"｜".join(stock["evaluation"].get("reasons") or [])} for stock in outside],label="池外追蹤")
     quotes = (latest_quotes or {}).get("quotes", {})
     macro = block["macro"]
     funding = {"red": "紅燈", "non_red": "非紅燈", "unknown": "待確認"}.get(
@@ -1051,7 +1046,6 @@ with st.container(key="bank-content"):
                     affected=[symbol for symbol in coverage["affected"] if symbol in selected]
                     outside=[symbol for symbol in coverage["affected"] if symbol not in selected]
                     if affected:st.warning("QQQ 成分股行情待核對："+"、".join(affected)+"；暫停這些股票的新買入訊號。")
-                    if outside:st.caption("池外舊股行情待核對："+"、".join(outside)+"。QQQ 資料完成數見下方完整清單。")
                 else:
                     st.warning(f"{label}部分更新：{coverage['updated']} 檔成功，{coverage['retained']} 檔保留前次資料（{'、'.join(coverage['affected'])}）；異常個股暫停新買入訊號。")
     refresh.button("重新讀取資料", on_click=clear_research_caches)

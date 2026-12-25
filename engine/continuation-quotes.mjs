@@ -1,3 +1,4 @@
+import {activeResearch} from './active-research.mjs';
 // Only prices and missing original weekly macro vintages; never refetch financials.
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {gzipSync,gunzipSync} from 'node:zlib';
@@ -43,11 +44,11 @@ for(const market of markets){
   }
  }
  for(const stock of block.stocks){
-  if(stock.marketEvent)continue;
+  if(stock.marketEvent||!activeResearch(stock,block.macro))continue;
   registry[stock.symbol]=financialVersions(stock,stock,registry[stock.symbol],day+(market==='TW'?'T13:30:00+08:00':'T16:00:00-05:00'),new Date().toISOString());
  }
  await writeFile(root+'/financial-versions/'+market+'.json',JSON.stringify(registry));
- const active=block.stocks.filter(s=>!s.marketEvent);
+ const active=block.stocks.filter(s=>!s.marketEvent&&activeResearch(s,block.macro));
  for(let n=0;n<active.length;n+=3){
   await Promise.all(active.slice(n,n+3).map(async s=>{
    let bars=runtime[market]?.bars?.[s.symbol];

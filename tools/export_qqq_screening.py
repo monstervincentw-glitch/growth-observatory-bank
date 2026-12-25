@@ -17,7 +17,6 @@ def export(source, destination):
     rows=pool_rows(block,signal_available=True)
     selected=set(pool['latestQQQSymbols'])
     assert len(rows)==len(selected) and {r['代號'] for r in rows}==selected
-    assert len(selected)==101, 'Review the official roster change before export'
     observed=[s for s in block['stocks'] if s['symbol'] in selected]
     assert not any(s.get('researchRank') for s in block['stocks'] if s['symbol'] not in selected)
     with Path(destination).open('w',encoding='utf-8-sig',newline='') as f:

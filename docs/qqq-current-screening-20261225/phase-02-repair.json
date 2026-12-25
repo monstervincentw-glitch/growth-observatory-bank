@@ -1,0 +1,22 @@
+{
+  "scope": "Current QQQ constituents and existing stock-selection rules",
+  "rosterLines": 101,
+  "originalObserved": 51,
+  "pendingBeforeRepair": 50,
+  "targetedMissingCloseCohort": 44,
+  "sourceReference": "research-data/etf-inputs/2026-12-23.json plus acquired 2026-12-24 QQQ daily chart",
+  "sourceRequestsForSavedReference": 0,
+  "maximumTargetedGroups": 6,
+  "maximumMembersPerGroup": 8,
+  "maximumAdditionalConstituentAttempts": 1,
+  "initialDeferredReservation": {
+    "at": "2026-12-25T01:15:06.187665+00:00",
+    "reason": "QQQ_BENCHMARK_UNAVAILABLE",
+    "constituentRequests": 0
+  },
+  "bankCommit": "0ccfcd4ea2fac2387e671a83174cfcb9c8a86cad",
+  "writerCommit": "18c65b4fc2f0e9884bc29fcc2204d130e5135ad8",
+  "writerDeploy": "dep-dcms9dvb9u1s73efsv6g",
+  "privateReaderPreparedCommit": "016eec564eae9298c97276c64438c08c8175ab5c",
+  "status": "RUNNING_NOT_COMPLETE"
+}

@@ -1,0 +1,139 @@
+{
+  "marketAsOf": "2026-12-24",
+  "rosterAsOf": "2026-12-23",
+  "rosterSHA256": "0a7987ef183794dca1976dd0e0148218844fd27ae4fbb10e05e5c35001561806",
+  "generatedAt": "2026-12-25T01:24:57.627Z",
+  "qqqLines": 101,
+  "observed": 76,
+  "pending": 25,
+  "results": {
+    "符合進場條件": 41,
+    "基本面未達門檻": 22,
+    "交易條件不符": 5,
+    "財報資料不足": 5,
+    "三份財報趨勢轉弱・不新增": 3
+  },
+  "outsideTracked": 51,
+  "pendingReasons": {
+    "ALAB": [
+      "資料來源待確認：Auction print does not confirm settlement quote"
+    ],
+    "ANT": [
+      "有效行情 25 個交易日，未達原有 252 日門檻",
+      "財報期別或可比資料不足"
+    ],
+    "ARM": [
+      "資料來源待確認：Auction print does not confirm settlement quote"
+    ],
+    "ASML": [
+      "財報期別或可比資料不足"
+    ],
+    "CCEP": [
+      "財報期別或可比資料不足"
+    ],
+    "CEG": [
+      "資料來源待確認：Auction print does not confirm settlement quote"
+    ],
+    "CSX": [
+      "資料來源待確認：Auction print does not confirm settlement quote"
+    ],
+    "FER": [
+      "財報期別或可比資料不足"
+    ],
+    "HLT": [
+      "資料來源待確認：Auction print does not confirm settlement quote"
+    ],
+    "HONA": [
+      "有效行情 135 個交易日，未達原有 252 日門檻",
+      "財報期別或可比資料不足"
+    ],
+    "MDLN": [
+      "財報期別或可比資料不足"
+    ],
+    "MELI": [
+      "資料來源待確認：Auction print does not confirm settlement quote"
+    ],
+    "MRNA": [
+      "資料來源待確認：Auction print does not confirm settlement quote"
+    ],
+    "MSTR": [
+      "資料來源待確認：Auction print does not confirm settlement quote"
+    ],
+    "NBIS": [
+      "資料來源待確認：Auction print does not confirm settlement quote"
+    ],
+    "PDD": [
+      "財報期別或可比資料不足"
+    ],
+    "PEP": [
+      "資料來源待確認：Auction print does not confirm settlement quote"
+    ],
+    "PYPL": [
+      "資料來源待確認：Auction print does not confirm settlement quote"
+    ],
+    "RKLB": [
+      "資料來源待確認：Auction print does not confirm settlement quote"
+    ],
+    "SBUX": [
+      "資料來源待確認：Auction print does not confirm settlement quote"
+    ],
+    "SHOP": [
+      "資料來源待確認：Auction print does not confirm settlement quote"
+    ],
+    "SNDK": [
+      "資料來源待確認：Auction print does not confirm settlement quote"
+    ],
+    "SPCX": [
+      "有效行情 136 個交易日，未達原有 252 日門檻",
+      "財報期別或可比資料不足"
+    ],
+    "TRI": [
+      "財報期別或可比資料不足"
+    ],
+    "XEL": [
+      "財報期別或可比資料不足"
+    ]
+  },
+  "historicalBacktestComplete": false,
+  "csv": "QQQ_101_Screening_20261224.csv",
+  "batch": "v29-18253b65bea73f80",
+  "snapshotSHA256": "20826c348829fb13cbf769a0a6292a8beba601f9be5a134e360e78495e231a90",
+  "csvSHA256": "cc76b46efcfddd2789b66940fcbcb209419346247482420df6eba3db1a7244c7",
+  "closingEvidenceSymbols": [
+    "ABNB",
+    "ADP",
+    "AEP",
+    "AXON",
+    "CMCSA",
+    "CPRT",
+    "CTAS",
+    "DASH",
+    "EXC",
+    "FER",
+    "GEHC",
+    "GM",
+    "HON",
+    "KDP",
+    "KMB",
+    "LIN",
+    "MAR",
+    "MDLN",
+    "MDLZ",
+    "MNST",
+    "ORLY",
+    "PAYX",
+    "PDD",
+    "REGN",
+    "ROP",
+    "ROST",
+    "TMUS",
+    "TRI",
+    "VRTX"
+  ],
+  "completedRepairGroups": 6,
+  "attemptedMissingCloseMembers": 44,
+  "privateReaderCommit": "016eec564eae9298c97276c64438c08c8175ab5c",
+  "privateReaderDeploy": "dep-dcmsc4d9fdbs73bvm6l0",
+  "privateReaderDeploymentStatus": "live",
+  "status": "BOUNDED_REPAIR_COMPLETE_WITH_25_PENDING"
+}

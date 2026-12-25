@@ -1,0 +1,12 @@
+{
+  "priority": ["Immediate QQQ predictive screening and automatic status updates", "Outside-QQQ acquisition only in the private held-position worker", "Historical backtests later"],
+  "predictiveSignals": {"buyConfirmed":41,"buyPreviewWithDatedInputs":6,"exitOrNoBuy":36,"universe":101},
+  "previewUses": "Existing verified available financials, latest saved prices and current funding decision; pending data does not erase a directional view",
+  "noFabrication": "Unknown required inputs remain labeled; no missing values become zeros or fabricated prices",
+  "publicResearchOutsideRequests":0,
+  "legacyQuoteFormulaRowsToPause":51,
+  "privateHeldSelection": "Derived from live private ledger positions, never a public hardcoded holdings list",
+  "autoStatusSeconds":60,
+  "heldReadCacheSeconds":60,
+  "stage":"PREPARED_AND_TESTED"
+}
