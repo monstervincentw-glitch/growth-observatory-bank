@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "market": "US",
+  "sessionDate": "2026-12-28",
+  "checkedAt": "2026-12-29T07:07:00+08:00",
+  "status": "RECOVERY_IN_PROGRESS",
+  "scope": "QQQ-current; outside universe held-only, identities redacted",
+  "universe": {
+    "officialSourceAsOf": "2026-12-24",
+    "officialEquityCount": 101,
+    "officialMembershipMatchesSaved": true,
+    "policy": "qqq-current-v1"
+  },
+  "research": {
+    "batch": "v29-25fe42e94aa07bd4",
+    "marketAsOf": "2026-12-24",
+    "lastCompleteDate": "2026-12-04",
+    "latestAttempt": {
+      "at": "2026-12-28T23:00:24.272846+00:00",
+      "day": "2026-12-28",
+      "status": "FAILED",
+      "attempts": 1,
+      "error": "Yahoo HTTP 429; no bypass"
+    },
+    "capturedReference": {
+      "day": "2026-12-28",
+      "status": "PARTIAL_REFERENCE_QUOTES",
+      "updated": 38,
+      "legacyExpected": 89,
+      "inactive": 1,
+      "attemptTimes": [
+        "2026-12-28T22:04:29.161Z",
+        "2026-12-28T22:29:29.006Z",
+        "2026-12-28T22:49:29.307Z"
+      ],
+      "limitation": "Legacy capture metadata still validates archived outside-QQQ symbols; candidate scope remains QQQ."
+    },
+    "githubBackup": {
+      "usDate": "2026-12-23",
+      "releaseBlob": "66ba8f9c124a1db7c2bfbc86452f331e7ed79cbf"
+    }
+  },
+  "ui": {
+    "immediateScreeningVerified": true,
+    "autoSavedRead60sVerified": true,
+    "counts": {
+      "buy": 41,
+      "buyPreview": 6,
+      "weakOrSellReview": 36,
+      "watch": 9,
+      "unknown": 9
+    },
+    "basisDate": "2026-12-24",
+    "privateScreen": "Google login; owner Sheets read authorized"
+  },
+  "privateBefore": {
+    "revision": "5d25e9397b2c3eef",
+    "valuationTarget": "2026-12-28",
+    "updatedPrices": 8,
+    "retainedPrices": 3,
+    "financialChecksComplete": 11,
+    "persistentNavDate": "2026-12-24",
+    "missingSession": "2026-12-28",
+    "cooldownUntil": "2026-12-28T23:44:17.778092+00:00"
+  },
+  "recovery": {
+    "quoteSource": "Owner-authorized existing private live_quotes GOOGLEFINANCE formulas; saved same-day near-close reference observations",
+    "newNetworkPriceRequests": 0,
+    "navWrites": 0,
+    "ledgerWrites": 0,
+    "codeOrScheduleChanges": 0
+  },
+  "vgt": {
+    "through": "2026-12-07",
+    "batch": "etf-4bce1843442ad5cc",
+    "syncAt": "2026-12-28T23:00:43.361018182Z",
+    "syncStatus": "WAITING_FOR_PERFORMANCE",
+    "latestSavedValidation": "0.996337 vs 1; absolute difference 0.00366348, tolerance 1e-12",
+    "validationRecordAt": "2026-12-24T19:38:15.747394Z"
+  },
+  "stages": [
+    {
+      "stage": "source-inspection",
+      "status": "COMPLETE"
+    }
+  ]
+}
