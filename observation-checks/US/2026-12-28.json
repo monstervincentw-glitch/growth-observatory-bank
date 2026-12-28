@@ -2,14 +2,15 @@
   "schema": 1,
   "market": "US",
   "sessionDate": "2026-12-28",
-  "checkedAt": "2026-12-29T07:07:00+08:00",
-  "status": "RECOVERY_IN_PROGRESS",
+  "checkedAt": "2026-12-28T23:10:22Z",
+  "status": "PARTIAL_RECOVERY_COMPLETE",
   "scope": "QQQ-current; outside universe held-only, identities redacted",
   "universe": {
     "officialSourceAsOf": "2026-12-24",
     "officialEquityCount": 101,
     "officialMembershipMatchesSaved": true,
-    "policy": "qqq-current-v1"
+    "policy": "qqq-current-v1",
+    "officialPayloadHash": "55fcde222db26ff27a75cb72da455f9f01ddc9924285f9cab97ee527dde0c757"
   },
   "research": {
     "batch": "v29-25fe42e94aa07bd4",
@@ -38,7 +39,21 @@
     "githubBackup": {
       "usDate": "2026-12-23",
       "releaseBlob": "66ba8f9c124a1db7c2bfbc86452f331e7ed79cbf"
-    }
+    },
+    "top": [
+      "MU",
+      "WDC",
+      "PLTR",
+      "NVDA",
+      "STX",
+      "APP",
+      "AVGO",
+      "AMAT",
+      "ADI",
+      "LITE"
+    ],
+    "topChangesSinceLastCheck": [],
+    "previewIsNotVerified20261228Signal": true
   },
   "ui": {
     "immediateScreeningVerified": true,
@@ -68,7 +83,19 @@
     "newNetworkPriceRequests": 0,
     "navWrites": 0,
     "ledgerWrites": 0,
-    "codeOrScheduleChanges": 0
+    "codeOrScheduleChanges": 0,
+    "updated": 3,
+    "result": "COMPLETE_HELD_PRICES_ONLY",
+    "beforeRevision": "5d25e9397b2c3eef",
+    "afterRevision": "d4e21c25b16634ca",
+    "at": "2026-12-28T23:07:15.650732+00:00",
+    "sourceValidation": "Existing GOOGLEFINANCE price/time/currency formulas, USD, positive finite reference close, 2026-12-28 15:59-16:10 America/New_York, current authorized ledger; original apply_prices and project_account/exit rules; original envelope decode+encode checksum validated",
+    "privateSourceDetails": "Per-symbol prices/times/rows are saved only in the owner-authorized private_update_state assistantRecovery record.",
+    "stagesCountersAndHostCooldownUnchanged": true,
+    "bankRecoveryBlocked": "No new 2026-12-28 verified benchmark/OHLC cache from original engine; Yahoo 429. Google reference captures alone do not establish original technical/ranking inputs. No full-pool refetch.",
+    "navRecoveryBlocked": "Original Apps Script gnPoolQuotes gives archived shared-pool entries precedence over current private live_quotes. Original single writer ran and failed 3 times. No Apps Script execution capability exposed; latest-US-NAV manual/local writes prohibited.",
+    "researchRecoveryComplete": false,
+    "scope": "US held-only saved reference prices"
   },
   "vgt": {
     "through": "2026-12-07",
@@ -82,6 +109,137 @@
     {
       "stage": "source-inspection",
       "status": "COMPLETE"
+    },
+    {
+      "stage": "held-price-recovery",
+      "status": "COMPLETE",
+      "at": "2026-12-28T23:07:15.650732+00:00",
+      "checksum": "a67a8af73211b497ed972ec2a9f6ad00bd2b1ccbf001d7864052e8d2f33b3643",
+      "readbackVerified": true
+    },
+    {
+      "stage": "research-and-persistent-nav",
+      "status": "BLOCKED",
+      "retainedSavedSuccessfulBatches": true
     }
-  ]
+  ],
+  "privateAfter": {
+    "revision": "d4e21c25b16634ca",
+    "checksum": "a67a8af73211b497ed972ec2a9f6ad00bd2b1ccbf001d7864052e8d2f33b3643",
+    "referenceValuationDate": "2026-12-28",
+    "pricesUpdated": 11,
+    "pricesRetained": 0,
+    "financialPending": 0,
+    "financialTokensUnchanged": true,
+    "persistentNavDate": "2026-12-24",
+    "persistentNavMissing": [
+      "2026-12-28"
+    ],
+    "ownerOnlyDetailsStored": true,
+    "readbackAllPartsEqual": true,
+    "ledgerUnchanged": true,
+    "navUnchanged": true,
+    "twUnchanged": true,
+    "websiteSource": "private_update_state via original cached_read; browser remained at Google login"
+  },
+  "funding": {
+    "bank": {
+      "basisDate": "2026-12-24",
+      "decision": "non_red",
+      "staleForRequestedClose": true
+    },
+    "private": {
+      "basisDate": "2026-12-28",
+      "decision": "non_red",
+      "score": 0,
+      "categoryStates": {
+        "rates": 0,
+        "conditions": 0,
+        "inflation": 0
+      },
+      "values": {
+        "real_yield": 2.87,
+        "real_yield_90d_change": 0.040000000000000036,
+        "fed_funds": 3.88,
+        "fed_funds_90d_change": 0.25,
+        "financial_conditions": -0.438,
+        "financial_conditions_90d_change": 0.08200000000000002,
+        "cpi_yoy": 0.03732507237058669,
+        "cpi_3m_annualized": 0.037200159070821304
+      },
+      "seriesMeta": {
+        "CPIAUCSL": {
+          "observationDate": "2026-11-01",
+          "vintageDate": "2026-12-28",
+          "publicationAt": null,
+          "availableBy": "2026-12-28T22:59:57.284Z",
+          "acquiredAt": "2026-12-28T22:59:57.284Z"
+        },
+        "FEDFUNDS": {
+          "observationDate": "2026-11-01",
+          "vintageDate": "2026-12-28",
+          "publicationAt": null,
+          "availableBy": "2026-12-28T22:59:57.284Z",
+          "acquiredAt": "2026-12-28T22:59:57.284Z"
+        },
+        "DFII10": {
+          "observationDate": "2026-12-24",
+          "vintageDate": "2026-12-28",
+          "publicationAt": null,
+          "availableBy": "2026-12-28T22:59:57.284Z",
+          "acquiredAt": "2026-12-28T22:59:57.284Z"
+        },
+        "NFCI": {
+          "observationDate": "2026-12-18",
+          "vintageDate": "2026-12-28",
+          "publicationAt": null,
+          "availableBy": "2026-12-28T22:59:57.284Z",
+          "acquiredAt": "2026-12-28T22:59:57.284Z"
+        }
+      },
+      "estimates": [
+        {
+          "series": "CPIAUCSL",
+          "date": "2025-10-01",
+          "value": 324.65374237023667,
+          "dataStatus": "ESTIMATED_INTERPOLATED",
+          "method": "geometric_interpolation",
+          "seasonalAdjustment": "SA",
+          "source": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=CPIAUCSL&vintage_date=2026-12-28",
+          "vintageDate": "2026-12-28",
+          "neighbours": [
+            {
+              "date": "2025-09-01",
+              "value": 324.245
+            },
+            {
+              "date": "2025-11-01",
+              "value": 325.063
+            }
+          ],
+          "neighboursAvailableAt": "2025-12-18T13:30:00Z",
+          "firstObservedAt": "2026-12-28T22:59:57.284Z",
+          "availableAt": "2026-12-28T22:59:57.284Z",
+          "usage": "LIVE_RESEARCH_ONLY_NOT_HISTORICAL_PIT"
+        }
+      ],
+      "ruleVersion": "grouped-2of3-20261111-tristate"
+    }
+  },
+  "writes": {
+    "privateSnapshot": 1,
+    "researchSnapshot": 0,
+    "nav": 0,
+    "ledger": 0,
+    "code": 0,
+    "deployment": 0,
+    "schedule": 0,
+    "manualTW": 0
+  },
+  "sourceVersions": {
+    "bankCode": "cc64838d9f25cc9333af6590414b8aa46be72aaf",
+    "privateLive": "f9c8b3eca342942ee10597ac0c6403456bf6d2fe",
+    "previewCode": "9db55a45c07fe6f6781cb74d1d8f753a4566e2f1",
+    "savedFinancialEvidence": "3160d3c62ef1954c3d6f4e7597153cb7ef7cda8a"
+  }
 }

@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "type": "assistant_recovery",
+  "market": "US",
+  "day": "2026-12-28",
+  "scope": "HELD_SAVED_REFERENCE_PRICES_ONLY",
+  "status": "COMPLETE_HELD_PRICES_ONLY",
+  "researchRecoveryComplete": false,
+  "beforeBatch": "5d25e9397b2c3eef",
+  "afterBatch": "d4e21c25b16634ca",
+  "checksum": "a67a8af73211b497ed972ec2a9f6ad00bd2b1ccbf001d7864052e8d2f33b3643",
+  "at": "2026-12-28T23:07:15.650732+00:00",
+  "updated": 3,
+  "retained": 0,
+  "source": "Owner-authorized existing private Sheets live_quotes GOOGLEFINANCE formulas",
+  "sourceEvidence": "Dated per-symbol prices, source rows, timestamps and acquisition times are saved in the owner-only private_update_state assistantRecovery[US:2026-12-28]; no holding identities or private values are published here.",
+  "validation": "Existing GOOGLEFINANCE price/time/currency formulas, USD, positive finite reference close, 2026-12-28 15:59-16:10 America/New_York, current authorized ledger; original apply_prices and project_account/exit rules; original envelope decode+encode checksum validated",
+  "writeReadback": "All publication parts exact match; original checksum decoder passes",
+  "unchanged": [
+    "TW snapshot",
+    "TW showcase",
+    "requests",
+    "stages",
+    "host cooldowns",
+    "financialChecks",
+    "funding",
+    "ledger",
+    "persistent NAV"
+  ],
+  "persistentNav": {
+    "last": "2026-12-24",
+    "missing": [
+      "2026-12-28"
+    ],
+    "writer": "original Google-only Apps Script",
+    "writes": 0
+  },
+  "research": {
+    "status": "BLOCKED",
+    "retainedBatch": "v29-25fe42e94aa07bd4",
+    "basisDate": "2026-12-24",
+    "error": "Original benchmark source Yahoo HTTP 429; no verified new benchmark/OHLC cache and no host-cooldown bypass"
+  },
+  "checkedAt": "2026-12-28T23:10:22Z"
+}
