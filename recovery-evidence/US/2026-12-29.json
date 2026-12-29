@@ -1,0 +1,329 @@
+{
+  "schema": 1,
+  "market": "US",
+  "sessionDate": "2026-12-29",
+  "checkedAt": "2026-12-29 23:10:36 UTC",
+  "status": "PARTIAL_RECOVERY_COMPLETE",
+  "universe": {
+    "policy": "qqq-current-v1",
+    "officialSourceDate": "2026-12-28",
+    "count": 101,
+    "officialHash": "00df4fb97f1c8f94e43bd065283452f654c11f16f9065a263fa335f21db2d2d8",
+    "membershipMatches": true,
+    "connected": 90,
+    "pending": 11
+  },
+  "research": {
+    "batch": "v29-b387506524f2ea1b",
+    "date": "2026-12-28",
+    "partial": true,
+    "publishedAt": "2026-12-29T20:59:48.236Z",
+    "coverage": {
+      "status": "PARTIAL",
+      "day": "2026-12-28",
+      "expected": 141,
+      "updated": 90,
+      "inactive": 0,
+      "retained": 51,
+      "affected": [
+        "AAOI",
+        "ACLS",
+        "AEIS",
+        "AKAM",
+        "ALGM",
+        "AMKR",
+        "COHU",
+        "CRUS",
+        "DBX",
+        "DIOD",
+        "DOCU",
+        "DUOL",
+        "EBAY",
+        "ENPH",
+        "ETSY",
+        "FIVN",
+        "FORM",
+        "FSLR",
+        "GEN",
+        "GTM",
+        "ICHR",
+        "LCID",
+        "LSCC",
+        "MCHP",
+        "MDB",
+        "MGNI",
+        "MKSI",
+        "NTAP",
+        "NTNX",
+        "OKTA",
+        "ON",
+        "POWI",
+        "PTON",
+        "PUBM",
+        "RIVN",
+        "RMBS",
+        "ROKU",
+        "RPD",
+        "SEDG",
+        "SITM",
+        "SLAB",
+        "SMCI",
+        "SWKS",
+        "SYNA",
+        "TEAM",
+        "TENB",
+        "TTD",
+        "VECO",
+        "VIAV",
+        "ZM",
+        "ZS"
+      ],
+      "lastCompleteDate": "2026-12-04"
+    },
+    "latestAttempt": [
+      "US",
+      "2026-12-29",
+      "FAILED",
+      "daily_update",
+      0,
+      89,
+      1,
+      "2026-12-29T23:08:01.548081+00:00",
+      "{\"pipeline\":true,\"stage\":\"failed\",\"error\":\"來源HTTP 429: query1.finance.yahoo.com（來源限流，本次不連續重試）\"}\n",
+      1798586871.9449828
+    ],
+    "rawQuotes": {
+      "date": "2026-12-29",
+      "updated": 38,
+      "legacyExpected": 89,
+      "inactive": 1,
+      "lastAttemptAt": "2026-12-29T22:49:28.996Z"
+    },
+    "top": [
+      {
+        "symbol": "MU",
+        "rank": 1,
+        "date": "2026-12-28"
+      },
+      {
+        "symbol": "SNDK",
+        "rank": 2,
+        "date": "2026-12-28"
+      },
+      {
+        "symbol": "WDC",
+        "rank": 3,
+        "date": "2026-12-28"
+      },
+      {
+        "symbol": "PLTR",
+        "rank": 4,
+        "date": "2026-12-28"
+      },
+      {
+        "symbol": "NVDA",
+        "rank": 5,
+        "date": "2026-12-28"
+      },
+      {
+        "symbol": "STX",
+        "rank": 6,
+        "date": "2026-12-28"
+      },
+      {
+        "symbol": "APP",
+        "rank": 7,
+        "date": "2026-12-28"
+      },
+      {
+        "symbol": "ALAB",
+        "rank": 8,
+        "date": "2026-12-28"
+      },
+      {
+        "symbol": "AVGO",
+        "rank": 9,
+        "date": "2026-12-28"
+      },
+      {
+        "symbol": "AMAT",
+        "rank": 10,
+        "date": "2026-12-28"
+      }
+    ],
+    "newTop": [
+      "SNDK",
+      "ALAB"
+    ],
+    "leftTop": [
+      "ADI",
+      "LITE"
+    ],
+    "backupUSDate": "2026-12-23",
+    "noResearchRecoveryBecause": "Original benchmark source Yahoo HTTP429; no verified 12/29 benchmark/OHLC cache. No full-pool fetch or cooldown bypass."
+  },
+  "UI": {
+    "bankImmediateVerified": true,
+    "autoSavedReadVerified": true,
+    "buy": 45,
+    "buyPreview": 0,
+    "weakOrSellReview": 37,
+    "basisDate": "2026-12-28",
+    "privateScreen": "Google login; owner Sheets authorized"
+  },
+  "privateRecovery": {
+    "scope": "HELD_PRICES_ONLY",
+    "added": 3,
+    "held": 11,
+    "day": "2026-12-29",
+    "beforeEnvelope": "6069923c861550bb",
+    "afterEnvelope": "f8496908244e4803",
+    "checksum": "f8496908244e480334b15932ca7cf76dce71d6ea65edbc3a5b183d7d05fdc0ce",
+    "beforeRevision": "c607cdf671c72380",
+    "revision": "f9cc73b7d4ceeef8",
+    "at": "2026-12-29T23:09:44.640082+00:00",
+    "accounts": [
+      {
+        "nav": "2026-12-29",
+        "valuation": "2026-12-29",
+        "signal": "2026-12-29",
+        "statuses": {
+          "未觸發出場條件": 10
+        }
+      },
+      {
+        "nav": "2026-12-29",
+        "valuation": "2026-12-29",
+        "signal": "2026-12-29",
+        "statuses": {
+          "未觸發出場條件": 10
+        }
+      }
+    ],
+    "funding": {
+      "decision": "non_red",
+      "categoryStates": {
+        "rates": 0,
+        "conditions": 0,
+        "inflation": 0
+      },
+      "macro_vintage_date": "2026-12-29",
+      "seriesMeta": {
+        "CPIAUCSL": {
+          "observationDate": "2026-11-01",
+          "vintageDate": "2026-12-29",
+          "publicationAt": null,
+          "availableBy": "2026-12-29T23:07:39.956Z",
+          "acquiredAt": "2026-12-29T23:07:39.956Z"
+        },
+        "FEDFUNDS": {
+          "observationDate": "2026-11-01",
+          "vintageDate": "2026-12-29",
+          "publicationAt": null,
+          "availableBy": "2026-12-29T23:07:39.956Z",
+          "acquiredAt": "2026-12-29T23:07:39.956Z"
+        },
+        "DFII10": {
+          "observationDate": "2026-12-28",
+          "vintageDate": "2026-12-29",
+          "publicationAt": null,
+          "availableBy": "2026-12-29T23:07:39.956Z",
+          "acquiredAt": "2026-12-29T23:07:39.956Z"
+        },
+        "NFCI": {
+          "observationDate": "2026-12-18",
+          "vintageDate": "2026-12-29",
+          "publicationAt": null,
+          "availableBy": "2026-12-29T23:07:39.956Z",
+          "acquiredAt": "2026-12-29T23:07:39.956Z"
+        }
+      },
+      "real_yield": 2.87,
+      "real_yield_90d_change": -0.040000000000000036,
+      "fed_funds": 3.88,
+      "fed_funds_90d_change": 0.25,
+      "financial_conditions": -0.438,
+      "financial_conditions_90d_change": 0.08200000000000002,
+      "cpi_yoy": 0.03732507237058669,
+      "cpi_3m_annualized": 0.037200159070821304,
+      "researchEstimates": [
+        {
+          "series": "CPIAUCSL",
+          "date": "2025-10-01",
+          "value": 324.65374237023667,
+          "dataStatus": "ESTIMATED_INTERPOLATED",
+          "method": "geometric_interpolation",
+          "seasonalAdjustment": "SA",
+          "source": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=CPIAUCSL&vintage_date=2026-12-29",
+          "vintageDate": "2026-12-29",
+          "neighbours": [
+            {
+              "date": "2025-09-01",
+              "value": 324.245
+            },
+            {
+              "date": "2025-11-01",
+              "value": 325.063
+            }
+          ],
+          "neighboursAvailableAt": "2025-12-18T13:30:00Z",
+          "firstObservedAt": "2026-12-29T23:07:39.956Z",
+          "availableAt": "2026-12-29T23:07:39.956Z",
+          "usage": "LIVE_RESEARCH_ONLY_NOT_HISTORICAL_PIT"
+        }
+      ]
+    },
+    "source": "Current owner-authorized private live_quotes GOOGLEFINANCE saved formulas; held subset from current ledger",
+    "sourceDetails": "Exact symbols/prices/times saved only in owner private_update_state assistantRecovery[US:2026-12-29]",
+    "originalEngine": "apply_prices, project_account, exit_review, encode/decode",
+    "readbackAllPartsEqual": true,
+    "twUnchanged": true,
+    "originalRetryCountersAndCooldownsUnchanged": true,
+    "persistentNAV": {
+      "last": "2026-12-28",
+      "missing": [
+        "2026-12-29"
+      ],
+      "writesByAssistant": 0,
+      "originalRunFailures": [
+        {
+          "at": "2026-12-29T22:09:46.176Z",
+          "status": "FAILED",
+          "reason": "Incomplete/duplicate quotes"
+        },
+        {
+          "at": "2026-12-29T22:34:40.276Z",
+          "status": "FAILED",
+          "reason": "Incomplete/duplicate quotes"
+        },
+        {
+          "at": "2026-12-29T22:59:37.787Z",
+          "status": "FAILED",
+          "reason": "Incomplete/duplicate quotes"
+        }
+      ]
+    }
+  },
+  "vgt": {
+    "batch": "etf-4bce1843442ad5cc",
+    "through": "2026-12-07",
+    "syncAt": "2026-12-29T23:08:13.926033703Z",
+    "syncResult": "WAITING_FOR_PERFORMANCE",
+    "previousValidationAt": "2026-12-24T19:38:15.747394Z",
+    "previousError": "0.996337 vs1; tolerance1e-12; unchanged"
+  },
+  "writes": {
+    "code": 0,
+    "schedule": 0,
+    "deployment": 0,
+    "ledger": 0,
+    "NAV": 0,
+    "manualTW": 0,
+    "privateSnapshotFinalReadback": 1
+  },
+  "sourceVersions": {
+    "bank": "cc64838d9f25cc9333af6590414b8aa46be72aaf",
+    "private": "77f6a55ff7459085ba381dad64941dc9f041276e",
+    "livePrivateCommit": "f9c8b3eca342942ee10597ac0c6403456bf6d2fe"
+  }
+}
