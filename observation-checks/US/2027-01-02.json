@@ -1,0 +1,232 @@
+{
+  "schema": 1,
+  "type": "observation_check",
+  "market": "US",
+  "checkDateTaipei": "2027-01-02",
+  "checkedAt": "2027-01-01T23:08:09Z",
+  "exchangeTimezone": "America/New_York",
+  "exchangeLocalDate": "2027-01-01",
+  "latestClosedSession": "2026-12-31",
+  "holiday": {
+    "date": "2027-01-01",
+    "name": "New Year's Day",
+    "source": "https://www.nyse.com/trade/hours-calendars",
+    "newSessionExpected": false
+  },
+  "scope": "Latest official QQQ equities only; archived non-QQQ research entries are not an active acquisition universe. Owner holdings remain isolated.",
+  "officialQQQ": {
+    "source": "https://dng-api.invesco.com/cache/v1/accounts/en_US/shareclasses/QQQ/holdings/fund?idType=ticker&interval=monthly&productType=ETF",
+    "effectiveDate": "2027-01-01",
+    "effectiveBusinessDate": "2026-12-31",
+    "totalHoldingRows": 106,
+    "equityRows": 101,
+    "securityTypes": [
+      "COM",
+      "ADR",
+      "DRNY"
+    ],
+    "matchesSavedSelection": true,
+    "added": [],
+    "removed": [],
+    "savedSourceAsOf": "2026-12-30",
+    "membershipWrites": 0
+  },
+  "UI": {
+    "bank": "https://growth-observatory-bank.streamlit.app/",
+    "private": "https://growth-portfolio-private-v1.onrender.com/",
+    "bankWakeCompleted": true,
+    "immediateButtonVerified": true,
+    "automaticSavedReadVerified": true,
+    "firstAutoTimeTaipei": "2027-01-02T07:06:35+08:00",
+    "manualResultTimeTaipei": "2027-01-02T07:06:50+08:00",
+    "nextAutoTimeTaipei": "2027-01-02T07:07:36+08:00",
+    "counts": {
+      "buy": 28,
+      "buyPreview": 24,
+      "weakOrSellReview": 36
+    },
+    "privateScreen": "Owner Google sign-in required; no browser bypass; separate authorized owner Sheets inspection completed. No owner portfolio details included in this public evidence.",
+    "warning": "Legacy main-page warning pauses retained new-close signals, while QQQ predictive panel separately preserves directional previews."
+  },
+  "research": {
+    "beforeBatch": "v29-1ea0ccf0ea8ba3db",
+    "batch": "v29-d001e007e75ccc31",
+    "checksum": "e052e3d2ffe17644fcd267b03f3f45b646810b9cd22ca5116b52934b2e2fe016",
+    "all18PartsChecksumVerified": true,
+    "signalAt": "2027-01-01T06:46:45.072Z",
+    "pipelinePublishedAt": "2027-01-01T06:47:59.455482Z",
+    "status": "PARTIAL",
+    "day": "2026-12-31",
+    "rawQuotesDay": "2026-12-31",
+    "rawQuoteUpdated": 38,
+    "rawQuoteAttempts": 3,
+    "lastRawAttemptAt": "2026-12-31T22:44:29.355Z",
+    "qqq": {
+      "selected": 101,
+      "savedStockRecords": 90,
+      "currentClose": 38,
+      "retainedPreviousClose": 52,
+      "notIntegrated": 11,
+      "lastCompleteQQQDate": null
+    },
+    "legacyQuoteCoverage": {
+      "expected": 141,
+      "updated": 38,
+      "retained": 103,
+      "inactive": 0,
+      "affectedCount": 103,
+      "lastCompleteDate": "2026-12-04",
+      "note": "Legacy envelope counters, not the active QQQ pool size; lastCompleteDate predates QQQ migration and is not a complete QQQ publication."
+    },
+    "runtime": {
+      "checksum": "b06955a32abb4eed858bdcf7bb59451ec1d22b3c17742ff7cb264b4c81ee6047",
+      "checksumVerified": true,
+      "attemptDay": "2026-12-31",
+      "executedAttempts": 2,
+      "nextRetryUTC": "2027-01-01T07:06:17.872656Z",
+      "barsDates": {
+        "2026-12-31": 38
+      },
+      "noVerifiedCacheForRemainingClose": true,
+      "thirdResearchAttemptNotConfirmed": true
+    },
+    "top10": [
+      "MU",
+      "WDC",
+      "NVDA",
+      "STX",
+      "APP",
+      "AVGO",
+      "LITE",
+      "AMAT",
+      "ADI",
+      "TXN"
+    ],
+    "enteredTop": [
+      "LITE",
+      "ADI",
+      "TXN"
+    ],
+    "leftTop": [
+      "SNDK",
+      "PLTR",
+      "ALAB"
+    ],
+    "rankingWarning": "Changed coverage/ranking is not proof of a new financial weakening event or a mandatory sale; retain prior-date directional previews.",
+    "sectorConcentration": {
+      "semiconductorAndHardware": 7,
+      "topCount": 10
+    },
+    "cashflowNegativeQQQ": [
+      "MRNA",
+      "MSTR",
+      "RKLB"
+    ],
+    "fundamentalNotPassedCount": 36,
+    "backup": {
+      "releaseUSDay": "2026-12-23",
+      "releaseGeneratedAt": "2026-12-24T19:37:33.460Z",
+      "attemptAt": "2026-12-24T02:35:48.793927Z",
+      "stale": true,
+      "webUsesSheetsBatch": true
+    },
+    "recovery": {
+      "newItemsPublished": 0,
+      "reason": "All same-close verified public cache is already published; 38 current closes, 52 retained prior closes, 11 pending integrations. Do not fetch successful keys or reactivate out-of-pool symbols. Latest holiday adds no new close. Owner Dec31 recovery is separately already complete and not republished."
+    }
+  },
+  "funding": {
+    "rule": "grouped-2of3-20261111-tristate",
+    "marketAsOf": "2026-12-31",
+    "vintage": "2026-12-31",
+    "decision": "non_red",
+    "score": 0,
+    "categories": {
+      "rates": 0,
+      "conditions": 0,
+      "inflation": 0
+    },
+    "DFII10": {
+      "value": 2.9,
+      "change90d": 0.02,
+      "observation": "2026-12-30"
+    },
+    "FEDFUNDS": {
+      "value": 3.88,
+      "change90d": 0.25,
+      "observation": "2026-11-01"
+    },
+    "NFCI": {
+      "value": -0.458,
+      "change90d": 0.048,
+      "observation": "2026-12-25"
+    },
+    "CPI": {
+      "yoy": 0.03732507237058669,
+      "annualized3m": 0.037200159070821304,
+      "observation": "2026-11-01",
+      "estimate": {
+        "date": "2025-10-01",
+        "method": "geometric_interpolation",
+        "seasonalAdjustment": "SA",
+        "version": "2026-12-31",
+        "availableAt": "2027-01-01T06:46:45.061Z",
+        "officialObservation": false
+      }
+    },
+    "availableBy": "2027-01-01T06:46:45.061Z",
+    "officialPublicationTimestamp": null
+  },
+  "vgt": {
+    "batch": "etf-4bce1843442ad5cc",
+    "manifestThrough": "2026-12-07",
+    "allThreeSheetsImportDataBatchMatches": true,
+    "syncAt": "2027-01-01T23:03:52.595613806Z",
+    "syncStatus": "WAITING_FOR_PERFORMANCE",
+    "requested": "2026-12-31",
+    "lastValidationAt": "2026-12-24T19:38:15.747394Z",
+    "unchangedValidation": {
+      "actual": 0.996337,
+      "expected": 1,
+      "tolerance": 1e-12,
+      "difference": 0.00366348
+    }
+  },
+  "background": {
+    "at": "2027-01-01T23:03:58.519478422Z",
+    "slot": "2027-01-02-us-06:40",
+    "status": "retry_bounded",
+    "doesNotProveUpdateSuccess": true,
+    "heldUpdateError": {
+      "at": "2027-01-01T23:03:29.130840531Z",
+      "error": "APIError",
+      "httpStatusNotProvided": true
+    }
+  },
+  "sourceVersions": {
+    "bankMainBlob": "cc64838d9f25cc9333af6590414b8aa46be72aaf",
+    "privateBlob": "77f6a55ff7459085ba381dad64941dc9f041276e",
+    "recoveryModule": "67f3100bf42590c776b6726c18292c266766a0c0",
+    "privateLiveCommit": "f9c8b3eca342942ee10597ac0c6403456bf6d2fe",
+    "privateDeployment": "dep-dcmsj759fdbs73c0glag"
+  },
+  "writes": {
+    "marketData": 0,
+    "code": 0,
+    "pool": 0,
+    "schedule": 0,
+    "deployment": 0,
+    "ledger": 0,
+    "NAV": 0,
+    "TW": 0
+  },
+  "checks": {
+    "pipeline_status": true,
+    "quote_capture_state": "No US row; market_quote_batches used",
+    "market_quote_batches": true,
+    "bank_snapshot": "18 parts SHA verified",
+    "bank_runs": "Historical legacy entries not treated as current attempts",
+    "pipeline_runtime": "US-only 40 parts SHA verified",
+    "private_update_state": "Owner-only checksum verified; no private payload published"
+  }
+}
